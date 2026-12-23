@@ -753,7 +753,8 @@ export default {
     }
     if (url.pathname === '/film.mp4') url.pathname = '/film-src.mp4'
     const asset = await env.ASSETS.fetch(new Request(url, request))
-    if (asset.status !== 404) return asset
+    // A stale bundle URL must never receive the SPA document as JavaScript.
+    if (asset.status !== 404 || url.pathname.startsWith('/assets/') || url.pathname.includes('.')) return asset
     return env.ASSETS.fetch(new Request(new URL('/', url), request))
   },
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {

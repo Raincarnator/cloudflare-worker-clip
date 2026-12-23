@@ -11,6 +11,24 @@
         if (saved === 'light' || saved === 'dark') theme = saved
       } catch {}
       document.documentElement.dataset.theme = theme
+      // During a deployment a cached document may reference a retired entry bundle.
+      window.addEventListener('error', event => {
+        const script = event.target
+        if (!(script instanceof HTMLScriptElement) || script.type !== 'module') return
+        try {
+          const last = Number(sessionStorage.getItem('clip-entry-retry'))
+          if (Date.now() - last > 60000) {
+            sessionStorage.setItem('clip-entry-retry', String(Date.now()))
+            location.reload()
+            return
+          }
+        } catch {}
+        const boot = document.getElementById('boot')
+        if (boot) {
+          boot.removeAttribute('aria-hidden')
+          boot.innerHTML = '<button type="button" onclick="location.reload()">加载失败，点击刷新</button>'
+        }
+      }, true)
     </script>
     
     <!-- Primary SEO Title & Description -->
