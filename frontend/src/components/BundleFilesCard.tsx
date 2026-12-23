@@ -47,13 +47,13 @@ export default function BundleFilesCard({ entry }: { entry: PublicEntry }) {
     <div data-testid="bundle-files" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <HardDrive size={16} color="#a1a1aa" />
-          <span style={{ fontWeight: 600 }}>Files ({files.length})</span>
+          <HardDrive size={16} color="var(--mono-a1a1aa)" />
+          <span style={{ fontWeight: 600 }}>文件（{files.length})</span>
           <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>· {formatBytes(total)}</span>
         </div>
         <button type="button" onClick={downloadAll} disabled={!!busy} className="btn btn-primary" data-testid="bundle-download-all" style={{ fontSize: '0.8125rem', padding: '0.45rem 0.9rem', gap: '0.4rem' }}>
           {busy === 'all' ? <div className="spinner" style={{ width: 14, height: 14 }} /> : <Download size={14} />}
-          {zipPct !== null ? `Preparing ${Math.round(zipPct)}%` : files.length > 1 ? `Download All (${files.length})` : 'Download'}
+          {zipPct !== null ? `正在打包 ${Math.round(zipPct)}%` : files.length > 1 ? `全部下载（${files.length}）` : '下载'}
         </button>
       </div>
 
@@ -61,23 +61,23 @@ export default function BundleFilesCard({ entry }: { entry: PublicEntry }) {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
         {files.map((f) => {
-          const ext = f.name.includes('.') ? f.name.split('.').pop()!.toUpperCase() : 'FILE'
+          const ext = f.name.includes('.') ? f.name.split('.').pop()!.toUpperCase() : '文件'
           const key = `${f.bundle}:${f.n}`
           return (
-            <div key={key} className="file-list-row" data-testid="bundle-file" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap', padding: '0.9rem 1.25rem', background: '#09090c', border: '1px solid var(--border)', borderRadius: '12px' }}>
-              <div style={{ background: '#121216', border: '1px solid var(--border)', padding: '0.75rem', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                <FileIcon size={22} color="#a1a1aa" />
+            <div key={key} className="file-list-row" data-testid="bundle-file" style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap', padding: '0.9rem 1.25rem', background: 'var(--mono-09090c)', border: '1px solid var(--border)', borderRadius: '12px' }}>
+              <div style={{ background: 'var(--mono-121216)', border: '1px solid var(--border)', padding: '0.75rem', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <FileIcon size={22} color="var(--mono-a1a1aa)" />
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontWeight: 600, fontSize: '1rem', color: '#ffffff', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: 0 }} title={f.name}>{f.name}</p>
+                <p style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--mono-ffffff)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', margin: 0 }} title={f.name}>{f.name}</p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', margin: '0.25rem 0 0' }}>
                   <span>{ext} · {formatBytes(f.size)}</span>
                   <span style={{ color: 'var(--text-dim)' }}>·</span>
-                  <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>Auto-deletes in: <Countdown expiresAt={f.expiresAt} /></span>
+                  <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>自动删除倒计时 <Countdown expiresAt={f.expiresAt} /></span>
                 </p>
               </div>
               <button type="button" onClick={() => downloadOne(f)} disabled={!!busy} className="btn btn-ghost" style={{ gap: '0.4rem', padding: '0.45rem 0.85rem', fontSize: '0.8rem' }} aria-label={`Download ${f.name}`}>
-                {busy === key ? <div className="spinner" style={{ width: 14, height: 14 }} /> : <Download size={14} />} Download
+                {busy === key ? <div className="spinner" style={{ width: 14, height: 14 }} /> : <Download size={14} />} 下载
               </button>
             </div>
           )

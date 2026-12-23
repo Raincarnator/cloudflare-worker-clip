@@ -26,7 +26,7 @@ export async function handleReadZip(c: Context<{ Bindings: Env }>) {
   if (!entry.isPermanent && Date.now() > entry.expiresAt) return c.text('Expired', 410)
 
   if (entry.bundles?.some((b) => b.expiresAt > Date.now())) {
-    return c.text(`These files are too big to zip on the server. Download them one by one, or with "Download all", from https://clip.foo.ng/${slug}
+    return c.text(`These files are too big to zip on the server. Download them one by one, or with "Download all", from ${new URL(c.req.url).origin}/${slug}
 `, 409)
   }
 
@@ -51,7 +51,7 @@ export async function handleReadZip(c: Context<{ Bindings: Env }>) {
         if (decrypted !== null) {
           contentToZip = decrypted
         } else {
-          return c.text(`Error: Incorrect password for encrypted paste /${slug}.\nUsage: curl -fLO "https://clip.foo.ng/z/${slug}.zip?pass=<password>"\n`, 401)
+          return c.text(`Error: Incorrect password for encrypted paste /${slug}.\nUsage: curl -fLO "${new URL(c.req.url).origin}/z/${slug}.zip?pass=<password>"\n`, 401)
         }
       }
     }

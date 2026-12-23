@@ -18,17 +18,17 @@
 
 /* ── Root variables — Pure Monochrome (Solid Black & Pure White) ────────── */
 :root {
-  --bg:            #000000;
-  --surface:       #0a0a0a;
-  --surface-hover: #141414;
-  --border:        #262626;
-  --border-active: #52525b;
+  --bg:            var(--mono-000000);
+  --surface:       var(--mono-0a0a0a);
+  --surface-hover: var(--mono-141414);
+  --border:        var(--mono-262626);
+  --border-active: var(--mono-52525b);
 
-  --accent:        #ffffff;
-  --accent-glow:   rgba(255,255,255,0.08);
-  --text:          #ffffff;
-  --text-muted:    #a1a1aa;
-  --text-dim:      #8b8b96;
+  --accent:        var(--mono-ffffff);
+  --accent-glow:   rgba(var(--ink-rgb),0.08);
+  --text:          var(--mono-ffffff);
+  --text-muted:    var(--mono-a1a1aa);
+  --text-dim:      var(--mono-8b8b96);
 
   --radius-sm:     6px;
   --radius:        10px;
@@ -49,7 +49,7 @@ html, body {
   padding: 0;
   font-family: var(--font);
   color: var(--text);
-  background-color: #000000;
+  background-color: var(--mono-000000);
   background-image: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -60,21 +60,21 @@ html, body {
 }
 
 /* ── Typography ──────────────────────────────────────────────────────────── */
-h1 { font-size: 2rem;   font-weight: 700; letter-spacing: -0.025em; color: #ffffff; }
-h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: #ffffff; }
-h3 { font-size: 1.1rem; font-weight: 600; color: #ffffff; }
+h1 { font-size: 2rem;   font-weight: 700; letter-spacing: -0.025em; color: var(--mono-ffffff); }
+h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--mono-ffffff); }
+h3 { font-size: 1.1rem; font-weight: 600; color: var(--mono-ffffff); }
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill {
-  -webkit-text-fill-color: #ffffff;
-  -webkit-box-shadow: 0 0 0px 1000px #000000 inset;
+  -webkit-text-fill-color: var(--mono-ffffff);
+  -webkit-box-shadow: 0 0 0px 1000px var(--mono-000000) inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 
 /* ── Scrollbar ───────────────────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #000000; }
-::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #52525b; }
+::-webkit-scrollbar-track { background: var(--mono-000000); }
+::-webkit-scrollbar-thumb { background: var(--mono-262626); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mono-52525b); }

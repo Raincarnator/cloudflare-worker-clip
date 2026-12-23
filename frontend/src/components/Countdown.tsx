@@ -22,18 +22,18 @@ export default function Countdown({ expiresAt }: Props) {
   const seconds = Math.floor((remaining % 60_000) / 1_000)
 
   const expired = remaining === 0
-  const color = expired ? '#a1a1aa' : '#a1a1aa'
+  const color = expired ? 'var(--mono-a1a1aa)' : 'var(--mono-a1a1aa)'
 
   const isPermanent = remaining > 365 * 86400 * 1000
 
   if (!expiresAt || expiresAt <= 0 || isNaN(expiresAt)) {
-    return <span style={{ color: '#a1a1aa' }}>—</span>
+    return <span style={{ color: 'var(--mono-a1a1aa)' }}>—</span>
   }
 
   if (isPermanent) {
     return (
       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8125rem', color: '#10b981' }}>
-        <span>Permanent Link</span>
+        <span>永久链接</span>
       </span>
     )
   }
@@ -45,8 +45,8 @@ export default function Countdown({ expiresAt }: Props) {
         <polyline points="12 6 12 12 16 14" />
       </svg>
       {expired
-        ? 'Expired'
-        : `${pad(hours)}:${pad(minutes)}:${pad(seconds)} remaining`}
+        ? '已过期'
+        : `${pad(hours)}:${pad(minutes)}:${pad(seconds)} 后到期`}
     </span>
   )
 

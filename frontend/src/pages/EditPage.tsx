@@ -17,9 +17,9 @@ export default function EditPage() {
   const navigate   = useNavigate()
 
   useSeo({
-    title: slug ? `Edit Clip /${slug} | Clip` : 'Edit Clip | Clip',
-    description: 'Edit or manage your shared paste and files using your secret edit code.',
-    canonicalUrl: slug ? `https://clip.foo.ng/${slug}/edit` : undefined,
+    title: slug ? `编辑分享 /${slug} | Clip` : '编辑分享 - Clip',
+    description: '使用编辑码管理分享的文本和文件。',
+    canonicalUrl: slug ? `https://cloudflare-worker-clip.225320299.workers.dev/${slug}/edit` : undefined,
     noindex: true,
   })
 
@@ -81,7 +81,7 @@ export default function EditPage() {
           if (mode !== 'file') {
             setMode('file')
           }
-          setToast({ message: `Added ${renamed.length} file(s) from clipboard!`, type: 'success' })
+          setToast({ message: `已添加 ${renamed.length} 个文件！`, type: 'success' })
         }
       }
     }
@@ -161,13 +161,13 @@ export default function EditPage() {
     setVerifying(true)
     setCodeError(null)
     let valid = false
-    let problem = 'Incorrect edit code. Please try again.'
+    let problem = '编辑码错误，请重试。'
     try {
       valid = await verifyEditCode(slug, code)
     } catch (err) {
       problem = (err as ApiError)?.error === 'rate_limited'
-        ? 'Too many tries. Please wait a couple of minutes and try again.'
-        : 'Could not check the edit code. Check your connection and try again.'
+        ? '尝试次数过多，请稍后重试。'
+        : '无法验证编辑码，请检查网络后重试。'
     }
     setVerifying(false)
     if (valid) {
@@ -190,9 +190,9 @@ export default function EditPage() {
     // Validate password hasn't changed if content was originally encrypted
     if (originalPassword && viewPassword && viewPassword !== originalPassword) {
       const confirmed = confirm(
-        'Warning: The password has changed.\n\n' +
-        'Re-encrypting with a different password will make the paste inaccessible with the old password.\n\n' +
-        'Are you sure you want to continue?'
+        '注意，密码已更改。' +
+        '使用新密码重新加密后，旧密码将无法打开此分享。' +
+        '确定继续吗？'
       )
       if (!confirmed) return
     }
@@ -229,8 +229,8 @@ export default function EditPage() {
       const keptTotal = keptExistingFiles.reduce((a, f) => a + (f.fileSize || 0), 0)
       const newTotal = newFiles.reduce((a, f) => a + f.size, 0)
       const viaBucket = newFiles.length > 0 && (keptBucket.size > 0 || needsFileBucket([...keptKv.map(f => ({ size: f.fileSize || 0 })), ...newFiles]))
-      if (keptTotal + newTotal > MAX_TOTAL_BYTES) { setEditError('Files can be up to 500 MB in total. Remove some, or use Clip Beam to send more directly.'); return }
-      if (viaBucket && viewPassword) { setEditError('Password lock works for files up to 50 MB in total. Turn it off to add these files.'); return }
+      if (keptTotal + newTotal > MAX_TOTAL_BYTES) { setEditError('文件总大小不能超过 500 MB，请移除部分文件或使用 Clip Beam。'); return }
+      if (viaBucket && viewPassword) { setEditError('密码保护仅支持总大小不超过 50 MB 的文件。'); return }
 
       let upload: { slug: string; token: string } | null = null
       if (viaBucket) {
@@ -238,7 +238,7 @@ export default function EditPage() {
         try {
           upload = await uploadToFileBucket(newFiles, (pct) => setUploadProgress(Math.round(pct)))
         } catch (err) {
-          setEditError(err instanceof BigUploadError ? `Upload failed (${err.code}). Please try again.` : 'Upload failed. Please try again.')
+          setEditError(err instanceof BigUploadError ? `上传失败（${err.code}），请重试。` : '上传失败，请重试。')
           return
         }
         form.append('bundleId', upload.slug)
@@ -271,7 +271,7 @@ export default function EditPage() {
       navigate(`/${slug}`)
     } catch (err) {
       const e = err as ApiError
-      setEditError(e.error ?? 'Failed to save. Please try again.')
+      setEditError(e.error ?? '保存失败，请重试。')
     } finally {
       setSaving(false)
       setUploadProgress(null)
@@ -280,7 +280,7 @@ export default function EditPage() {
 
   // Delete
   async function handleDelete() {
-    if (!slug || !confirm('Are you sure you want to delete this link? This cannot be undone.')) return
+    if (!slug || !confirm('确定删除此链接吗？删除后无法恢复。')) return
     setDeleting(true)
     try {
       await deleteEntry(slug, code)
@@ -288,8 +288,8 @@ export default function EditPage() {
     } catch (err) {
       setDeleting(false)
       setEditError((err as ApiError)?.error === 'rate_limited'
-        ? 'Too many deletions from this network. Please wait a couple of minutes and try again.'
-        : 'Could not delete this link. Please try again.')
+        ? '删除过于频繁，请稍后重试。'
+        : '无法删除链接，请重试。')
     }
   }
 
@@ -300,27 +300,27 @@ export default function EditPage() {
         <div className="content-box animate-fade-up" style={{ maxWidth:'480px' }}>
           <div style={{ textAlign:'center', marginBottom:'2rem' }}>
             <Link to={`/${slug}`} style={{ textDecoration:'none', color:'var(--text-muted)', fontSize:'0.8125rem', display:'inline-flex', alignItems:'center', gap:'0.35rem' }}>
-              <ArrowLeft size={14} /> Back to /{slug}
+              <ArrowLeft size={14} /> 返回 /{slug}
             </Link>
-            <h1 style={{ fontSize:'1.6rem', marginTop:'0.75rem', color:'#ffffff' }}>Enter edit code</h1>
+            <h1 style={{ fontSize:'1.6rem', marginTop:'0.75rem', color:'var(--mono-ffffff)' }}>输入编辑码</h1>
             <p style={{ color:'var(--text-muted)', fontSize:'0.875rem', marginTop:'0.5rem' }}>
-              Only the person who created this link can edit it.
+              仅链接创建者可以编辑。
             </p>
           </div>
 
           <div ref={verifyRef} className="card card-glow" style={{ padding:'2rem' }}>
             <form onSubmit={handleVerify}>
               <div className="field">
-                <label className="label">Edit Code</label>
+                <label className="label">编辑码</label>
                 <input
                   className="input"
                   type="password"
                   autoFocus
-                  placeholder="Your secret edit code"
+                  placeholder="你的编辑码"
                   value={code}
                   maxLength={128}
                   onChange={e => { setCode(e.target.value); setCodeError(null) }}
-                  style={{ borderColor: codeError ? '#ffffff' : undefined }}
+                  style={{ borderColor: codeError ? 'var(--mono-ffffff)' : undefined }}
                 />
                 {codeError && <p className="error-msg">{codeError}</p>}
               </div>
@@ -330,7 +330,7 @@ export default function EditPage() {
                 disabled={verifying || code.length < 4 || loadingDoc}
                 style={{ marginTop:'1.5rem', gap:'0.5rem' }}
               >
-                {verifying ? <><div className="spinner"/>Verifying…</> : <>Verify <ArrowRight size={16} /></>}
+                {verifying ? <><div className="spinner"/>正在验证…</> : <>验证 <ArrowRight size={16} /></>}
               </button>
             </form>
           </div>
@@ -348,9 +348,9 @@ export default function EditPage() {
         <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'1.5rem' }}>
           <div>
             <Link to={`/${slug}`} style={{ textDecoration:'none', color:'var(--text-muted)', fontSize:'0.8125rem', display:'inline-flex', alignItems:'center', gap:'0.35rem' }}>
-              <ArrowLeft size={14} /> Cancel
+              <ArrowLeft size={14} /> 取消
             </Link>
-            <h1 style={{ fontSize:'1.6rem', marginTop:'0.4rem', color:'#ffffff' }}>Edit /{slug}</h1>
+            <h1 style={{ fontSize:'1.6rem', marginTop:'0.4rem', color:'var(--mono-ffffff)' }}>编辑 /{slug}</h1>
           </div>
           <button
             className="btn btn-danger"
@@ -358,7 +358,7 @@ export default function EditPage() {
             disabled={deleting}
             style={{ fontSize:'0.8125rem', gap:'0.4rem' }}
           >
-            {deleting ? <div className="spinner"/> : <><Trash2 size={14} /> Delete Link</>}
+            {deleting ? <div className="spinner"/> : <><Trash2 size={14} /> 删除链接</>}
           </button>
         </div>
 
@@ -369,9 +369,9 @@ export default function EditPage() {
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 9999,
-            background: '#18181b',
-            border: '1px solid #3f3f46',
-            color: '#ffffff',
+            background: 'var(--mono-18181b)',
+            border: '1px solid var(--mono-3f3f46)',
+            color: 'var(--mono-ffffff)',
             padding: '0.6rem 1.25rem',
             borderRadius: '10px',
             fontSize: '0.85rem',
@@ -389,18 +389,18 @@ export default function EditPage() {
         <div className="card card-glow card-content">
           {isLocked ? (
             <div style={{ textAlign:'center', padding:'2.5rem 1rem' }}>
-              <div style={{ width:54, height:54, borderRadius:'50%', background:'#121212', border:'1px solid #3f3f46', display:'inline-flex', alignItems:'center', justifyContent:'center', marginBottom:'1.25rem' }}>
-                <Lock size={24} color="#ffffff" />
+              <div style={{ width:54, height:54, borderRadius:'50%', background:'var(--mono-121212)', border:'1px solid var(--mono-3f3f46)', display:'inline-flex', alignItems:'center', justifyContent:'center', marginBottom:'1.25rem' }}>
+                <Lock size={24} color="var(--mono-ffffff)" />
               </div>
-              <h3 style={{ fontSize:'1.2rem', fontWeight:700, color:'#ffffff', marginBottom:'0.5rem' }}>Paste is Encrypted</h3>
+              <h3 style={{ fontSize:'1.2rem', fontWeight:700, color:'var(--mono-ffffff)', marginBottom:'0.5rem' }}>内容已加密</h3>
               <p style={{ fontSize:'0.85rem', color:'var(--text-muted)', marginBottom:'1.75rem', maxWidth:'360px', margin:'0 auto 1.75rem', lineHeight:1.6 }}>
-                Enter the view password to decrypt and edit this paste.
+                请输入查看密码以解密并编辑内容。
               </p>
               <div style={{ display:'flex', gap:'0.6rem', maxWidth:'320px', margin:'0 auto' }}>
                 <input
                   className="input"
                   type="password"
-                  placeholder="Enter view password…"
+                  placeholder="输入查看密码…"
                   value={decryptPasswordInput}
                   onChange={e => { setDecryptPasswordInput(e.target.value); setDecryptError(false) }}
                   onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), handleDecryptEdit())}
@@ -418,15 +418,15 @@ export default function EditPage() {
               </div>
               {decryptError && (
                 <p style={{ marginTop:'0.75rem', fontSize:'0.8125rem', color:'var(--text-muted)', display:'flex', alignItems:'center', gap:'0.4rem' }}>
-                  <AlertCircle size={14} style={{ color: '#ffffff' }} />
-                  <span>Wrong password - please try again.</span>
+                  <AlertCircle size={14} style={{ color: 'var(--mono-ffffff)' }} />
+                  <span>密码错误，请重试。</span>
                 </p>
               )}
             </div>
           ) : (
             <form onSubmit={handleSave}>
               {/* Mode Tabs */}
-              <div style={{ display:'flex', gap:'0.5rem', marginBottom:'2rem', padding:'0.3rem', background:'#000000', borderRadius:'10px', border:'1px solid var(--border)' }}>
+              <div style={{ display:'flex', gap:'0.5rem', marginBottom:'2rem', padding:'0.3rem', background:'var(--mono-000000)', borderRadius:'10px', border:'1px solid var(--border)' }}>
                 <button
                   type="button"
                   onClick={() => setMode('text')}
@@ -435,12 +435,12 @@ export default function EditPage() {
                     fontFamily:'var(--font)', fontSize:'0.875rem', fontWeight:600,
                     display:'flex', alignItems:'center', justifyContent:'center', gap:'0.5rem',
                     transition:'all 150ms ease',
-                    background: mode === 'text' ? '#52525b' : 'transparent',
-                    color: mode === 'text' ? '#ffffff' : 'var(--text-muted)',
-                    border: mode === 'text' ? '1px solid #71717a' : '1px solid transparent',
+                    background: mode === 'text' ? 'var(--mono-52525b)' : 'transparent',
+                    color: mode === 'text' ? 'var(--mono-ffffff)' : 'var(--text-muted)',
+                    border: mode === 'text' ? '1px solid var(--mono-71717a)' : '1px solid transparent',
                   }}
                 >
-                  <FileText size={16} /> Text
+                  <FileText size={16} /> 文本
                 </button>
                 <button
                   type="button"
@@ -450,12 +450,12 @@ export default function EditPage() {
                     fontFamily:'var(--font)', fontSize:'0.875rem', fontWeight:600,
                     display:'flex', alignItems:'center', justifyContent:'center', gap:'0.5rem',
                     transition:'all 150ms ease',
-                    background: mode === 'file' ? '#52525b' : 'transparent',
-                    color: mode === 'file' ? '#ffffff' : 'var(--text-muted)',
-                    border: mode === 'file' ? '1px solid #71717a' : '1px solid transparent',
+                    background: mode === 'file' ? 'var(--mono-52525b)' : 'transparent',
+                    color: mode === 'file' ? 'var(--mono-ffffff)' : 'var(--text-muted)',
+                    border: mode === 'file' ? '1px solid var(--mono-71717a)' : '1px solid transparent',
                   }}
                 >
-                  <Upload size={16} /> File {hasExistingFile && <Check size={14} style={{ marginLeft: '0.2rem' }} />}
+                  <Upload size={16} /> 文件 {hasExistingFile && <Check size={14} style={{ marginLeft: '0.2rem' }} />}
                 </button>
               </div>
 
@@ -463,18 +463,18 @@ export default function EditPage() {
               <div className="field">
                 {mode === 'text' ? (
                   <>
-                    <label className="label">Text Content</label>
+                    <label className="label">文本内容</label>
                     <textarea
                       className="input"
                       style={{ minHeight:'440px', resize:'vertical' }}
                       value={content}
                       onChange={e => setContent(e.target.value)}
-                      placeholder="Paste or edit your text here… Markdown supported"
+                      placeholder="在这里粘贴或编辑文本，支持 Markdown…"
                     />
                   </>
                 ) : (
                   <>
-                    <label className="label">File Attachment</label>
+                    <label className="label">附件</label>
 
                     {/* Existing files list with multi-select batch delete */}
                     {keptExistingFiles.length > 0 && (
@@ -492,10 +492,10 @@ export default function EditPage() {
                                     setSelectedFileIds([])
                                   }
                                 }}
-                                style={{ accentColor:'#71717a', width:14, height:14, cursor:'pointer' }}
+                                style={{ accentColor:'var(--mono-71717a)', width:14, height:14, cursor:'pointer' }}
                               />
                               <span style={{ fontSize:'0.85rem', fontWeight:600, color:'var(--text-muted)' }}>
-                                Existing Files ({keptExistingFiles.length})
+                                已有文件（{keptExistingFiles.length})
                               </span>
                             </label>
                           </div>
@@ -509,11 +509,11 @@ export default function EditPage() {
                                   const idSet = new Set(selectedFileIds)
                                   setKeptExistingFiles(prev => prev.filter((f, i) => !idSet.has(f.id || String(i))))
                                   setSelectedFileIds([])
-                                  setToast({ message: `Removed ${idSet.size} selected file(s)`, type: 'info' })
+                                  setToast({ message: `已移除 ${idSet.size} 个文件`, type: 'info' })
                                 }}
                                 style={{ fontSize:'0.75rem', padding:'0.35rem 0.65rem', gap:'0.3rem', color:'#f87171', border:'1px solid rgba(248,113,113,0.3)' }}
                               >
-                                <Trash2 size={13} /> Remove Selected ({selectedFileIds.length})
+                                <Trash2 size={13} /> 移除所选（{selectedFileIds.length})
                               </button>
                             )}
                             <button
@@ -525,7 +525,7 @@ export default function EditPage() {
                               }}
                               style={{ fontSize:'0.75rem', padding:'0.35rem 0.65rem', gap:'0.3rem', color:'#f87171' }}
                             >
-                              <X size={14} /> Remove All
+                              <X size={14} /> 全部移除
                             </button>
                           </div>
                         </div>
@@ -538,8 +538,8 @@ export default function EditPage() {
                               key={fileId}
                               style={{
                                 padding:'0.85rem 1.1rem',
-                                background: isChecked ? '#141414' : '#000000',
-                                border: isChecked ? '1px solid #52525b' : '1px solid var(--border)',
+                                background: isChecked ? 'var(--mono-141414)' : 'var(--mono-000000)',
+                                border: isChecked ? '1px solid var(--mono-52525b)' : '1px solid var(--border)',
                                 borderRadius:'10px',
                                 display:'flex',
                                 alignItems:'center',
@@ -558,11 +558,11 @@ export default function EditPage() {
                                       setSelectedFileIds(prev => prev.filter(id => id !== fileId))
                                     }
                                   }}
-                                  style={{ accentColor:'#71717a', width:15, height:15, cursor:'pointer' }}
+                                  style={{ accentColor:'var(--mono-71717a)', width:15, height:15, cursor:'pointer' }}
                                 />
-                                <FileIcon size={20} color="#ffffff" />
+                                <FileIcon size={20} color="var(--mono-ffffff)" />
                                 <div>
-                                  <div style={{ fontSize:'0.9rem', fontWeight:600, color:'#ffffff' }}>{item.fileName}</div>
+                                  <div style={{ fontSize:'0.9rem', fontWeight:600, color:'var(--mono-ffffff)' }}>{item.fileName}</div>
                                   {item.fileSize && (
                                     <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', marginTop:'2px' }}>{formatBytes(item.fileSize)}</div>
                                   )}
@@ -576,7 +576,7 @@ export default function EditPage() {
                                   setSelectedFileIds(prev => prev.filter(id => id !== fileId))
                                 }}
                                 style={{ padding:'0.25rem 0.5rem', color:'var(--text-muted)', borderRadius:'6px' }}
-                                title="Remove file"
+                                title="移除文件"
                               >
                                 <X size={14} />
                               </button>
@@ -590,7 +590,7 @@ export default function EditPage() {
                     <div>
                       {keptExistingFiles.length > 0 && (
                         <div style={{ fontSize:'0.85rem', fontWeight:600, color:'var(--text-muted)', marginBottom:'0.5rem' }}>
-                          + Add More Files
+                          + 追加文件
                         </div>
                       )}
                       <DropZone
@@ -608,7 +608,7 @@ export default function EditPage() {
                           <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{`Files are deleted ${FILE_LIFETIME_HOURS} hours after upload`}</span>
                         </p>
                         <p style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.75rem' }}>
-                          Entry metadata and text content persist until expiration time.
+                          链接信息和文本将保留至到期。
                         </p>
                       </div>
                     </div>
@@ -619,14 +619,14 @@ export default function EditPage() {
               </div>
 
               {editError && (
-                <div style={{ marginTop:'1rem', padding:'0.75rem 1rem', background:'#18181b', border:'1px solid #52525b', borderRadius:'10px', fontSize:'0.875rem', color:'#ffffff' }}>
+                <div style={{ marginTop:'1rem', padding:'0.75rem 1rem', background:'var(--mono-18181b)', border:'1px solid var(--mono-52525b)', borderRadius:'10px', fontSize:'0.875rem', color:'var(--mono-ffffff)' }}>
                   {editError}
                 </div>
               )}
 
               <div style={{ display:'flex', justifyContent:'flex-end', marginTop:'1.75rem' }}>
                 <button type="submit" className="btn btn-primary" disabled={saving} style={{ padding:'0.75rem 2rem', fontSize:'0.9375rem', gap:'0.5rem' }}>
-                  {saving ? <><div className="spinner"/>Saving…</> : <><Check size={18} /> Save Changes</>}
+                  {saving ? <><div className="spinner"/>正在保存…</> : <><Check size={18} /> 保存更改</>}
                 </button>
               </div>
             </form>

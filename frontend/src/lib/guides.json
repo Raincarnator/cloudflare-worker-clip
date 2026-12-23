@@ -1,373 +1,542 @@
 [
   {
     "slug": "file-sharing-without-login",
-    "canonical": "https://clip.foo.ng/guides/file-sharing-without-login",
-    "title": "File Sharing Online Without Login or Registration | Clip",
-    "description": "Share files, code, and notes online without creating an account. Compare instant temporary links, Live Pad QR sync, and direct WebRTC P2P.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/file-sharing-without-login",
+    "title": "公共电脑上如何免登录分享文件 - Clip",
+    "description": "在图书馆、机房或打印店临时传文件，无需在共用设备上登录个人网盘。",
     "keywords": "file sharing online without login, free file sharing no registration, share files without sign up, anonymous file sharing",
-    "eyebrow": "Zero-account sharing",
-    "h1": "How to Share Files Online Without Login or Registration",
-    "intro": "Most cloud drives force you to sign into personal accounts just to move a PDF or snippet to another computer. Clip lets you share files, folders, and text in seconds with zero accounts, zero emails, and zero cookies left behind.",
+    "eyebrow": "免登录分享文件",
+    "h1": "公共电脑上如何免登录分享文件",
+    "intro": "在图书馆、机房或打印店临时传文件，无需在共用设备上登录个人网盘。",
     "highlights": [
-      "Zero login on both sender and receiver — safe for college labs, libraries, and shared machines.",
-      "Three instant modes: short custom links (/my-notes), real-time Live Pad (/live), and P2P Beam (/beam).",
-      "Optional AES-256-GCM client-side encryption locks your data before it ever leaves your browser."
+      "创建临时链接",
+      "用完及时清理"
     ],
     "sections": [
       {
-        "heading": "Method 1: Instant Link (Works Even After You Close Your Tab)",
+        "heading": "创建临时链接",
         "paragraphs": [
-          "Open Clip at clip.foo.ng, switch to the Files tab (or paste screenshots directly with Ctrl+V), pick a memorable custom slug like /lab-report, and click Create Link. Files attach to a single clean URL and auto-delete after 2 hours.",
-          "Because there is no login screen, you can open that URL on a lab computer, print shop, or friend's phone without exposing your Google Drive or WhatsApp account."
+          "切换到「文件」，拖入文档或用 Ctrl+V 粘贴截图。设置好记的路径和编辑码，创建链接后在目标设备上打开。"
         ]
       },
       {
-        "heading": "Method 2: Phone Pair QR Code (Fastest Between Phone and PC)",
+        "heading": "用完及时清理",
         "paragraphs": [
-          "Open Live Pad (/live) on your desktop and scan the on-screen QR code with your phone camera. Both devices enter the exact same real-time room where text, links, photos, and documents appear immediately on both screens."
-        ]
-      },
-      {
-        "heading": "Method 3: Direct P2P with Clip Beam (Multi-GB Without Server Storage)",
-        "paragraphs": [
-          "If your file is gigabytes in size—like a video project, dataset, or disk image—use Clip Beam (/beam). It connects two browsers directly via WebRTC and streams files straight to disk in Chrome or Edge without storing anything on a server."
+          "普通附件上传两小时后自动删除。用完后也可以用编辑码提前删除，并清理公共电脑上的下载副本。"
         ]
       }
     ],
-    "ctaLabel": "Open Clip App",
+    "ctaLabel": "创建分享",
     "ctaPath": "/",
     "related": [
-      { "label": "Send Large Files Free (10 GB – 50 GB+)", "path": "/guides/send-large-files-free" },
-      { "label": "Share Files Phone to PC Without Apps", "path": "/guides/share-files-phone-to-pc" },
-      { "label": "Clip vs Google Drive (No Login)", "path": "/google-drive-alternative" }
+      {
+        "label": "如何免费发送大文件",
+        "path": "/guides/send-large-files-free"
+      },
+      {
+        "label": "如何在手机和电脑间互传文件",
+        "path": "/guides/share-files-phone-to-pc"
+      },
+      {
+        "label": "Clip 与 Google Drive 对比",
+        "path": "/google-drive-alternative"
+      }
     ],
     "faq": [
-      { "q": "Does the recipient need an account to download?", "a": "No. Anyone with the link (and password, if you set one) or 6-digit Beam PIN downloads immediately." },
-      { "q": "Is it safe to use Clip on a public computer?", "a": "Yes. There is no login session to leave behind, and you can encrypt sensitive clips with an AES-256 password." }
+      {
+        "q": "需要注册账号吗？",
+        "a": "不需要。粘贴文本或拖入文件即可创建链接，无需提供邮箱，在公共电脑上也不用登录。"
+      },
+      {
+        "q": "链接能保留多久？",
+        "a": "文本默认保留 6 小时，可选 10 分钟至 30 天或永久。普通分享的附件在上传 2 小时后删除。"
+      }
     ]
   },
   {
     "slug": "send-large-files-free",
-    "canonical": "https://clip.foo.ng/guides/send-large-files-free",
-    "title": "Send Large Files Free Online (5 GB, 10 GB, 50 GB+) | Clip",
-    "description": "Send huge files free without cloud upload caps or paid plans. Stream multi-GB videos, ZIPs, and ISOs browser to browser with Clip Beam.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-large-files-free",
+    "title": "如何免费发送大文件 - Clip",
+    "description": "两台设备同时在线时，可用 Beam 直接传输，省去先上传再下载的等待。",
     "keywords": "send large files free, send large files online, free large file transfer, send files over 2gb free, send big files with link",
-    "eyebrow": "Large file transfer",
-    "h1": "How to Send Large Files Free Online (5 GB, 10 GB, 50 GB+)",
-    "intro": "Traditional file transfer sites cap free users at 2 GB (WeTransfer, Dropbox) or 5 GB (SendGB, Filemail) because cloud storage costs them money. Clip Beam avoids server limits completely by streaming files straight from your browser to the recipient.",
+    "eyebrow": "大文件直传",
+    "h1": "如何免费发送大文件",
+    "intro": "两台设备同时在线时，可用 Beam 直接传输，省去先上传再下载的等待。",
     "highlights": [
-      "No 2 GB or 5 GB server paywall — Chrome and Edge write incoming streams directly to disk.",
-      "Simultaneous upload and download: the receiver starts saving immediately instead of waiting for a full cloud upload first.",
-      "End-to-end DTLS encryption, SHA-256 verification, and automatic resume if Wi-Fi drops."
+      "发送端选择文件",
+      "接收和校验"
     ],
     "sections": [
       {
-        "heading": "Why Cloud Transfer Limits Exist (And How P2P Bypasses Them)",
+        "heading": "发送端选择文件",
         "paragraphs": [
-          "Cloud services upload your entire 15 GB archive into S3/object storage, hold it for days, and serve it again when the recipient clicks download. That doubles wait time and forces strict free size caps.",
-          "With Clip Beam (/beam), your browser opens an encrypted WebRTC DataChannel directly to the receiver's browser. Bytes travel peer-to-peer at full connection speed without ever landing on Clip's servers."
+          "打开 Beam，拖入文件，将六位配对码或二维码交给接收方。双方在同一网络时，也可以让对方打开附近发现。"
         ]
       },
       {
-        "heading": "Browser Support for Multi-Gigabyte Transfers",
+        "heading": "接收和校验",
         "paragraphs": [
-          "Chromium browsers (Google Chrome, Microsoft Edge, Brave, Arc) support the File System Access API, allowing Clip Beam to stream 10 GB, 20 GB, or 50 GB+ files directly to disk using minimal RAM.",
-          "Firefox and Safari buffer received files in browser memory, making them reliable for files up to roughly 2 GB."
+          "接收方输入配对码，选择保存位置。接收结束后检查校验结果，再关闭页面。"
         ]
       }
     ],
-    "ctaLabel": "Open Clip Beam",
+    "ctaLabel": "打开 Clip Beam",
     "ctaPath": "/beam",
     "related": [
-      { "label": "How to Send a 10 GB File Free", "path": "/guides/send-10gb-file-free" },
-      { "label": "How to Send a 50 GB File Free", "path": "/guides/send-50gb-file-free" },
-      { "label": "Clip vs WeTransfer", "path": "/wetransfer-alternative" }
+      {
+        "label": "怎样发送 10 GB 的文件",
+        "path": "/guides/send-10gb-file-free"
+      },
+      {
+        "label": "如何直传 50 GB 以上的文件",
+        "path": "/guides/send-50gb-file-free"
+      },
+      {
+        "label": "Clip 与 WeTransfer 对比",
+        "path": "/wetransfer-alternative"
+      }
     ],
     "faq": [
-      { "q": "What is the maximum file size on Clip Beam?", "a": "There is no fixed server cap. In Chrome and Edge, transfers stream straight to disk, supporting multi-gigabyte files limited only by disk space." },
-      { "q": "What happens if my internet disconnects halfway through?", "a": "Clip Beam tracks received chunks and resumes where it left off once reconnected, verifying integrity with SHA-256." }
+      {
+        "q": "如何发送大文件而无需上传？",
+        "a": "打开 Clip Beam，选择文件，将配对码或二维码交给接收方。文件直接在浏览器之间传输。"
+      },
+      {
+        "q": "Beam 有文件大小限制吗？",
+        "a": "支持直接写入磁盘的 Chrome 和 Edge 可接收超大文件。其他浏览器受可用内存和单文件上限影响。"
+      }
     ]
   },
   {
     "slug": "send-10gb-file-free",
-    "canonical": "https://clip.foo.ng/guides/send-10gb-file-free",
-    "title": "How to Send a 10 GB File Free Online (No Signup) | Clip",
-    "description": "Send a 10 GB+ video, archive, or dataset free online with no account and no WeTransfer 2 GB limit. Direct encrypted browser-to-browser transfer.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-10gb-file-free",
+    "title": "怎样发送 10 GB 的文件 - Clip",
+    "description": "视频素材或磁盘镜像通常超过浏览器内存上限，接收时建议使用支持直接写入磁盘的浏览器。",
     "keywords": "send 10gb file free, how to send 10gb file online, transfer 10gb file without account, send large video 10gb",
-    "eyebrow": "10 GB+ transfer guide",
-    "h1": "How to Send a 10 GB File Free Online Without Signing Up",
-    "intro": "Sending a 10 GB file hits a wall on WeTransfer (2 GB), Google Drive attachments, and email. With Clip Beam, you can stream a 10 GB+ file directly from your computer to up to 8 recipients at once—free and without creating an account.",
+    "eyebrow": "10 GB 文件",
+    "h1": "怎样发送 10 GB 的文件",
+    "intro": "视频素材或磁盘镜像通常超过浏览器内存上限，接收时建议使用支持直接写入磁盘的浏览器。",
     "highlights": [
-      "Zero wait for a cloud staging step — receiver saves bytes as you send them.",
-      "6-digit PIN, QR code, or shareable link works across different Wi-Fi networks.",
-      "Every file is verified end-to-end with a SHA-256 checksum."
+      "先检查磁盘空间",
+      "建立直连"
     ],
     "sections": [
       {
-        "heading": "3 Steps to Send a 10 GB File with Clip Beam",
+        "heading": "先检查磁盘空间",
         "paragraphs": [
-          "1. Open clip.foo.ng/beam in Chrome or Edge on the sending device and drop your 10 GB file (or multiple files at once).",
-          "2. Send the generated 6-digit PIN or link to your recipient (or pick them on the Nearby Radar if you are on the same Wi-Fi).",
-          "3. Once they click Accept, Clip Beam streams chunks directly to their Downloads folder with live MB/s speed and ETA."
+          "在接收端打开 Chrome 或 Edge，为目标文件预留至少 10 GB 可用空间，确认目标磁盘支持大文件。"
         ]
       },
       {
-        "heading": "Tip: Send Multiple Files or Folders in One Session",
+        "heading": "建立直连",
         "paragraphs": [
-          "Sending hundreds of photos or project files? Drop the entire folder or multi-select all files right into Clip Beam—receivers can accept all at once or file by file, and add more files while connected."
+          "发送方在 Beam 选择文件，接收方配对后点击「接收并保存」。保持设备唤醒，直到进度完成并通过校验。"
         ]
       }
     ],
-    "ctaLabel": "Send 10 GB+ with Beam",
+    "ctaLabel": "打开 Clip Beam",
     "ctaPath": "/beam",
     "related": [
-      { "label": "How to Send a 50 GB File Free", "path": "/guides/send-50gb-file-free" },
-      { "label": "How Browser P2P File Transfer Works", "path": "/guides/p2p-file-transfer" },
-      { "label": "Clip vs WeTransfer", "path": "/wetransfer-alternative" }
+      {
+        "label": "如何直传 50 GB 以上的文件",
+        "path": "/guides/send-50gb-file-free"
+      },
+      {
+        "label": "浏览器之间如何点对点传文件",
+        "path": "/guides/p2p-file-transfer"
+      },
+      {
+        "label": "Clip 与 WeTransfer 对比",
+        "path": "/wetransfer-alternative"
+      }
     ],
     "faq": [
-      { "q": "How long does sending a 10 GB file take?", "a": "At 100 Mbps upload speed, a 10 GB file takes roughly 13–14 minutes over direct P2P—half the total time of cloud upload-then-download services." },
-      { "q": "Can both Chrome and Edge receive 10 GB files?", "a": "Yes. Both Chrome and Edge stream directly to disk so 10 GB+ transfers don't fill up RAM." }
+      {
+        "q": "Beam 有文件大小限制吗？",
+        "a": "支持直接写入磁盘的 Chrome 和 Edge 可接收超大文件。其他浏览器受可用内存和单文件上限影响。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "是的。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   {
     "slug": "send-50gb-file-free",
-    "canonical": "https://clip.foo.ng/guides/send-50gb-file-free",
-    "title": "Send 50 GB+ Files Free Browser to Browser (P2P) | Clip Beam",
-    "description": "Transfer 20 GB, 50 GB, or larger files free without paying for cloud storage. Direct disk-to-disk WebRTC streaming with resume & SHA-256.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-50gb-file-free",
+    "title": "如何直传 50 GB 以上的文件 - Clip",
+    "description": "长时间传输前，优先选择稳定网络、充足电源和可直接写入的磁盘。",
     "keywords": "send 50gb file free, send 20gb file free, transfer huge files online free, unlimited browser file transfer",
-    "eyebrow": "50 GB+ transfer guide",
-    "h1": "How to Send 20 GB to 50 GB+ Files Free Browser to Browser",
-    "intro": "Once files cross 20 GB to 50 GB—raw video footage, 4K exports, model weights, or VM images—almost every cloud uploader requires a monthly subscription. Clip Beam streams directly from disk to disk with zero cloud storage cost.",
+    "eyebrow": "50 GB 及以上",
+    "h1": "如何直传 50 GB 以上的文件",
+    "intro": "长时间传输前，优先选择稳定网络、充足电源和可直接写入的磁盘。",
     "highlights": [
-      "Disk-to-disk streaming in Chrome and Edge keeps memory usage flat even at 50 GB+.",
-      "Built-in resume recovers automatically if your Wi-Fi blips or the receiver reloads.",
-      "SHA-256 verification guarantees zero silent bit corruption."
+      "准备接收环境",
+      "断线后继续"
     ],
     "sections": [
       {
-        "heading": "Why Disk-to-Disk Streaming Matters at 50 GB",
+        "heading": "准备接收环境",
         "paragraphs": [
-          "Standard browser download blobs crash tabs when a file exceeds available RAM (typically 2–4 GB). Clip Beam uses Chrome and Edge's native file-writer stream so incoming 64 KB WebRTC chunks flush straight to your hard drive.",
-          "Because no server ever stores the 50 GB payload, there is no artificial size paywall."
+          "使用桌面 Chrome 或 Edge，确认保存目录空间足够。若有多个文件，开启全部接收并指定一个文件夹。"
         ]
       },
       {
-        "heading": "Best Practices for 50 GB Transfers",
+        "heading": "断线后继续",
         "paragraphs": [
-          "Keep both devices plugged into power, use Chrome or Edge on the receiving side, and disable sleep mode while transferring. If you're on the same gigabit LAN/Wi-Fi, WebRTC routes over local addresses for maximum speed."
+          "发送方保持页面打开。接收方重新连接并授权访问原文件，按提示从已有进度继续。完成后检查 SHA-256 校验状态。"
         ]
       }
     ],
-    "ctaLabel": "Launch Clip Beam",
+    "ctaLabel": "打开 Clip Beam",
     "ctaPath": "/beam",
     "related": [
-      { "label": "How Browser P2P File Transfer Works", "path": "/guides/p2p-file-transfer" },
-      { "label": "Clip vs Smash", "path": "/smash-alternative" },
-      { "label": "Clip vs SwissTransfer", "path": "/swisstransfer-alternative" }
+      {
+        "label": "浏览器之间如何点对点传文件",
+        "path": "/guides/p2p-file-transfer"
+      },
+      {
+        "label": "Clip 与 Smash (FromSmash) 对比",
+        "path": "/smash-alternative"
+      },
+      {
+        "label": "Clip 与 SwissTransfer 对比",
+        "path": "/swisstransfer-alternative"
+      }
     ],
     "faq": [
-      { "q": "Do I need a paid plan for 50 GB transfers?", "a": "No. Clip Beam is 100% free and open source with no file-size tiers." }
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "是的。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      },
+      {
+        "q": "Beam 如何保护隐私？",
+        "a": "WebRTC 使用 DTLS 加密传输，接收后通过 SHA-256 校验文件。Clip 不保存传输的文件。"
+      }
     ]
   },
   {
     "slug": "share-text-online",
-    "canonical": "https://clip.foo.ng/guides/share-text-online",
-    "title": "Share Text, Code & Notes Online With a Link or QR | Clip",
-    "description": "Share plain text, markdown, math, and code snippets online in seconds with custom slugs, live collaborative sync, and optional encryption.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/share-text-online",
+    "title": "如何分享文本、代码和 Markdown - Clip",
+    "description": "通过一个短链接发送笔记、代码片段或数学公式，接收方可以直接阅读或复制。",
     "keywords": "share text online, share text online with link, share text online live, share text online without login, online notepad link",
-    "eyebrow": "Text & code sharing",
-    "h1": "Share Text, Code & Notes Online With a Link, Code, or QR",
-    "intro": "Whether you need a static pastebin link for a terminal script, a password-locked note, or a real-time collaborative notepad across devices, Clip handles all three without accounts or ads.",
+    "eyebrow": "在线文本",
+    "h1": "如何分享文本、代码和 Markdown",
+    "intro": "通过一个短链接发送笔记、代码片段或数学公式，接收方可以直接阅读或复制。",
     "highlights": [
-      "Static Pastebin (/): Custom vanity URLs, secret edit codes, Markdown + KaTeX + 50+ syntax themes.",
-      "Live Pad (/live): Multi-user Operational Transformation sync with Phone Pair QR code.",
-      "Terminal Raw View (/r/slug): Pull clean plain text straight into scripts with curl."
+      "保留代码格式",
+      "控制访问时间"
     ],
     "sections": [
       {
-        "heading": "Static Link vs Real-Time Live Pad",
+        "heading": "保留代码格式",
         "paragraphs": [
-          "Choose a standard Clip link when you want to publish a fixed note, code snippet, or document with an expiration timer (10 minutes to permanent) and an optional AES-256 password.",
-          "Choose Live Pad (/live) when two or more screens need to edit the same text simultaneously—every keystroke syncs in sub-second real time over Cloudflare Durable Objects."
+          "在文本框粘贴内容。用三个反引号包围代码，并在开头注明语言，便于接收方阅读和复制。"
+        ]
+      },
+      {
+        "heading": "控制访问时间",
+        "paragraphs": [
+          "设置有效期并保存编辑码。需要限制访问时开启加密，通过其他渠道传递查看密码。"
         ]
       }
     ],
-    "ctaLabel": "Share Text Now",
+    "ctaLabel": "创建分享",
     "ctaPath": "/",
     "related": [
-      { "label": "Terminal & CLI File Sharing (curl)", "path": "/guides/cli-file-sharing" },
-      { "label": "Share Files Phone to PC", "path": "/guides/share-files-phone-to-pc" },
-      { "label": "Clip vs Rentry", "path": "/rentry-alternative" }
+      {
+        "label": "使用 curl 分享和下载内容",
+        "path": "/guides/cli-file-sharing"
+      },
+      {
+        "label": "如何在手机和电脑间互传文件",
+        "path": "/guides/share-files-phone-to-pc"
+      },
+      {
+        "label": "Clip 与 Rentry 对比",
+        "path": "/rentry-alternative"
+      }
     ],
     "faq": [
-      { "q": "Can I edit text after creating the link?", "a": "Yes. Set an edit code when creating a Clip so you can update or delete it later at /your-slug/edit." }
+      {
+        "q": "加密是如何实现的？",
+        "a": "加密分享使用浏览器内的 PBKDF2 和 AES-256-GCM。协作板的文件可以加密，文本由服务器同步，房间密码控制访问。通过命令行传入密码时，服务器会收到密码用于解密。"
+      },
+      {
+        "q": "链接能保留多久？",
+        "a": "文本默认保留 6 小时，可选 10 分钟至 30 天或永久。普通分享的附件在上传 2 小时后删除。"
+      }
     ]
   },
   {
     "slug": "p2p-file-transfer",
-    "canonical": "https://clip.foo.ng/guides/p2p-file-transfer",
-    "title": "Browser P2P File Transfer Explained (WebRTC & DTLS) | Clip",
-    "description": "Learn how browser-to-browser P2P file transfer works over WebRTC DataChannels, DTLS encryption, STUN/TURN traversal, and SHA-256 verification.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/p2p-file-transfer",
+    "title": "浏览器之间如何点对点传文件 - Clip",
+    "description": "Beam 使用 WebRTC 建立连接，支持跨网络配对和同一局域网内的设备发现。",
     "keywords": "p2p file transfer, browser to browser file transfer, webrtc file transfer online, direct p2p file sharing",
-    "eyebrow": "Technical architecture",
-    "h1": "How Browser-to-Browser P2P File Transfer Works in Clip Beam",
-    "intro": "Instead of uploading gigabytes to an external cloud bucket, Clip Beam pairs two browsers using a tiny Cloudflare Durable Object signaling room and streams file chunks directly over an encrypted WebRTC connection.",
+    "eyebrow": "点对点传输",
+    "h1": "浏览器之间如何点对点传文件",
+    "intro": "Beam 使用 WebRTC 建立连接，支持跨网络配对和同一局域网内的设备发现。",
     "highlights": [
-      "Signaling only exchanges SDP/ICE metadata — zero file bytes pass through Clip's servers unless a strict firewall needs TURN.",
-      "DTLS 1.2/1.3 encrypts every packet in transit between peers.",
-      "64 KB chunk framing with flow-control backpressure and SHA-256 integrity checks."
+      "选择配对方式",
+      "连接遇到问题时"
     ],
     "sections": [
       {
-        "heading": "Step-by-Step Connection Flow",
+        "heading": "选择配对方式",
         "paragraphs": [
-          "When you drop a file on clip.foo.ng/beam, Clip opens a lightweight WebSocket room via Cloudflare Durable Objects and issues a 6-digit PIN and link.",
-          "Once the receiver joins and accepts, both browsers exchange ICE candidates (local LAN IPs + STUN public endpoints) and establish a direct peer-to-peer WebRTC DataChannel."
+          "远程传输可使用配对码、链接或二维码。同一网络内，接收方开启附近发现后，发送方可以在列表中选中对方。"
+        ]
+      },
+      {
+        "heading": "连接遇到问题时",
+        "paragraphs": [
+          "如果网络隔离或防火墙阻止直连，可换到允许设备互通的网络。传输途中保持两端页面打开。"
         ]
       }
     ],
-    "ctaLabel": "Try Clip Beam",
+    "ctaLabel": "打开 Clip Beam",
     "ctaPath": "/beam",
     "related": [
-      { "label": "Clip Beam vs Snapdrop & PairDrop", "path": "/snapdrop-alternative" },
-      { "label": "Clip Beam vs Wormhole", "path": "/wormhole-alternative" },
-      { "label": "Send 50 GB+ Files Free", "path": "/guides/send-50gb-file-free" }
+      {
+        "label": "Clip Beam 与 Snapdrop / PairDrop 对比",
+        "path": "/snapdrop-alternative"
+      },
+      {
+        "label": "Clip Beam 与 Wormhole 对比",
+        "path": "/wormhole-alternative"
+      },
+      {
+        "label": "如何直传 50 GB 以上的文件",
+        "path": "/guides/send-50gb-file-free"
+      }
     ],
     "faq": [
-      { "q": "Does WebRTC work on different networks?", "a": "Yes. STUN discovers public NAT mappings and optional TURN relays cover strict corporate/mobile firewalls." }
+      {
+        "q": "Beam 如何保护隐私？",
+        "a": "WebRTC 使用 DTLS 加密传输，接收后通过 SHA-256 校验文件。Clip 不保存传输的文件。"
+      },
+      {
+        "q": "能同时发给多人或附近的设备吗？",
+        "a": "最多同时发给 8 人。同一网络的接收方开启附近发现后，发送方即可选择他们。"
+      }
     ]
   },
   {
     "slug": "encrypted-pastebin",
-    "canonical": "https://clip.foo.ng/guides/encrypted-pastebin",
-    "title": "Zero-Knowledge Encrypted Pastebin (AES-256-GCM) | Clip",
-    "description": "Encrypt sensitive code, API keys, and files directly in your browser using PBKDF2 + AES-256-GCM before uploading. Zero accounts.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/encrypted-pastebin",
+    "title": "如何创建加密的文本分享 - Clip",
+    "description": "使用独立的查看密码和编辑码，分别控制内容访问和后续修改。",
     "keywords": "encrypted pastebin, zero knowledge pastebin, aes 256 pastebin, password protected file sharing, private text share",
-    "eyebrow": "Client-side encryption",
-    "h1": "How Clip's Zero-Knowledge AES-256-GCM Encryption Works",
-    "intro": "Most pastebins store your text in plaintext on their database—meaning administrators or breaches can read everything. When you turn on Password Lock in Clip, your browser encrypts the payload before a single byte hits the network.",
+    "eyebrow": "加密文本",
+    "h1": "如何创建加密的文本分享",
+    "intro": "使用独立的查看密码和编辑码，分别控制内容访问和后续修改。",
     "highlights": [
-      "PBKDF2 key derivation with 250,000 SHA-256 iterations and a unique random salt per clip.",
-      "AES-256-GCM authenticated encryption protects both text and files (ENC1 container).",
-      "Your password never leaves your device; the server only stores unreadable ciphertext."
+      "创建加密分享",
+      "分享与解密"
     ],
     "sections": [
       {
-        "heading": "Why Client-Side Encryption Beats Server Encryption",
+        "heading": "创建加密分享",
         "paragraphs": [
-          "Even if someone inspects server KV storage or intercepts logs, without your password they only see random-looking ciphertext. Remember: because we never know your password, lost passwords cannot be recovered."
+          "粘贴文本，开启「加密内容」，输入查看密码。单独保存编辑码，它用于修改或删除链接，不能替代查看密码。"
+        ]
+      },
+      {
+        "heading": "分享与解密",
+        "paragraphs": [
+          "将链接和查看密码分开发送。接收方在浏览器内输入密码解密。请勿把密码放到公开网址或命令历史中。"
         ]
       }
     ],
-    "ctaLabel": "Encrypt & Share Now",
+    "ctaLabel": "创建分享",
     "ctaPath": "/",
     "related": [
-      { "label": "File Sharing Without Login", "path": "/guides/file-sharing-without-login" },
-      { "label": "Clip vs Pastebin", "path": "/pastebin-alternative" },
-      { "label": "Clip vs Rentry", "path": "/rentry-alternative" }
+      {
+        "label": "公共电脑上如何免登录分享文件",
+        "path": "/guides/file-sharing-without-login"
+      },
+      {
+        "label": "Clip 与 Pastebin.com 对比",
+        "path": "/pastebin-alternative"
+      },
+      {
+        "label": "Clip 与 Rentry 对比",
+        "path": "/rentry-alternative"
+      }
     ],
     "faq": [
-      { "q": "Can Clip decrypt my locked paste if I forget the password?", "a": "No. Decryption happens solely inside your browser using the WebCrypto API." }
+      {
+        "q": "加密是如何实现的？",
+        "a": "加密分享使用浏览器内的 PBKDF2 和 AES-256-GCM。协作板的文件可以加密，文本由服务器同步，房间密码控制访问。通过命令行传入密码时，服务器会收到密码用于解密。"
+      },
+      {
+        "q": "链接能保留多久？",
+        "a": "文本默认保留 6 小时，可选 10 分钟至 30 天或永久。普通分享的附件在上传 2 小时后删除。"
+      }
     ]
   },
   {
     "slug": "share-files-phone-to-pc",
-    "canonical": "https://clip.foo.ng/guides/share-files-phone-to-pc",
-    "title": "Share Files & Text Phone to PC Without Apps or Login | Clip",
-    "description": "Move photos, links, and documents between Android, iPhone, Windows, and Mac in seconds using a QR code or 6-digit PIN. No app install.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/share-files-phone-to-pc",
+    "title": "如何在手机和电脑间互传文件 - Clip",
+    "description": "用协作板二维码连接两台设备，随时传递照片、链接和文字。",
     "keywords": "share files phone to pc without cable, transfer text phone to pc qr code, send files android to mac browser, airdrop alternative windows",
-    "eyebrow": "Cross-device transfer",
-    "h1": "Share Files, Photos & Clipboard From Phone to PC Without Apps",
-    "intro": "Stop emailing yourself screenshots or logging into WhatsApp Web on shared computers just to get a link or photo onto your PC. Clip gives you two instant browser-only bridges between iPhone, Android, Windows, Mac, and Linux.",
+    "eyebrow": "跨设备同步",
+    "h1": "如何在手机和电脑间互传文件",
+    "intro": "用协作板二维码连接两台设备，随时传递照片、链接和文字。",
     "highlights": [
-      "Phone Pair QR (Live Pad): Scan once to sync clipboard text and photos live between phone and desktop.",
-      "Clip Beam Nearby Radar: Devices on the same Wi-Fi see each other automatically for AirDrop-style drops.",
-      "Works across iOS Safari, Android Chrome, Windows, macOS, and Linux."
+      "在电脑上开启协作板",
+      "双向同步"
     ],
     "sections": [
       {
-        "heading": "Fastest Workflow for Links & Notes: Live Pad QR",
+        "heading": "在电脑上开启协作板",
         "paragraphs": [
-          "Open clip.foo.ng/live on your laptop and tap the Phone Pair QR icon. Point your phone camera at the screen—anything you paste or attach on your phone shows up on your laptop immediately."
+          "在首页切换到协作板，按需设置房间密码，点击开启。点击手机配对，使用手机相机扫描二维码。"
+        ]
+      },
+      {
+        "heading": "双向同步",
+        "paragraphs": [
+          "在手机上添加照片或输入文字，电脑端即可看到更新。需要长期保留时，请下载附件或另存为分享。"
         ]
       }
     ],
-    "ctaLabel": "Open Live Pad",
+    "ctaLabel": "开启协作板",
     "ctaPath": "/live",
     "related": [
-      { "label": "File Sharing Without Login", "path": "/guides/file-sharing-without-login" },
-      { "label": "Clip Beam vs Snapdrop & PairDrop", "path": "/snapdrop-alternative" },
-      { "label": "Clip Beam vs Send Anywhere", "path": "/sendanywhere-alternative" }
+      {
+        "label": "公共电脑上如何免登录分享文件",
+        "path": "/guides/file-sharing-without-login"
+      },
+      {
+        "label": "Clip Beam 与 Snapdrop / PairDrop 对比",
+        "path": "/snapdrop-alternative"
+      },
+      {
+        "label": "Clip Beam 与 Send Anywhere 对比",
+        "path": "/sendanywhere-alternative"
+      }
     ],
     "faq": [
-      { "q": "Does this work between iPhone and Windows PC?", "a": "Yes. Both Live Pad and Clip Beam run inside standard mobile and desktop browsers across iOS, Android, Windows, Mac, and Linux." }
+      {
+        "q": "什么是协作板？",
+        "a": "多人打开同一房间即可同步编辑文本和分享文件，也可以用手机扫码加入。"
+      },
+      {
+        "q": "有哪些限制？",
+        "a": "文本最大 2 MB。常规存储单文件上限 25 MB，总计 50 MB。更大文件可使用 Beam 直传。"
+      }
     ]
   },
   {
     "slug": "send-folders-online",
-    "canonical": "https://clip.foo.ng/guides/send-folders-online",
-    "title": "How to Send Entire Folders Online Free (No Account) | Clip",
-    "description": "Drag and drop entire folders online to share via a single link (with ZIP download) or stream folder contents directly via Clip Beam.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-folders-online",
+    "title": "如何分享文件夹和多个文件 - Clip",
+    "description": "将多个文件放进同一链接，或通过协作板发送整个文件夹。",
     "keywords": "send folders online free, share folder online without login, upload folder get link, zip and share folder online",
-    "eyebrow": "Folder sharing",
-    "h1": "How to Send Entire Folders Online Free Without Creating an Account",
-    "intro": "Many upload forms reject folders or flatten nested directory structures. Clip extracts recursive folder drops cleanly, preserves relative file paths, and lets recipients browse files individually or pull the entire bundle as a single ZIP.",
+    "eyebrow": "文件夹分享",
+    "h1": "如何分享文件夹和多个文件",
+    "intro": "将多个文件放进同一链接，或通过协作板发送整个文件夹。",
     "highlights": [
-      "Recursive folder drag-and-drop directly onto Clip or Live Pad.",
-      "One-click ZIP download in browser or via curl (-fLO clip.foo.ng/z/slug.zip).",
-      "Need to send massive folders? Drop them into Clip Beam for direct P2P transfer."
+      "一次选取多个文件",
+      "保留目录结构"
     ],
     "sections": [
       {
-        "heading": "Option A: Drag Folder Into Clip for a Single Share Link",
+        "heading": "一次选取多个文件",
         "paragraphs": [
-          "Switch to the Files tab on clip.foo.ng and drag a folder straight into the dropzone. All nested files are staged cleanly and recipients can download individual items or fetch everything as one ZIP archive."
+          "打开文件标签页，拖入一组文件。创建链接后，接收方可以单独预览，也可以下载 ZIP 包。"
+        ]
+      },
+      {
+        "heading": "保留目录结构",
+        "paragraphs": [
+          "在协作板文件面板点击「添加文件夹」。如需可靠保留复杂的目录层级，可以先在本机打包为 ZIP 再传输。"
         ]
       }
     ],
-    "ctaLabel": "Open Clip App",
+    "ctaLabel": "创建分享",
     "ctaPath": "/",
     "related": [
-      { "label": "Send Large Files Free", "path": "/guides/send-large-files-free" },
-      { "label": "File Sharing Without Login", "path": "/guides/file-sharing-without-login" },
-      { "label": "Terminal & CLI File Sharing", "path": "/guides/cli-file-sharing" }
+      {
+        "label": "如何免费发送大文件",
+        "path": "/guides/send-large-files-free"
+      },
+      {
+        "label": "公共电脑上如何免登录分享文件",
+        "path": "/guides/file-sharing-without-login"
+      },
+      {
+        "label": "使用 curl 分享和下载内容",
+        "path": "/guides/cli-file-sharing"
+      }
     ],
     "faq": [
-      { "q": "Can recipients download all folder files in one click?", "a": "Yes. Every multi-file Clip link provides a Download All as ZIP button and a terminal curl ZIP URL." }
+      {
+        "q": "有哪些限制？",
+        "a": "文本最大 2 MB。常规存储单文件上限 25 MB，总计 50 MB。更大文件可使用 Beam 直传。"
+      },
+      {
+        "q": "如何发送大文件而无需上传？",
+        "a": "打开 Clip Beam，选择文件，将配对码或二维码交给接收方。文件直接在浏览器之间传输。"
+      }
     ]
   },
   {
     "slug": "cli-file-sharing",
-    "canonical": "https://clip.foo.ng/guides/cli-file-sharing",
-    "title": "Terminal & CLI File Sharing With curl (Linux, Mac, Windows) | Clip",
-    "description": "Pull raw text, scripts, encrypted clips, and ZIP archives directly in your terminal using curl without API keys or logins.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/cli-file-sharing",
+    "title": "使用 curl 分享和下载内容 - Clip",
+    "description": "从分享页复制适用于 Windows、Linux 或 macOS 的命令，在终端中直接下载。",
     "keywords": "curl pastebin, cli file sharing, download file curl terminal, terminal text sharing linux mac windows",
-    "eyebrow": "Developer CLI",
-    "h1": "Terminal & CLI File Sharing with curl (No API Key Needed)",
-    "intro": "Developers and sysadmins often need to move configs, logs, SSH keys, or scripts onto headless Linux servers or fresh terminals. Clip exposes clean raw, file, and ZIP routes built specifically for curl and PowerShell.",
+    "eyebrow": "终端操作",
+    "h1": "使用 curl 分享和下载内容",
+    "intro": "从分享页复制适用于 Windows、Linux 或 macOS 的命令，在终端中直接下载。",
     "highlights": [
-      "Raw text: curl -sL https://clip.foo.ng/r/my-slug",
-      "Single file: curl -fLJO https://clip.foo.ng/f/my-slug",
-      "All files as ZIP: curl -fLO https://clip.foo.ng/z/my-slug.zip"
+      "读取文本和文件",
+      "下载完整压缩包"
     ],
     "sections": [
       {
-        "heading": "Quick curl Examples",
+        "heading": "读取文本和文件",
         "paragraphs": [
-          "Fetch raw text with curl -sL https://clip.foo.ng/r/my-slug, download a single file with curl -fLJO https://clip.foo.ng/f/my-slug, or pull all files as a ZIP using curl -fLO https://clip.foo.ng/z/my-slug.zip."
+          "打开「命令行」，选择操作系统。用 curl -sL https://cloudflare-worker-clip.225320299.workers.dev/r/my-notes 读取文本，将 my-notes 换成实际路径。"
+        ]
+      },
+      {
+        "heading": "下载完整压缩包",
+        "paragraphs": [
+          "使用 curl -fLO https://cloudflare-worker-clip.225320299.workers.dev/z/my-notes.zip 下载文本和附件。加密分享优先在浏览器内解密，以免密码进入历史记录。"
         ]
       }
     ],
-    "ctaLabel": "Create a Clip Link",
+    "ctaLabel": "创建分享",
     "ctaPath": "/",
     "related": [
-      { "label": "Share Text & Code Online", "path": "/guides/share-text-online" },
-      { "label": "Clip vs Pastebin", "path": "/pastebin-alternative" },
-      { "label": "Encrypted Pastebin Guide", "path": "/guides/encrypted-pastebin" }
+      {
+        "label": "如何分享文本、代码和 Markdown",
+        "path": "/guides/share-text-online"
+      },
+      {
+        "label": "Clip 与 Pastebin.com 对比",
+        "path": "/pastebin-alternative"
+      },
+      {
+        "label": "如何创建加密的文本分享",
+        "path": "/guides/encrypted-pastebin"
+      }
     ],
     "faq": [
-      { "q": "Does curl work for password-locked clips?", "a": "Yes. Pass ?p=your-password or the x-password header when fetching protected clips from the CLI." }
+      {
+        "q": "能在终端使用吗？",
+        "a": "可以。打开分享页的命令行面板，复制 curl 命令即可获取文本、文件或整个 ZIP 包。"
+      },
+      {
+        "q": "加密是如何实现的？",
+        "a": "加密分享使用浏览器内的 PBKDF2 和 AES-256-GCM。协作板的文件可以加密，文本由服务器同步，房间密码控制访问。通过命令行传入密码时，服务器会收到密码用于解密。"
+      }
     ]
   }
 ]

@@ -198,7 +198,7 @@ export default function FilePreviewModal({
   const isPdf = useMemo(() => file ? isPdfFile(effectiveMime, file.name) : false, [file, effectiveMime])
   const isCode = useMemo(() => file ? isTextOrCodeFile(effectiveMime, file.name) : false, [file, effectiveMime])
   const isZip = useMemo(() => file ? isArchiveFile(effectiveMime, file.name) : false, [file, effectiveMime])
-  const badge = useMemo(() => file ? getFileTypeBadge(file.name, effectiveMime) : 'FILE', [file, effectiveMime])
+  const badge = useMemo(() => file ? getFileTypeBadge(file.name, effectiveMime) : '文件', [file, effectiveMime])
 
   // Fetch text content for code/text files
   useEffect(() => {
@@ -221,7 +221,7 @@ export default function FilePreviewModal({
         }
       } catch (err: unknown) {
         if (!cancelled) {
-          setTextError(err instanceof Error ? err.message : 'Failed to read text content')
+          setTextError(err instanceof Error ? err.message : '无法读取文本')
         }
       } finally {
         if (!cancelled) setTextLoading(false)
@@ -273,7 +273,7 @@ export default function FilePreviewModal({
         }
       } catch {
         if (!cancelled) {
-          setZipError('Archive could not be unpacked (unsupported format, encrypted, or corrupted).')
+          setZipError('无法解压，文件格式不支持、已加密或已损坏。')
         }
       } finally {
         if (!cancelled) setZipLoading(false)
@@ -491,7 +491,7 @@ export default function FilePreviewModal({
             transform: 'translateY(-50%)',
             zIndex: 100000,
             background: 'rgba(15, 15, 20, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            border: '1px solid rgba(var(--ink-rgb), 0.15)',
             borderRadius: '50%',
             width: 44,
             height: 44,
@@ -499,10 +499,10 @@ export default function FilePreviewModal({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#ffffff',
+            color: 'var(--mono-ffffff)',
             boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
           }}
-          title="Previous file (Left Arrow)"
+          title="上一个文件（←）"
         >
           <ChevronLeft size={24} />
         </button>
@@ -524,7 +524,7 @@ export default function FilePreviewModal({
             transform: 'translateY(-50%)',
             zIndex: 100000,
             background: 'rgba(15, 15, 20, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
+            border: '1px solid rgba(var(--ink-rgb), 0.15)',
             borderRadius: '50%',
             width: 44,
             height: 44,
@@ -532,10 +532,10 @@ export default function FilePreviewModal({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#ffffff',
+            color: 'var(--mono-ffffff)',
             boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
           }}
-          title="Next file (Right Arrow)"
+          title="下一个文件（→）"
         >
           <ChevronRight size={24} />
         </button>
@@ -552,12 +552,12 @@ export default function FilePreviewModal({
           maxWidth: isFullscreen ? '100vw' : isImg ? '1020px' : isVid ? '1240px' : isAud ? '560px' : '1100px',
           height: isFullscreen ? '100vh' : isAud ? 'auto' : isImg ? 'auto' : '88vh',
           maxHeight: isFullscreen ? '100vh' : '90vh',
-          background: '#09090c',
-          border: isFullscreen ? 'none' : '1px solid #27272a',
+          background: 'var(--mono-09090c)',
+          border: isFullscreen ? 'none' : '1px solid var(--mono-27272a)',
           borderRadius: isFullscreen ? 0 : '14px',
           overflow: 'hidden',
           boxShadow: isImg
-            ? '0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12)'
+            ? '0 25px 70px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(var(--ink-rgb), 0.12)'
             : '0 30px 80px rgba(0, 0, 0, 0.95)',
           transition: 'width 200ms ease, height 200ms ease, border-radius 200ms ease',
         }}
@@ -570,8 +570,8 @@ export default function FilePreviewModal({
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             padding: '0.75rem 1.15rem',
-            background: '#121217',
-            borderBottom: '1px solid #27272a',
+            background: 'var(--mono-121217)',
+            borderBottom: '1px solid var(--mono-27272a)',
             gap: '0.6rem 1rem',
             flexShrink: 0,
           }}
@@ -583,8 +583,8 @@ export default function FilePreviewModal({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                background: 'rgba(var(--ink-rgb), 0.05)',
+                border: '1px solid rgba(var(--ink-rgb), 0.1)',
                 padding: '0.45rem',
                 borderRadius: '8px',
                 flexShrink: 0,
@@ -595,7 +595,7 @@ export default function FilePreviewModal({
             <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
               <span
                 style={{
-                  color: '#ffffff',
+                  color: 'var(--mono-ffffff)',
                   fontSize: '0.925rem',
                   fontWeight: 600,
                   overflow: 'hidden',
@@ -610,8 +610,8 @@ export default function FilePreviewModal({
                 <span
                   style={{
                     fontSize: '0.65rem',
-                    background: '#27272a',
-                    color: '#e4e4e7',
+                    background: 'var(--mono-27272a)',
+                    color: 'var(--mono-e4e4e7)',
                     padding: '0.1rem 0.45rem',
                     borderRadius: '4px',
                     fontWeight: 700,
@@ -643,13 +643,13 @@ export default function FilePreviewModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end', maxWidth: '100%' }}>
             {/* Image zoom controls */}
             {isImg && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', background: '#1c1c22', padding: '0.2rem 0.5rem', borderRadius: '6px', border: '1px solid #2e2e36' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'var(--mono-1c1c22)', padding: '0.2rem 0.5rem', borderRadius: '6px', border: '1px solid var(--mono-2e2e36)' }}>
                 <button
                   type="button"
                   onClick={() => setZoom(z => Math.max(0.25, Number((z - 0.1).toFixed(2))))}
                   className="btn btn-ghost"
-                  style={{ padding: '0.25rem', borderRadius: '4px', color: '#a1a1aa' }}
-                  title="Zoom Out (-)"
+                  style={{ padding: '0.25rem', borderRadius: '4px', color: 'var(--mono-a1a1aa)' }}
+                  title="缩小（-）"
                 >
                   <ZoomOut size={14} />
                 </button>
@@ -670,14 +670,14 @@ export default function FilePreviewModal({
                     cursor: 'ew-resize',
                     height: '4px',
                   }}
-                  title="Drag slider to zoom"
+                  title="拖动滑块缩放"
                 />
                 <button
                   type="button"
                   onClick={() => setZoom(z => Math.min(4, Number((z + 0.1).toFixed(2))))}
                   className="btn btn-ghost"
-                  style={{ padding: '0.25rem', borderRadius: '4px', color: '#a1a1aa' }}
-                  title="Zoom In (+)"
+                  style={{ padding: '0.25rem', borderRadius: '4px', color: 'var(--mono-a1a1aa)' }}
+                  title="放大（+）"
                 >
                   <ZoomIn size={14} />
                 </button>
@@ -689,14 +689,14 @@ export default function FilePreviewModal({
                   style={{
                     fontSize: '0.725rem',
                     fontWeight: 600,
-                    color: '#ffffff',
+                    color: 'var(--mono-ffffff)',
                     padding: '0 0.25rem',
                     cursor: 'pointer',
                     userSelect: 'none',
                     minWidth: '38px',
                     textAlign: 'center',
                   }}
-                  title="Click to reset (100%)"
+                  title="点击重置（100%）"
                 >
                   {Math.round(zoom * 100)}%
                 </span>
@@ -704,8 +704,8 @@ export default function FilePreviewModal({
                   type="button"
                   onClick={() => setRotation(r => (r + 90) % 360)}
                   className="btn btn-ghost"
-                  style={{ padding: '0.25rem', borderRadius: '4px', color: '#a1a1aa' }}
-                  title="Rotate 90°"
+                  style={{ padding: '0.25rem', borderRadius: '4px', color: 'var(--mono-a1a1aa)' }}
+                  title="旋转 90°"
                 >
                   <RotateCw size={13} />
                 </button>
@@ -725,12 +725,12 @@ export default function FilePreviewModal({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.35rem',
-                    background: wrapText ? '#27272a' : 'transparent',
-                    color: wrapText ? '#ffffff' : '#a1a1aa',
+                    background: wrapText ? 'var(--mono-27272a)' : 'transparent',
+                    color: wrapText ? 'var(--mono-ffffff)' : 'var(--mono-a1a1aa)',
                   }}
-                  title={wrapText ? 'Disable line wrap' : 'Enable line wrap'}
+                  title={wrapText ? '关闭自动换行' : '开启自动换行'}
                 >
-                  <WrapText size={14} /> Wrap
+                  <WrapText size={14} /> 换行
                 </button>
                 <button
                   type="button"
@@ -743,10 +743,10 @@ export default function FilePreviewModal({
                     alignItems: 'center',
                     gap: '0.35rem',
                   }}
-                  title="Copy file text"
+                  title="复制文件内容"
                 >
                   {textCopied ? <Check size={14} style={{ color: '#4ade80' }} /> : <Copy size={14} />}
-                  {textCopied ? 'Copied' : 'Copy'}
+                  {textCopied ? '已复制' : '复制'}
                 </button>
               </>
             )}
@@ -757,8 +757,8 @@ export default function FilePreviewModal({
                 type="button"
                 onClick={() => setIsFullscreen(f => !f)}
                 className="btn btn-ghost"
-                style={{ padding: '0.4rem', color: '#a1a1aa' }}
-                title={isFullscreen ? 'Exit full screen' : 'Expand full screen'}
+                style={{ padding: '0.4rem', color: 'var(--mono-a1a1aa)' }}
+                title={isFullscreen ? '退出全屏' : '全屏'}
               >
                 {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
               </button>
@@ -787,9 +787,9 @@ export default function FilePreviewModal({
                 alignItems: 'center',
                 gap: '0.35rem',
               }}
-              title="Download file"
+              title="下载文件"
             >
-              <Download size={14} /> Download
+              <Download size={14} /> 下载
             </button>
 
             {/* Optional Delete Button (LivePad mode) */}
@@ -799,7 +799,7 @@ export default function FilePreviewModal({
                 onClick={() => onDelete(file)}
                 className="btn btn-ghost"
                 style={{ padding: '0.4rem', color: '#ef4444' }}
-                title="Delete file"
+                title="删除文件"
               >
                 <Trash2 size={16} />
               </button>
@@ -810,10 +810,10 @@ export default function FilePreviewModal({
               type="button"
               onClick={onClose}
               className="btn btn-ghost"
-              style={{ padding: '0.4rem', color: '#a1a1aa' }}
-              title="Close (Esc)"
-              onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
-              onMouseLeave={e => (e.currentTarget.style.color = '#a1a1aa')}
+              style={{ padding: '0.4rem', color: 'var(--mono-a1a1aa)' }}
+              title="关闭（Esc）"
+              onMouseEnter={e => (e.currentTarget.style.color = 'var(--mono-ffffff)')}
+              onMouseLeave={e => (e.currentTarget.style.color = 'var(--mono-a1a1aa)')}
             >
               <X size={20} />
             </button>
@@ -829,7 +829,7 @@ export default function FilePreviewModal({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: isImg ? '#0a0a0e' : '#040406',
+            background: isImg ? 'var(--mono-0a0a0e)' : 'var(--mono-040406)',
             minHeight: isImg ? '280px' : undefined,
             maxHeight: isFullscreen ? 'calc(100vh - 60px)' : isImg ? 'calc(85vh - 60px)' : undefined,
           }}
@@ -884,7 +884,7 @@ export default function FilePreviewModal({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: '#000000',
+                background: 'var(--mono-000000)',
                 padding: '0.5rem',
               }}
             >
@@ -907,7 +907,7 @@ export default function FilePreviewModal({
                   maxHeight: isFullscreen ? '94vh' : 'calc(86vh - 80px)',
                   objectFit: 'contain',
                   borderRadius: isFullscreen ? 0 : '8px',
-                  background: '#000000',
+                  background: 'var(--mono-000000)',
                 }}
               />
             </div>
@@ -924,9 +924,9 @@ export default function FilePreviewModal({
                 padding: '3rem 2rem',
                 width: '100%',
                 maxWidth: '480px',
-                background: '#0b0b0f',
+                background: 'var(--mono-0b0b0f)',
                 borderRadius: '16px',
-                border: '1px solid #27272a',
+                border: '1px solid var(--mono-27272a)',
                 margin: 'auto',
                 boxShadow: '0 20px 50px rgba(0,0,0,0.6)',
               }}
@@ -949,7 +949,7 @@ export default function FilePreviewModal({
                     margin: 0,
                     fontSize: '1.1rem',
                     fontWeight: 700,
-                    color: '#ffffff',
+                    color: 'var(--mono-ffffff)',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -958,7 +958,7 @@ export default function FilePreviewModal({
                   {file.name}
                 </p>
                 <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  {badge} Audio Stream · {file.size ? formatBytes(file.size) : 'Ready'}
+                  {badge} 音频 · {file.size ? formatBytes(file.size) : '就绪'}
                 </p>
               </div>
 
@@ -980,13 +980,13 @@ export default function FilePreviewModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '0.45rem 1rem',
-                  background: '#15151a',
-                  borderBottom: '1px solid #27272a',
+                  background: 'var(--mono-15151a)',
+                  borderBottom: '1px solid var(--mono-27272a)',
                   fontSize: '0.775rem',
                   color: 'var(--text-muted)',
                 }}
               >
-                <span>Viewing PDF Document</span>
+                <span>PDF 文档</span>
                 <a
                   href={pdfUrl ?? file.url}
                   target="_blank"
@@ -999,12 +999,12 @@ export default function FilePreviewModal({
                     textDecoration: 'none',
                   }}
                 >
-                  Open in new tab <ExternalLink size={12} />
+                  在新标签页打开 <ExternalLink size={12} />
                 </a>
               </div>
               {!pdfUrl && (
                 <p style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                  {pdfError ? 'This PDF could not be loaded. Try downloading it instead.' : 'Loading PDF…'}
+                  {pdfError ? '无法加载 PDF，请尝试下载。' : '正在加载 PDF…'}
                 </p>
               )}
               {pdfUrl && <iframe
@@ -1014,7 +1014,7 @@ export default function FilePreviewModal({
                   width: '100%',
                   height: '100%',
                   border: 'none',
-                  background: '#ffffff',
+                  background: 'var(--mono-ffffff)',
                 }}
               />}
             </div>
@@ -1022,7 +1022,7 @@ export default function FilePreviewModal({
 
           {/* ── 5. Code & Text Viewer (Syntax Highlighted, Line Numbers) ────── */}
           {isCode && (
-            <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#070709' }}>
+            <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: 'var(--mono-070709)' }}>
               {/* Search filter in text */}
               <div
                 style={{
@@ -1030,24 +1030,24 @@ export default function FilePreviewModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '0.4rem 1rem',
-                  background: '#0f0f13',
-                  borderBottom: '1px solid #27272a',
+                  background: 'var(--mono-0f0f13)',
+                  borderBottom: '1px solid var(--mono-27272a)',
                   gap: '1rem',
                   flexShrink: 0,
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1, maxWidth: '320px' }}>
-                  <Search size={14} style={{ color: '#71717a' }} />
+                  <Search size={14} style={{ color: 'var(--mono-71717a)' }} />
                   <input
                     type="text"
                     value={textSearchQuery}
                     onChange={e => setTextSearchQuery(e.target.value)}
-                    placeholder="Find in file..."
+                    placeholder="在文件中查找…"
                     style={{
                       background: 'transparent',
                       border: 'none',
                       outline: 'none',
-                      color: '#ffffff',
+                      color: 'var(--mono-ffffff)',
                       fontSize: '0.8rem',
                       width: '100%',
                     }}
@@ -1057,7 +1057,7 @@ export default function FilePreviewModal({
                       type="button"
                       onClick={() => setTextSearchQuery('')}
                       className="btn btn-ghost"
-                      style={{ padding: '0.1rem 0.3rem', color: '#71717a' }}
+                      style={{ padding: '0.1rem 0.3rem', color: 'var(--mono-71717a)' }}
                     >
                       <X size={12} />
                     </button>
@@ -1085,7 +1085,7 @@ export default function FilePreviewModal({
                 {textLoading ? (
                   <div style={{ padding: '4rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                     <div className="spinner" style={{ width: 24, height: 24, margin: '0 auto 1rem' }} />
-                    <p style={{ margin: 0, fontSize: '0.9rem' }}>Loading file text...</p>
+                    <p style={{ margin: 0, fontSize: '0.9rem' }}>正在加载文本…</p>
                   </div>
                 ) : textError ? (
                   <div style={{ padding: '4rem 2rem', textAlign: 'center', color: '#ef4444' }}>
@@ -1107,9 +1107,9 @@ export default function FilePreviewModal({
                         userSelect: 'none',
                         textAlign: 'right',
                         padding: '0 0.85rem 0 1rem',
-                        color: '#52525b',
-                        borderRight: '1px solid #1f1f26',
-                        background: '#070709',
+                        color: 'var(--mono-52525b)',
+                        borderRight: '1px solid var(--mono-1f1f26)',
+                        background: 'var(--mono-070709)',
                         flexShrink: 0,
                       }}
                     >
@@ -1123,7 +1123,7 @@ export default function FilePreviewModal({
                       style={{
                         margin: 0,
                         padding: '0 1.25rem',
-                        color: '#f4f4f5',
+                        color: 'var(--mono-f4f4f5)',
                         background: 'transparent',
                         whiteSpace: wrapText ? 'pre-wrap' : 'pre',
                         wordBreak: wrapText ? 'break-word' : 'normal',
@@ -1131,7 +1131,7 @@ export default function FilePreviewModal({
                         flex: 1,
                       }}
                     >
-                      <code dangerouslySetInnerHTML={{ __html: highlightedHtml || '(Empty file)' }} />
+                      <code dangerouslySetInnerHTML={{ __html: highlightedHtml || '（空文件）' }} />
                     </pre>
                   </div>
                 )}
@@ -1147,7 +1147,7 @@ export default function FilePreviewModal({
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
-                background: '#09090d',
+                background: 'var(--mono-09090d)',
               }}
             >
               {/* Archive header banner & search */}
@@ -1157,16 +1157,16 @@ export default function FilePreviewModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '0.75rem 1.25rem',
-                  background: '#121217',
-                  borderBottom: '1px solid #27272a',
+                  background: 'var(--mono-121217)',
+                  borderBottom: '1px solid var(--mono-27272a)',
                   flexWrap: 'wrap',
                   gap: '0.75rem',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Sparkles size={16} style={{ color: '#10b981' }} />
-                  <span style={{ fontSize: '0.875rem', fontWeight: 600, color: '#ffffff' }}>
-                    Archive Inspector
+                  <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--mono-ffffff)' }}>
+                    压缩包预览
                   </span>
                   {zipEntries && (
                     <span
@@ -1180,7 +1180,7 @@ export default function FilePreviewModal({
                         fontWeight: 600,
                       }}
                     >
-                      {zipEntries.filter(e => !e.isDir).length} files
+                      {zipEntries.filter(e => !e.isDir).length} 个文件
                     </span>
                   )}
                 </div>
@@ -1190,24 +1190,24 @@ export default function FilePreviewModal({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.5rem',
-                    background: '#070709',
-                    border: '1px solid #27272a',
+                    background: 'var(--mono-070709)',
+                    border: '1px solid var(--mono-27272a)',
                     padding: '0.3rem 0.6rem',
                     borderRadius: '6px',
                     width: '260px',
                   }}
                 >
-                  <Search size={14} style={{ color: '#71717a' }} />
+                  <Search size={14} style={{ color: 'var(--mono-71717a)' }} />
                   <input
                     type="text"
                     value={zipSearchQuery}
                     onChange={e => setZipSearchQuery(e.target.value)}
-                    placeholder="Search inside archive..."
+                    placeholder="搜索压缩包内容…"
                     style={{
                       background: 'transparent',
                       border: 'none',
                       outline: 'none',
-                      color: '#ffffff',
+                      color: 'var(--mono-ffffff)',
                       fontSize: '0.8rem',
                       width: '100%',
                     }}
@@ -1217,7 +1217,7 @@ export default function FilePreviewModal({
                       type="button"
                       onClick={() => setZipSearchQuery('')}
                       className="btn btn-ghost"
-                      style={{ padding: '0.1rem 0.2rem', color: '#71717a' }}
+                      style={{ padding: '0.1rem 0.2rem', color: 'var(--mono-71717a)' }}
                     >
                       <X size={12} />
                     </button>
@@ -1230,7 +1230,7 @@ export default function FilePreviewModal({
                 {zipLoading ? (
                   <div style={{ padding: '4rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                     <div className="spinner" style={{ width: 24, height: 24, margin: '0 auto 1rem' }} />
-                    <p style={{ margin: 0, fontSize: '0.9rem' }}>Extracting archive manifest in browser...</p>
+                    <p style={{ margin: 0, fontSize: '0.9rem' }}>浏览器正在读取文件列表…</p>
                   </div>
                 ) : zipError ? (
                   <div
@@ -1243,7 +1243,7 @@ export default function FilePreviewModal({
                       gap: '1rem',
                     }}
                   >
-                    <ArchiveIcon size={44} style={{ color: '#71717a' }} />
+                    <ArchiveIcon size={44} style={{ color: 'var(--mono-71717a)' }} />
                     <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', maxWidth: '400px', margin: 0 }}>
                       {zipError}
                     </p>
@@ -1253,12 +1253,12 @@ export default function FilePreviewModal({
                       className="btn btn-secondary"
                       style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.825rem' }}
                     >
-                      <Download size={14} /> Download Archive Directly
+                      <Download size={14} /> 直接下载压缩包
                     </button>
                   </div>
                 ) : filteredZipEntries.length === 0 ? (
                   <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    No files found matching &ldquo;{zipSearchQuery}&rdquo;
+                    没有找到匹配的文件“{zipSearchQuery}&rdquo;
                   </div>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
@@ -1271,8 +1271,8 @@ export default function FilePreviewModal({
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             padding: '0.55rem 0.85rem',
-                            background: '#0d0d12',
-                            border: '1px solid #1f1f26',
+                            background: 'var(--mono-0d0d12)',
+                            border: '1px solid var(--mono-1f1f26)',
                             borderRadius: '8px',
                             gap: '0.75rem',
                           }}
@@ -1285,7 +1285,7 @@ export default function FilePreviewModal({
                             )}
                             <span
                               style={{
-                                color: entry.isDir ? '#93c5fd' : '#ffffff',
+                                color: entry.isDir ? '#93c5fd' : 'var(--mono-ffffff)',
                                 fontSize: '0.825rem',
                                 fontFamily: 'var(--font-mono, monospace)',
                                 overflow: 'hidden',
@@ -1317,9 +1317,9 @@ export default function FilePreviewModal({
                                   gap: '0.25rem',
                                   color: '#38bdf8',
                                 }}
-                                title="Extract this file"
+                                title="提取此文件"
                               >
-                                <Download size={13} /> Extract
+                                <Download size={13} /> 提取
                               </button>
                             )}
                           </div>
@@ -1347,8 +1347,8 @@ export default function FilePreviewModal({
             >
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid #27272a',
+                  background: 'rgba(var(--ink-rgb), 0.04)',
+                  border: '1px solid var(--mono-27272a)',
                   padding: '1.75rem',
                   borderRadius: '50%',
                 }}
@@ -1356,15 +1356,15 @@ export default function FilePreviewModal({
                 <FileIcon size={48} style={{ color: '#94a3b8' }} />
               </div>
               <div>
-                <h3 style={{ margin: 0, color: '#ffffff', fontSize: '1.2rem', fontWeight: 700 }}>
+                <h3 style={{ margin: 0, color: 'var(--mono-ffffff)', fontSize: '1.2rem', fontWeight: 700 }}>
                   {file.name}
                 </h3>
                 <p style={{ margin: '0.4rem 0 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-                  {badge} file · {file.size ? formatBytes(file.size) : 'Ready to download'} · {effectiveMime}
+                  {badge} 文件 · {file.size ? formatBytes(file.size) : '可以下载'} · {effectiveMime}
                 </p>
               </div>
               <p style={{ margin: 0, color: 'var(--text-dim)', fontSize: '0.8rem', lineHeight: 1.5 }}>
-                Direct preview is not available for this binary format. You can download the file to open it with your device&rsquo;s native application.
+                此格式不支持直接预览，请下载后打开。
               </p>
               <button
                 type="button"
@@ -1372,7 +1372,7 @@ export default function FilePreviewModal({
                 className="btn btn-primary"
                 style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', padding: '0.6rem 1.25rem', marginTop: '0.5rem' }}
               >
-                <Download size={16} /> Download File
+                <Download size={16} /> 下载文件
               </button>
             </div>
           )}

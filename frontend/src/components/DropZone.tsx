@@ -50,7 +50,7 @@ export default function DropZone({
       // Without allowLarge, each file must fit a normal KV share
       const oversizedFiles = newFiles.filter(f => f.size > MAX_PER_FILE)
       if (!allowLarge && oversizedFiles.length > 0) {
-        setError(`File "${oversizedFiles[0].name}" exceeds ${formatBytes(MAX_PER_FILE)} per-file limit. Use Clip Beam (clip.foo.ng/beam) to send big files directly.`)
+        setError(`文件「${oversizedFiles[0].name}」超过单文件上限，请使用 Clip Beam 直传。`)
         return
       }
 
@@ -62,13 +62,13 @@ export default function DropZone({
         const totalSize = updated.reduce((acc, f) => acc + f.size, 0)
 
         if (updated.length > MAX_FILES) {
-          setError(`You can share up to ${MAX_FILES} files at once.`)
+          setError(`一次最多分享 ${MAX_FILES} 个文件。`)
           return prev
         }
         if (totalSize > maxBytes) {
           setError(allowLarge
-            ? `Files can be up to ${formatBytes(maxBytes)} in total. Use Clip Beam (clip.foo.ng/beam) to send more directly.`
-            : `Total files size exceeds ${formatBytes(maxBytes)} limit.`)
+            ? `文件总大小上限为 ${formatBytes(maxBytes)}，请使用 Clip Beam 直传。`
+            : `文件总大小超过 ${formatBytes(maxBytes)} 上限。`)
           return prev
         }
 
@@ -141,21 +141,21 @@ export default function DropZone({
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {/* Header row */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '0.8rem', color: '#ffffff', fontWeight: 600, letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--mono-ffffff)', fontWeight: 600, letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 {isDone ? (
                   <>
-                    <Check size={14} style={{ color: '#ffffff' }} />
-                    <span>UPLOAD COMPLETE</span>
+                    <Check size={14} style={{ color: 'var(--mono-ffffff)' }} />
+                    <span>上传完成</span>
                   </>
                 ) : (
-                  `UPLOADING${uploadingFileNames.length > 1 ? ` ${uploadingFileNames.length} FILES` : ''}…`
+                  `正在上传${uploadingFileNames.length > 1 ? ` ${uploadingFileNames.length} 个文件` : ''}…`
                 )}
               </span>
               <span
                 style={{
                   fontSize: '0.875rem',
                   fontWeight: 700,
-                  color: '#ffffff',
+                  color: 'var(--mono-ffffff)',
                   fontVariantNumeric: 'tabular-nums',
                   transition: 'color 300ms ease',
                 }}
@@ -169,7 +169,7 @@ export default function DropZone({
               style={{
                 width: '100%',
                 height: '6px',
-                background: '#1a1a1a',
+                background: 'var(--mono-1a1a1a)',
                 borderRadius: '3px',
                 overflow: 'hidden',
               }}
@@ -181,8 +181,8 @@ export default function DropZone({
                   borderRadius: '3px',
                   transition: 'width 150ms ease-out, background 300ms ease',
                   background: isDone
-                    ? '#ffffff'
-                    : 'linear-gradient(90deg, #ffffff 0%, #a1a1aa 50%, #ffffff 100%)',
+                    ? 'var(--mono-ffffff)'
+                    : 'linear-gradient(90deg, var(--mono-ffffff) 0%, var(--mono-a1a1aa) 50%, var(--mono-ffffff) 100%)',
                   backgroundSize: '200% 100%',
                   animation: isDone ? 'none' : 'clipShimmer 1.4s linear infinite',
                 }}
@@ -197,7 +197,7 @@ export default function DropZone({
                     key={i}
                     style={{
                       fontSize: '0.775rem',
-                      color: '#71717a',
+                      color: 'var(--mono-71717a)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -207,14 +207,14 @@ export default function DropZone({
                   </span>
                 ))}
                 {extra > 0 && (
-                  <span style={{ fontSize: '0.775rem', color: '#52525b' }}>+{extra} more</span>
+                  <span style={{ fontSize: '0.775rem', color: 'var(--mono-52525b)' }}>另有 {extra} 项</span>
                 )}
               </div>
             )}
 
             {isDone && (
               <span style={{ fontSize: '0.775rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>
-                Syncing to all devices…
+                正在同步至所有设备…
               </span>
             )}
           </div>
@@ -252,10 +252,10 @@ export default function DropZone({
           <div style={{ width: '100%', height: height === '100%' ? '100%' : undefined, maxHeight: height === '100%' ? undefined : '408px', display: 'flex', flexDirection: 'column', gap: '0.6rem', minHeight: 0, textAlign: 'left' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', flexShrink: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.8rem', color: '#ffffff', fontWeight: 600 }}>
-                  {selectedFiles.length} file{selectedFiles.length > 1 ? 's' : ''} selected
+                <span style={{ fontSize: '0.8rem', color: 'var(--mono-ffffff)', fontWeight: 600 }}>
+                  已选 {selectedFiles.length} 个文件
                   <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
-                    {' '}· {formatBytes(selectedFiles.reduce((a, f) => a + f.size, 0))} of {formatBytes(maxBytes)}
+                    {' '}· {formatBytes(selectedFiles.reduce((a, f) => a + f.size, 0))} / {formatBytes(maxBytes)}
                   </span>
                 </span>
                 <span style={{ display: 'inline-flex', gap: '0.25rem' }}>
@@ -265,7 +265,7 @@ export default function DropZone({
                     className="btn btn-ghost"
                     style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem', gap: '0.25rem' }}
                   >
-                    <Plus size={12} /> Add more
+                    <Plus size={12} /> 继续添加
                   </button>
                   <button
                     type="button"
@@ -273,7 +273,7 @@ export default function DropZone({
                     className="btn btn-ghost"
                     style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}
                   >
-                    Clear all
+                    清空
                   </button>
                 </span>
               </div>
@@ -282,8 +282,8 @@ export default function DropZone({
                 const used = selectedFiles.reduce((a, f) => a + f.size, 0)
                 const pct = Math.min(100, (used / maxBytes) * 100)
                 return (
-                  <div style={{ width: '100%', height: '4px', background: '#18181b', borderRadius: '2px', overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${pct}%`, background: '#ffffff', borderRadius: '2px', transition: 'width 200ms ease' }} />
+                  <div style={{ width: '100%', height: '4px', background: 'var(--mono-18181b)', borderRadius: '2px', overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${pct}%`, background: 'var(--mono-ffffff)', borderRadius: '2px', transition: 'width 200ms ease' }} />
                   </div>
                 )
               })()}
@@ -294,7 +294,7 @@ export default function DropZone({
               <div
                 key={`${file.name}-${idx}`}
                 className="dropzone__selected"
-                style={{ padding: '0.4rem 0.6rem', background: '#0a0a0a', borderRadius: '8px', border: '1px solid #262626' }}
+                style={{ padding: '0.4rem 0.6rem', background: 'var(--mono-0a0a0a)', borderRadius: '8px', border: '1px solid var(--mono-262626)' }}
               >
                 <FileIcon />
                 <div className="dropzone__info">
@@ -305,7 +305,7 @@ export default function DropZone({
                   type="button"
                   className="dropzone__clear btn btn-ghost"
                   onClick={(e) => removeFile(idx, e)}
-                  title="Remove file"
+                  title="移除文件"
                 >
                   <X size={14} />
                 </button>
@@ -316,11 +316,9 @@ export default function DropZone({
         ) : (
           <div className="dropzone__empty">
             <UploadIcon />
-            <p>Drop file(s) here or <span className="dropzone__link">browse</span></p>
+            <p>拖放文件到这里或 <span className="dropzone__link">浏览文件</span></p>
             <p className="dropzone__hint">
-              {allowLarge
-                ? `Any number of files · Up to ${formatBytes(maxBytes)} in total`
-                : `Attach multiple files · Max ${formatBytes(maxBytes)} total`}
+              支持多文件 · 总计最多 {formatBytes(maxBytes)}
             </p>
           </div>
         )}
@@ -330,7 +328,7 @@ export default function DropZone({
 
       <style>{`
         .dropzone {
-          border: 1px dashed #262626;
+          border: 1px dashed var(--mono-262626);
           border-radius: 12px;
           display: flex;
           align-items: center;
@@ -339,26 +337,26 @@ export default function DropZone({
           text-align: center;
           cursor: pointer;
           transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
-          background: #050505;
+          background: var(--mono-050505);
           box-sizing: border-box;
         }
         .dropzone:hover, .dropzone--over {
-          border-color: #ffffff;
-          background: #0d0d0d;
+          border-color: var(--mono-ffffff);
+          background: var(--mono-0d0d0d);
         }
         .dropzone--filled { align-items: stretch; justify-content: flex-start; cursor: default; text-align: left; }
-        .dropzone--filled:hover { border-color: #3f3f46; background: #050505; }
-        .dropzone--filled.dropzone--over { border-color: #ffffff; background: #0d0d0d; }
+        .dropzone--filled:hover { border-color: var(--mono-3f3f46); background: var(--mono-050505); }
+        .dropzone--filled.dropzone--over { border-color: var(--mono-ffffff); background: var(--mono-0d0d0d); }
         .dropzone__empty { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
-        .dropzone__empty p { color: #a1a1aa; font-size: 0.875rem; }
-        .dropzone__link { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
-        .dropzone__hint { font-size: 0.775rem !important; color: #52525b !important; }
+        .dropzone__empty p { color: var(--mono-a1a1aa); font-size: 0.875rem; }
+        .dropzone__link { color: var(--mono-ffffff); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+        .dropzone__hint { font-size: 0.775rem !important; color: var(--mono-52525b) !important; }
         .dropzone__selected { display: flex; align-items: center; gap: 0.75rem; text-align: left; }
         .dropzone__info { flex: 1; min-width: 0; }
-        .dropzone__name { display: block; font-size: 0.85rem; font-weight: 500; color: #ffffff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .dropzone__size { font-size: 0.75rem; color: #a1a1aa; }
-        .dropzone__clear { padding: 0.25rem 0.5rem; font-size: 0.75rem; flex-shrink: 0; color: #a1a1aa; }
-        .dropzone__clear:hover { color: #ffffff; }
+        .dropzone__name { display: block; font-size: 0.85rem; font-weight: 500; color: var(--mono-ffffff); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .dropzone__size { font-size: 0.75rem; color: var(--mono-a1a1aa); }
+        .dropzone__clear { padding: 0.25rem 0.5rem; font-size: 0.75rem; flex-shrink: 0; color: var(--mono-a1a1aa); }
+        .dropzone__clear:hover { color: var(--mono-ffffff); }
       `}</style>
     </div>
   )
@@ -366,7 +364,7 @@ export default function DropZone({
 
 function UploadIcon() {
   return (
-    <svg className="dropzone__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '0.25rem' }}>
+    <svg className="dropzone__icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--mono-a1a1aa)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: '0.25rem' }}>
       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
       <polyline points="17 8 12 3 7 8" />
       <line x1="12" y1="3" x2="12" y2="15" />
@@ -376,7 +374,7 @@ function UploadIcon() {
 
 function FileIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--mono-ffffff)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
       <polyline points="14 2 14 8 20 8" />
     </svg>

@@ -20,17 +20,17 @@ export function radarPosition(i: number): { x: number; y: number } {
 }
 
 function badge(p: NearbyEntry, connected: boolean): string | null {
-  if (connected) return 'Connected'
-  if (p.status === 'invited') return 'Asked'
-  if (p.status === 'accepted') return 'Joining'
-  if (p.status === 'declined') return 'Declined'
+  if (connected) return '已连接'
+  if (p.status === 'invited') return '已请求'
+  if (p.status === 'accepted') return '正在加入'
+  if (p.status === 'declined') return '已拒绝'
   return null
 }
 
 /** Receivers on this network as avatars on a radar. Tap to select several, then send the request. */
 export default function Radar({ people, selected, connected, onToggle }: RadarProps) {
   return (
-    <div className="beam-radar" role="group" aria-label="People nearby">
+    <div className="beam-radar" role="group" aria-label="附近设备">
       <div className="beam-radar-ring beam-radar-ring-1" />
       <div className="beam-radar-ring beam-radar-ring-2" />
       <div className="beam-radar-ring beam-radar-ring-3" />
@@ -56,7 +56,7 @@ export default function Radar({ people, selected, connected, onToggle }: RadarPr
             disabled={busy}
             onClick={() => onToggle(p.id)}
           >
-            <span className="beam-peer-avatar" style={{ background: `${colorForId(p.name)}33`, borderColor: isSelected ? '#fff' : colorForId(p.name) }}>
+            <span className="beam-peer-avatar" style={{ background: `${colorForId(p.name)}33`, borderColor: isSelected ? 'var(--mono-ffffff)' : colorForId(p.name) }}>
               <span aria-hidden="true">{avatarFor(p.name)}</span>
               {isSelected && <span className="beam-peer-check"><Check size={11} strokeWidth={3} /></span>}
             </span>

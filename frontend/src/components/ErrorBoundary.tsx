@@ -13,9 +13,9 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, { 
     return (
       <div className="page-loader" role="alert">
         <div className="page-error">
-          <h1>Something did not load</h1>
-          <p>Clip may have just been updated. Reloading usually fixes it.</p>
-          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>Reload</button>
+          <h1>页面加载失败</h1>
+          <p>Clip 可能刚刚更新，请刷新页面。</p>
+          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>重新加载</button>
         </div>
       </div>
     )

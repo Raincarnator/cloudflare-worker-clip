@@ -198,10 +198,10 @@ export async function requestBigDownload(slug: string, n = 1, inline = false): P
 }
 
 export function downloadProblem(error: Exclude<DownloadAnswer, { url: string }>['error']): string {
-  return error === 'download_limit' ? 'Downloads of large files are paused for today because the daily download limit was reached. Please try again tomorrow.'
-    : error === 'rate_limited' ? 'Too many download attempts. Please wait a couple of minutes and try again.'
-    : error === 'gone' ? 'These files have been deleted.'
-    : 'Could not start the download. Check your connection and try again.'
+  return error === 'download_limit' ? '今天的下载流量已用完，大文件下载已暂停。'
+    : error === 'rate_limited' ? '下载请求过多，请稍后重试。'
+    : error === 'gone' ? '这些文件已删除。'
+    : '无法开始下载，请检查网络后重试。'
 }
 
 export async function deleteBig(slug: string, token: string): Promise<boolean> {

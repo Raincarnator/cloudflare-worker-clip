@@ -11,9 +11,9 @@ export default function AlternativesHubPage() {
   const items = Object.values(ALTERNATIVES)
 
   useSeo({
-    title: 'Clip Alternatives & Comparisons - Free File & Text Sharing',
-    description: 'Compare Clip and Clip Beam against WeTransfer, Snapdrop, PairDrop, Wormhole, Smash, SwissTransfer, Filemail, Rentry, Pastebin, Google Drive & Dropbox.',
-    canonicalUrl: 'https://clip.foo.ng/alternatives',
+    title: 'Clip 与同类工具对比',
+    description: '对比 Clip、Clip Beam 和其他文件分享工具。',
+    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/alternatives',
   })
 
   return (
@@ -21,12 +21,12 @@ export default function AlternativesHubPage() {
       <SeoNav />
 
       <header className="alt-hero">
-        <span className="sx-eyebrow">Honest comparisons</span>
-        <h1>Clip vs Top File Sharing &amp; Pastebin Tools</h1>
-        <p>Side-by-side comparisons of size limits, client-side AES-256 encryption, P2P browser transfers, custom links, and when another tool is the better fit.</p>
+        <span className="sx-eyebrow">工具对比</span>
+        <h1>Clip 与常用文件和文本分享工具</h1>
+        <p>比较文件大小限制、客户端加密和隐私保护。</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/beam" className="lp-btn lp-btn-ghost">Open Clip Beam</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/beam" className="lp-btn lp-btn-ghost">打开 Clip Beam</Link>
         </div>
       </header>
 
@@ -38,7 +38,7 @@ export default function AlternativesHubPage() {
               <span className="hub-eyebrow">{item.eyebrow}</span>
               <h2>{item.h1}</h2>
               <p>{item.description}</p>
-              <span className="hub-link">Read comparison <ArrowRight size={14} /></span>
+              <span className="hub-link">查看对比 <ArrowRight size={14} /></span>
             </Link>
           ))}
         </div>
@@ -46,11 +46,11 @@ export default function AlternativesHubPage() {
 
       <section className="sx-cta">
         <div className="sx-cta-glow" />
-        <h2>Share something in seconds.</h2>
-        <p>No account, no upload queue, no email address.</p>
+        <h2>几秒钟即可分享。</h2>
+        <p>无需账号、排队或邮箱。</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/beam" className="lp-btn lp-btn-ghost">Send with Beam</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/beam" className="lp-btn lp-btn-ghost">使用 Beam 发送</Link>
         </div>
       </section>
 

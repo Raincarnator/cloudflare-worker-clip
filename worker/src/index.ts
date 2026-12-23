@@ -744,7 +744,18 @@ app.delete('/api/big/:slug',             handleBigDelete)
 app.get('/api/health', (c) => c.json({ ok: true }))
 
 export default {
-  fetch: app.fetch.bind(app),
+  async fetch(request: Request, env: Env & { ASSETS?: Fetcher }, ctx: ExecutionContext) {
+    const url = new URL(request.url)
+    // Keep API, WebSocket and terminal requests on Hono, including browser navigations.
+    if (!env.ASSETS || !['GET', 'HEAD'].includes(request.method) ||
+        /^\/(api|9ai|r|z|f|raw|zip)(\/|$)/.test(url.pathname) || /^\/[^/]+\/raw$/.test(url.pathname)) {
+      return app.fetch(request, env, ctx)
+    }
+    if (url.pathname === '/film.mp4') url.pathname = '/film-src.mp4'
+    const asset = await env.ASSETS.fetch(new Request(url, request))
+    if (asset.status !== 404) return asset
+    return env.ASSETS.fetch(new Request(new URL('/', url), request))
+  },
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
     const routerKey = env.NINEAI_ROUTER_KEY || env.ROUTER_KEY
     ctx.waitUntil(Promise.allSettled([

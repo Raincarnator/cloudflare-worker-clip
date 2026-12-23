@@ -1,35 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CV18KGS729"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-CV18KGS729', {
-        send_page_view: false
-      });
+      let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      try {
+        const saved = localStorage.getItem('clip-theme')
+        if (saved === 'light' || saved === 'dark') theme = saved
+      } catch {}
+      document.documentElement.dataset.theme = theme
     </script>
     
     <!-- Primary SEO Title & Description -->
-    <title>Clip - Free File Sharing &amp; Text Sharing | Encrypted Pastebin</title>
-    <meta name="description" content="Clip is a free, zero-account file and text sharing platform. Share code, notes, and files with client-side encryption, custom URLs, and real-time live sync." />
+    <title>Clip - 免费分享文件和文本</title>
+    <meta name="description" content="无需注册即可分享文本、代码和文件，支持本地加密、自定义网址和实时协作。" />
     <meta name="keywords" content="file sharing, text sharing, anonymous file sharing, free file sharing, pastebin, temporary file upload, encrypted pastebin, rentry alternative, pastebin alternative, real-time notepad, live pad, markdown share, secure text share" />
     <meta name="author" content="Clip" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://clip.foo.ng/" />
-    <link rel="alternate" hreflang="x-default" href="https://clip.foo.ng/" />
-    <link rel="alternate" hreflang="en" href="https://clip.foo.ng/" />
-    <link rel="alternate" hreflang="es" href="https://clip.foo.ng/es" />
-    <link rel="alternate" hreflang="pt" href="https://clip.foo.ng/pt" />
-    <link rel="alternate" hreflang="fr" href="https://clip.foo.ng/fr" />
-    <link rel="alternate" hreflang="de" href="https://clip.foo.ng/de" />
-    <link rel="alternate" hreflang="hi" href="https://clip.foo.ng/hi" />
-    <link rel="alternate" hreflang="id" href="https://clip.foo.ng/id" />
+    <link rel="canonical" href="https://cloudflare-worker-clip.225320299.workers.dev/" />
+    <link rel="alternate" hreflang="x-default" href="https://cloudflare-worker-clip.225320299.workers.dev/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://cloudflare-worker-clip.225320299.workers.dev/" />
+    <link rel="alternate" hreflang="es" href="https://cloudflare-worker-clip.225320299.workers.dev/es" />
+    <link rel="alternate" hreflang="pt" href="https://cloudflare-worker-clip.225320299.workers.dev/pt" />
+    <link rel="alternate" hreflang="fr" href="https://cloudflare-worker-clip.225320299.workers.dev/fr" />
+    <link rel="alternate" hreflang="de" href="https://cloudflare-worker-clip.225320299.workers.dev/de" />
+    <link rel="alternate" hreflang="hi" href="https://cloudflare-worker-clip.225320299.workers.dev/hi" />
+    <link rel="alternate" hreflang="id" href="https://cloudflare-worker-clip.225320299.workers.dev/id" />
 
     <!-- Favicons & App Identity -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -40,28 +38,29 @@
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
 
     <!-- Open Graph / Facebook / LinkedIn / Discord -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Clip" />
-    <meta property="og:url" content="https://clip.foo.ng/" />
-    <meta property="og:title" content="Clip - Free File Sharing &amp; Text Sharing | Encrypted Pastebin" />
-    <meta property="og:description" content="Fast, free, zero-account file and text sharing. Real-time collaborative live pad, multi-file uploads, custom links, and zero-knowledge client-side encryption." />
-    <meta property="og:image" content="https://clip.foo.ng/clip-header.png" />
+    <meta property="og:url" content="https://cloudflare-worker-clip.225320299.workers.dev/" />
+    <meta property="og:title" content="Clip - 免费分享文件和文本" />
+    <meta property="og:description" content="无需注册即可分享文本、代码和文件，支持本地加密、自定义网址和实时协作。" />
+    <meta property="og:image" content="https://cloudflare-worker-clip.225320299.workers.dev/clip-header.png" />
     <meta property="og:image:alt" content="Clip - Free File &amp; Text Sharing" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://clip.foo.ng/" />
-    <meta name="twitter:title" content="Clip - Free File Sharing &amp; Text Sharing | Encrypted Pastebin" />
-    <meta name="twitter:description" content="Fast, free, zero-account file and text sharing with client-side encryption and real-time live sync." />
-    <meta name="twitter:image" content="https://clip.foo.ng/clip-header.png" />
+    <meta name="twitter:url" content="https://cloudflare-worker-clip.225320299.workers.dev/" />
+    <meta name="twitter:title" content="Clip - 免费分享文件和文本" />
+    <meta name="twitter:description" content="无需注册即可分享文本、代码和文件，支持本地加密、自定义网址和实时协作。" />
+    <meta name="twitter:image" content="https://cloudflare-worker-clip.225320299.workers.dev/clip-header.png" />
 
     <!-- The text inside #root is for crawlers and no-JS visitors. Keep it out of sight so it never flashes before the app loads; React replaces it on mount. -->
     <style>
       html, body { background: #000; }
       #boot { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #000; transition: opacity .25s ease; }
+      html[data-theme="light"] #boot { filter: invert(1); }
       #boot.is-gone { opacity: 0; pointer-events: none; }
       #boot > div { display: grid; justify-items: center; gap: 18px; }
       #boot svg { height: 42px; width: auto; display: block; }
@@ -82,8 +81,8 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Clip",
-      "url": "https://clip.foo.ng/",
-      "logo": "https://clip.foo.ng/icon-512.png",
+      "url": "https://cloudflare-worker-clip.225320299.workers.dev/",
+      "logo": "https://cloudflare-worker-clip.225320299.workers.dev/icon-512.png",
       "sameAs": [
         "https://github.com/WillyEverGreen/clip",
         "https://www.youtube.com/@clipfoong",
@@ -100,9 +99,9 @@
         "Clip App",
         "Clip File Sharing",
         "Clip Text Sharing",
-        "clip.foo.ng"
+        "cloudflare-worker-clip.225320299.workers.dev"
       ],
-      "url": "https://clip.foo.ng/",
+      "url": "https://cloudflare-worker-clip.225320299.workers.dev/",
       "sameAs": [
         "https://github.com/WillyEverGreen/clip",
         "https://www.youtube.com/@clipfoong"
@@ -116,7 +115,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Clip",
-      "url": "https://clip.foo.ng",
+      "url": "https://cloudflare-worker-clip.225320299.workers.dev",
       "description": "Instant, zero-account file and text sharing platform. Share notes, code, and files with optional client-side encryption, send big files browser to browser with Clip Beam, and collaborate in a real-time live pad.",
       "applicationCategory": "UtilitiesApplication, ProductivityApplication",
       "operatingSystem": "All",
@@ -165,7 +164,7 @@
           <h2>Frequently Asked Questions</h2>
           <details>
             <summary><strong>Can I share large files (multiple gigabytes, videos, ISOs) on Clip?</strong></summary>
-            <p>Yes. One Clip link holds many files, deleted 2 hours after upload. For very large files, Clip Beam (https://clip.foo.ng/beam) sends files directly from your browser to the recipient over an encrypted peer-to-peer WebRTC connection, so nothing is uploaded and no account is needed. Chrome and Edge stream straight to disk, so multi-gigabyte files work; Firefox and Safari handle files up to about 2 GB. Both people need to keep their tabs open until it finishes.</p>
+            <p>Yes. One Clip link holds many files, deleted 2 hours after upload. For very large files, Clip Beam (https://cloudflare-worker-clip.225320299.workers.dev/beam) sends files directly from your browser to the recipient over an encrypted peer-to-peer WebRTC connection, so nothing is uploaded and no account is needed. Chrome and Edge stream straight to disk, so multi-gigabyte files work; Firefox and Safari handle files up to about 2 GB. Both people need to keep their tabs open until it finishes.</p>
           </details>
           <details>
             <summary><strong>How does Clip compare to WeTransfer, Mega, and Google Drive?</strong></summary>

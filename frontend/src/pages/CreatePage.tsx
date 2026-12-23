@@ -25,9 +25,9 @@ export default function CreatePage() {
   const location = useLocation()
 
   useSeo({
-    title: 'Clip - Free File Sharing & Text Sharing | Encrypted Pastebin',
-    description: 'Share text, code, markdown, and files instantly with custom links. Zero account required, client-side encryption, and real-time live pad collaboration.',
-    canonicalUrl: 'https://clip.foo.ng/',
+    title: 'Clip - 免费分享文件和文本',
+    description: '快速分享文本、代码、Markdown 和文件，支持自定义链接、加密和实时协作。',
+    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/',
   })
 
   const [mode,          setMode]          = useState<Mode>('text')
@@ -72,7 +72,7 @@ export default function CreatePage() {
     if (!sharedFlag && !isShareRoute) return
 
     if (sharedFlag === 'err') {
-      setToast({ message: 'Could not read shared item. Pick or drop the file below.', type: 'error' })
+      setToast({ message: '无法读取分享内容，请在下方选择或拖入文件。', type: 'error' })
       navigate('/', { replace: true })
       return
     }
@@ -99,8 +99,8 @@ export default function CreatePage() {
       setShowSharePrompt(true)
       setToast({
         message: incoming.files.length > 0
-          ? `Ready to share ${incoming.files.length} file(s)!`
-          : 'Shared text ready below!',
+          ? `已准备好分享 ${incoming.files.length} 个文件！`
+          : '分享的文本已就绪！',
         type: 'success',
       })
       navigate('/', { replace: true })
@@ -135,7 +135,7 @@ export default function CreatePage() {
           if (mode !== 'file' && mode !== 'live') {
             setMode('file')
           }
-          setToast({ message: `Pasted ${renamed.length} file(s) from clipboard!`, type: 'success' })
+          setToast({ message: `已粘贴 ${renamed.length} 个文件！`, type: 'success' })
         }
       }
     }
@@ -145,41 +145,41 @@ export default function CreatePage() {
   }, [mode])
 
   const errorLabels: Record<string, string> = {
-    slug_taken:          'That URL is already taken. Try another.',
-    slug_invalid:        'URL must be 3–50 chars, lowercase letters, numbers, hyphens only.',
-    slug_reserved:       'That URL is reserved. Please choose another.',
-    missing_edit_code:   'Edit code must be 4–128 characters.',
-    view_password_short: 'Password must be at least 4 characters.',
-    file_too_large:      'File exceeds 50 MB limit.',
-    too_large:           'Files can be up to 500 MB in total. Use Clip Beam to send more directly.',
-    storage_full:        'Large-file storage is full right now. Try again in a little while, or use Clip Beam.',
-    big_unavailable:     'Large files are not available right now. Use Clip Beam to send this file directly.',
-    storage_error:       'The upload to storage failed. Please try again.',
-    storage_busy:        'Storage is busy right now. Please try again in a moment.',
-    size_mismatch:       'The upload did not arrive complete. Please try again.',
-    aborted:             'The upload was cancelled.',
-    big_no_lock:         'Password lock works for files up to 50 MB in total. Turn it off to share more.',
-    bundle_not_found:    'The upload expired before the link was made. Please try again.',
-    bundle_forbidden:    'That upload belongs to someone else.',
-    bundle_not_ready:    'The upload did not finish. Please try again.',
-    bundle_taken:        'That upload is already attached to another link.',
-    too_many:            'You can share up to 500 files at once.',
-    text_too_large:      'Text exceeds 2 MB limit.',
-    no_content:          'Please add some content or upload a file.',
-    mime_mismatch:       'File type does not match its content.',
-    rate_limited:        'Too many clips created from this network. Please wait a couple of minutes and try again.',
-    network_error:       'Could not reach Clip. Check your connection and try again.',
-    timeout:             'The upload took too long. Please try again.',
-    parse_error:         'Clip returned an unexpected response. Please try again.',
-    internal_error:      'Something went wrong on our side. Please try again.',
-    unauthorized:        'You need the room password to do that.',
-    wrong_edit_code:     'Wrong edit code for that URL.',
-    invalid_ttl:         'That expiry is not available. Please choose another.',
-    cannot_append_encrypted_text: 'That link is password-encrypted. Open its Edit page to update encrypted text.',
-    room_storage_limit_exceeded: 'This LivePad is full (100 MB or 30 files). Remove a file to add another.',
+    slug_taken:          '网址已被使用，请换一个。',
+    slug_invalid:        '网址需为 3 至 50 个字符，仅限小写字母、数字和连字符。',
+    slug_reserved:       '这是保留网址，请换一个。',
+    missing_edit_code:   '编辑码长度应为 4 至 128 个字符。',
+    view_password_short: '密码至少需要 4 个字符。',
+    file_too_large:      '文件超过 50 MB 限制。',
+    too_large:           '文件总大小上限为 500 MB，更大文件请用 Clip Beam 直传。',
+    storage_full:        '大文件存储空间已满，请稍后重试。',
+    big_unavailable:     '大文件存储暂不可用，请使用 Clip Beam 直传。',
+    storage_error:       '上传到存储服务失败，请重试。',
+    storage_busy:        '存储服务繁忙，请稍后重试。',
+    size_mismatch:       '上传不完整，请重试。',
+    aborted:             '已取消上传。',
+    big_no_lock:         '加密文件总大小上限为 50 MB，请关闭加密或使用 Clip Beam。',
+    bundle_not_found:    '上传已过期，请重新上传。',
+    bundle_forbidden:    '该上传不属于你。',
+    bundle_not_ready:    '上传未完成，请重试。',
+    bundle_taken:        '该上传已用于其他链接。',
+    too_many:            '一次最多分享 500 个文件。',
+    text_too_large:      '文本超过 2 MB 限制。',
+    no_content:          '请输入内容或上传文件。',
+    mime_mismatch:       '文件类型与实际内容不符。',
+    rate_limited:        '当前网络创建链接过于频繁，请稍后重试。',
+    network_error:       '无法连接 Clip，请检查网络后重试。',
+    timeout:             '上传超时，请重试。',
+    parse_error:         '服务器响应异常，请重试。',
+    internal_error:      '服务异常，请稍后重试。',
+    unauthorized:        '此操作需要房间密码。',
+    wrong_edit_code:     '该网址的编辑码错误。',
+    invalid_ttl:         '有效期不可用，请重新选择。',
+    cannot_append_encrypted_text: '该链接已加密，请在编辑页更新内容。',
+    room_storage_limit_exceeded: '协作板已满（100 MB 或 30 个文件），请先移除部分文件。',
   }
   // Anything not listed above still gets a readable message instead of a raw error code
-  const errorText = (code: string) => errorLabels[code] ?? 'Something went wrong. Please try again.'
+  const errorText = (code: string) => errorLabels[code] ?? '操作失败，请重试。'
 
   /** A custom URL that is already in use, checked before a long upload starts. */
   async function slugTaken(wanted: string): Promise<boolean> {
@@ -386,7 +386,7 @@ export default function CreatePage() {
         navigate(`/live/${targetSlug}`)
       } catch (err) {
         const e = err as ApiError
-        setError(e.error ?? 'Failed to initialize Live Pad room.')
+        setError(e.error ?? '无法初始化协作房间。')
       } finally {
         setLoading(false)
       }
@@ -482,7 +482,7 @@ export default function CreatePage() {
       navigate(`/${newSlug}`)
     } catch (err) {
       const e = err as ApiError
-      setError(e.error ?? 'Something went wrong. Please try again.')
+      setError(e.error ?? '操作失败，请重试。')
     } finally {
       setLoading(false)
       setUploadProgress(null)
@@ -501,9 +501,9 @@ export default function CreatePage() {
             left: '50%',
             transform: 'translateX(-50%)',
             zIndex: 9999,
-            background: '#18181b',
-            border: '1px solid #3f3f46',
-            color: '#ffffff',
+            background: 'var(--mono-18181b)',
+            border: '1px solid var(--mono-3f3f46)',
+            color: 'var(--mono-ffffff)',
             padding: '0.6rem 1.25rem',
             borderRadius: '10px',
             fontSize: '0.85rem',
@@ -520,14 +520,14 @@ export default function CreatePage() {
 
         {/* ── Header & Main SEO Heading ─────────────────────────────────────── */}
         <header style={{ textAlign: 'center', marginBottom: isStandaloneApp ? '0.75rem' : '1rem', flexShrink: 0 }}>
-          <h1 style={{ fontSize: 'clamp(1.08rem, 3.5vw, 1.35rem)', fontWeight: 700, margin: '0 0 0.25rem 0', color: '#ffffff', letterSpacing: '-0.02em', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '0.38rem' }}>
+          <h1 style={{ fontSize: 'clamp(1.08rem, 3.5vw, 1.35rem)', fontWeight: 700, margin: '0 0 0.25rem 0', color: 'var(--mono-ffffff)', letterSpacing: '-0.02em', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '0.38rem' }}>
             <Logo size="sm" linkable={false} decorative style={{ height: '1.3em', width: 'auto', transform: 'translateY(0.11em)' }} />
             <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}>Clip </span>
-            <span>- Free File Sharing &amp; Text Sharing</span>
+            <span>· 文件与文本分享</span>
           </h1>
           {!isStandaloneApp && (
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0, lineHeight: 1.4 }}>
-              Free, zero-account file and text sharing with client-side encryption, custom URLs, and real-time live sync.
+              无需注册，支持本地加密、自定义链接和实时协作。
             </p>
           )}
         </header>
@@ -542,7 +542,7 @@ export default function CreatePage() {
               style={{
                 marginBottom: '0.85rem',
                 padding: '0.75rem',
-                background: '#0a0a0a',
+                background: 'var(--mono-0a0a0a)',
                 border: '1px solid var(--border-active)',
                 borderRadius: '10px',
                 display: 'flex',
@@ -552,14 +552,14 @@ export default function CreatePage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.84rem', fontWeight: 600, color: '#ffffff' }}>
-                  <Share2 size={14} /> Send shared item to your URL
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.84rem', fontWeight: 600, color: 'var(--mono-ffffff)' }}>
+                  <Share2 size={14} /> 发送到已有链接
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowSharePrompt(false)}
                   className="btn btn-ghost"
-                  aria-label="Dismiss quick share target"
+                  aria-label="关闭快捷分享"
                   style={{ padding: '0.15rem 0.35rem', fontSize: '0.75rem', color: 'var(--text-dim)' }}
                 >
                   <X size={14} />
@@ -567,40 +567,40 @@ export default function CreatePage() {
               </div>
               <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
                 <select
-                  aria-label="Target type"
+                  aria-label="目标类型"
                   className="input"
                   value={targetKind}
                   onChange={(e) => setTargetKind(e.target.value === 'live' ? 'live' : 'clip')}
-                  style={{ width: 'auto', minWidth: '132px', height: '42px', padding: '0 0.75rem', fontSize: '0.84rem', background: '#000000' }}
+                  style={{ width: 'auto', minWidth: '132px', height: '42px', padding: '0 0.75rem', fontSize: '0.84rem', background: 'var(--mono-000000)' }}
                 >
-                  <option value="clip">Clip (/slug)</option>
-                  <option value="live">Live Pad (/live)</option>
+                  <option value="clip">分享链接（/slug）</option>
+                  <option value="live">协作板（/live）</option>
                 </select>
                 <input
                   type="text"
                   className="input"
-                  placeholder="your-url-slug"
+                  placeholder="输入链接路径"
                   value={targetSlug}
                   onChange={(e) => setTargetSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
-                  style={{ flex: '1 1 135px', height: '42px', padding: '0 0.75rem', fontSize: '0.85rem', background: '#000000' }}
+                  style={{ flex: '1 1 135px', height: '42px', padding: '0 0.75rem', fontSize: '0.85rem', background: 'var(--mono-000000)' }}
                 />
                 {targetKind === 'clip' ? (
                   <input
                     type="password"
                     className="input"
-                    placeholder="Edit code (min 4)"
+                    placeholder="编辑码（至少 4 位）"
                     value={targetEditCode}
                     onChange={(e) => setTargetEditCode(e.target.value)}
-                    style={{ flex: '1 1 160px', height: '42px', padding: '0 0.75rem', fontSize: '0.85rem', background: '#000000' }}
+                    style={{ flex: '1 1 160px', height: '42px', padding: '0 0.75rem', fontSize: '0.85rem', background: 'var(--mono-000000)' }}
                   />
                 ) : (
                   <input
                     type="password"
                     className="input"
-                    placeholder="Room password (if locked)"
+                    placeholder="房间密码（如已设置）"
                     value={targetRoomPass}
                     onChange={(e) => setTargetRoomPass(e.target.value)}
-                    style={{ flex: '1 1 160px', height: '42px', padding: '0 0.75rem', fontSize: '0.85rem', background: '#000000' }}
+                    style={{ flex: '1 1 160px', height: '42px', padding: '0 0.75rem', fontSize: '0.85rem', background: 'var(--mono-000000)' }}
                   />
                 )}
               </div>
@@ -610,9 +610,9 @@ export default function CreatePage() {
                     type="checkbox"
                     checked={rememberTarget}
                     onChange={(e) => setRememberTarget(e.target.checked)}
-                    style={{ accentColor: '#71717a', cursor: 'pointer' }}
+                    style={{ accentColor: 'var(--mono-71717a)', cursor: 'pointer' }}
                   />
-                  Remember on this device
+                  在此设备上记住
                 </label>
                 <button
                   type="button"
@@ -622,9 +622,9 @@ export default function CreatePage() {
                   style={{ height: '38px', padding: '0 1rem', fontSize: '0.84rem', gap: '0.35rem', marginLeft: 'auto' }}
                 >
                   {sendingToTarget ? (
-                    <><div className="spinner" /> Sending…</>
+                    <><div className="spinner" /> 正在发送…</>
                   ) : (
-                    <>Send to {targetKind === 'live' ? `/live/${targetSlug || '...'}` : `/${targetSlug || '...'}`} <ArrowRight size={14} /></>
+                    <>发送到 {targetKind === 'live' ? `/live/${targetSlug || '...'}` : `/${targetSlug || '...'}`} <ArrowRight size={14} /></>
                   )}
                 </button>
               </div>
@@ -632,7 +632,7 @@ export default function CreatePage() {
           )}
 
           {/* Toggle */}
-          <div className="toggle-pill" style={{ display:'flex', gap:'0.4rem', marginBottom:'1rem', padding:'0.25rem', background:'#000000', borderRadius:'10px', border:'1px solid var(--border)', flexShrink: 0 }}>
+          <div className="toggle-pill" style={{ display:'flex', gap:'0.4rem', marginBottom:'1rem', padding:'0.25rem', background:'var(--mono-000000)', borderRadius:'10px', border:'1px solid var(--border)', flexShrink: 0 }}>
             <button
               type="button"
               className="toggle-btn"
@@ -642,12 +642,12 @@ export default function CreatePage() {
                 fontFamily:'var(--font)', fontSize:'0.875rem', fontWeight:600,
                 display:'flex', alignItems:'center', justifyContent:'center', gap:'0.4rem',
                 whiteSpace:'nowrap', transition:'all 150ms ease',
-                background: mode === 'text' ? '#52525b' : 'transparent',
-                color: mode === 'text' ? '#ffffff' : 'var(--text-muted)',
-                border: mode === 'text' ? '1px solid #71717a' : '1px solid transparent',
+                background: mode === 'text' ? 'var(--tab-active)' : 'transparent',
+                color: mode === 'text' ? 'var(--mono-ffffff)' : 'var(--text-muted)',
+                border: mode === 'text' ? '1px solid var(--mono-71717a)' : '1px solid transparent',
               }}
             >
-              <FileText size={15} /> Text
+              <FileText size={15} /> 文本
             </button>
             <button
               type="button"
@@ -658,12 +658,12 @@ export default function CreatePage() {
                 fontFamily:'var(--font)', fontSize:'0.875rem', fontWeight:600,
                 display:'flex', alignItems:'center', justifyContent:'center', gap:'0.4rem',
                 whiteSpace:'nowrap', transition:'all 150ms ease',
-                background: mode === 'file' ? '#52525b' : 'transparent',
-                color: mode === 'file' ? '#ffffff' : 'var(--text-muted)',
-                border: mode === 'file' ? '1px solid #71717a' : '1px solid transparent',
+                background: mode === 'file' ? 'var(--tab-active)' : 'transparent',
+                color: mode === 'file' ? 'var(--mono-ffffff)' : 'var(--text-muted)',
+                border: mode === 'file' ? '1px solid var(--mono-71717a)' : '1px solid transparent',
               }}
             >
-              <Upload size={15} /> File
+              <Upload size={15} /> 文件
             </button>
             <button
               type="button"
@@ -674,18 +674,18 @@ export default function CreatePage() {
                 fontFamily:'var(--font)', fontSize:'0.875rem', fontWeight:600,
                 display:'flex', alignItems:'center', justifyContent:'center', gap:'0.4rem',
                 whiteSpace:'nowrap', transition:'all 150ms ease',
-                background: mode === 'live' ? '#52525b' : 'transparent',
-                color: mode === 'live' ? '#ffffff' : 'var(--text-muted)',
-                border: mode === 'live' ? '1px solid #71717a' : '1px solid transparent',
+                background: mode === 'live' ? 'var(--tab-active)' : 'transparent',
+                color: mode === 'live' ? 'var(--mono-ffffff)' : 'var(--text-muted)',
+                border: mode === 'live' ? '1px solid var(--mono-71717a)' : '1px solid transparent',
               }}
             >
-              <Zap size={15} /> Live Pad
+              <Zap size={15} /> 协作板
             </button>
             <button
               type="button"
               className="toggle-btn"
               onClick={() => navigate('/beam')}
-              title="Send big files straight to another browser"
+              title="直接将大文件发送到另一台设备的浏览器"
               style={{
                 flex:1, padding:'0.55rem', borderRadius:'8px', cursor:'pointer',
                 fontFamily:'var(--font)', fontSize:'0.875rem', fontWeight:600,
@@ -696,7 +696,7 @@ export default function CreatePage() {
                 border: '1px solid transparent',
               }}
             >
-              <Radio size={15} /> Beam
+              <Radio size={15} /> 直传
             </button>
           </div>
 
@@ -705,12 +705,12 @@ export default function CreatePage() {
             {mode === 'text' && (
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem', flexShrink: 0 }}>
-                  <label className="label" style={{ margin: 0 }}>Content <span style={{color:'var(--text-muted)'}}>*</span></label>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>{content.length.toLocaleString()} chars</span>
+                  <label className="label" style={{ margin: 0 }}>内容 <span style={{color:'var(--text-muted)'}}>*</span></label>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>{content.length.toLocaleString()} 字符</span>
                 </div>
                 <textarea
                   className="input create-textarea"
-                  placeholder="Paste your text, code, or notes here… Markdown is supported."
+                  placeholder="在这里粘贴文本、代码或笔记，支持 Markdown…"
                   value={content}
                   onChange={e => setContent(e.target.value)}
                 />
@@ -718,8 +718,8 @@ export default function CreatePage() {
                   <FileText size={13} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
                   <span>
                     {isStandaloneApp
-                      ? 'Markdown, code blocks and math are supported.'
-                      : 'Markdown, code blocks and math are supported. Press Ctrl+V anywhere to paste screenshots or files.'}
+                      ? '支持 Markdown、代码块和数学公式。'
+                      : '支持 Markdown、代码块和数学公式。按 Ctrl+V 可直接粘贴截图或文件。'}
                   </span>
                 </p>
               </div>
@@ -727,7 +727,7 @@ export default function CreatePage() {
 
             {mode === 'file' && (
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
-                <label className="label" style={{ marginBottom: '0.4rem', flexShrink: 0 }}>File <span style={{color:'var(--text-muted)'}}>*</span></label>
+                <label className="label" style={{ marginBottom: '0.4rem', flexShrink: 0 }}>文件 <span style={{color:'var(--text-muted)'}}>*</span></label>
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
                   <DropZone
                     files={files}
@@ -743,18 +743,18 @@ export default function CreatePage() {
                   <p style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', margin: 0 }}>
                     <AlertTriangle size={13} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
                     <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
-                      {`Files are deleted ${FILE_LIFETIME_HOURS} hours after upload, whatever the expiration setting.`}
+                      {`文件上传 ${FILE_LIFETIME_HOURS} 小时后自动删除，不受链接有效期影响。`}
                     </span>
                   </p>
                   {!isStandaloneApp && (
                     <p style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0, paddingLeft: '1.15rem' }}>
-                      <span>Tip: Press Ctrl+V anywhere on the page to paste screenshots or files directly.</span>
+                      <span>在页面任意位置按 Ctrl+V，即可粘贴截图或文件。</span>
                     </p>
                   )}
                   {content.trim() && (
                     <p style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', margin: 0, paddingLeft: '1.15rem', color: 'var(--text-dim)' }}>
                       <FileText size={13} style={{ flexShrink: 0 }} />
-                      <span>Your text from the Text tab ({content.length.toLocaleString()} chars) will be saved with the files as a note.</span>
+                      <span>文本标签页的内容（{content.length.toLocaleString()} 个字符）将作为备注与文件一起保存。</span>
                     </p>
                   )}
                 </div>
@@ -765,7 +765,7 @@ export default function CreatePage() {
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.4rem', flexShrink: 0 }}>
                   <label className="label" style={{ margin: 0 }}>
-                    Initial Room Text <span style={{ color: 'var(--text-dim)' }}>(optional)</span>
+                    初始内容 <span style={{ color: 'var(--text-dim)' }}>（可选）</span>
                   </label>
                   <label
                     className="btn btn-secondary"
@@ -778,9 +778,9 @@ export default function CreatePage() {
                       cursor: 'pointer',
                       margin: 0,
                     }}
-                    title="Attach files to this LivePad"
+                    title="向协作板添加文件"
                   >
-                    <Plus size={13} /> Attach Files
+                    <Plus size={13} /> 添加附件
                     <input
                       type="file"
                       multiple
@@ -803,7 +803,7 @@ export default function CreatePage() {
 
                 <textarea
                   className="input create-textarea"
-                  placeholder="Enter starting notes, code, or agenda (participants can collaborate in real time)..."
+                  placeholder="输入笔记、代码或议程，参与者可实时协作…"
                   value={content}
                   onChange={e => setContent(e.target.value)}
                   style={{ minHeight: files.length > 0 ? '110px' : '0' }}
@@ -814,7 +814,7 @@ export default function CreatePage() {
                   <div style={{ marginTop: '0.5rem', flexShrink: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.3rem' }}>
                       <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>
-                        Attached Files ({files.length}) · {formatBytes(files.reduce((a, f) => a + f.size, 0))}
+                        已添加文件（{files.length}) · {formatBytes(files.reduce((a, f) => a + f.size, 0))}
                       </span>
                       <button
                         type="button"
@@ -822,7 +822,7 @@ export default function CreatePage() {
                         className="btn btn-ghost"
                         style={{ padding: '0.15rem 0.4rem', fontSize: '0.7rem', color: 'var(--text-dim)' }}
                       >
-                        Clear All
+                        清空
                       </button>
                     </div>
                     <div style={{
@@ -832,7 +832,7 @@ export default function CreatePage() {
                       maxHeight: '100px',
                       overflowY: 'auto',
                       padding: '0.35rem',
-                      background: '#050505',
+                      background: 'var(--mono-050505)',
                       border: '1px solid var(--border)',
                       borderRadius: '8px'
                     }}>
@@ -844,17 +844,17 @@ export default function CreatePage() {
                             alignItems: 'center',
                             gap: '0.35rem',
                             padding: '0.25rem 0.5rem',
-                            background: '#121214',
-                            border: '1px solid #27272a',
+                            background: 'var(--mono-121214)',
+                            border: '1px solid var(--mono-27272a)',
                             borderRadius: '6px',
                             fontSize: '0.75rem',
                             maxWidth: '240px'
                           }}
                         >
-                          <FileIcon size={12} style={{ color: '#a1a1aa', flexShrink: 0 }} />
+                          <FileIcon size={12} style={{ color: 'var(--mono-a1a1aa)', flexShrink: 0 }} />
                           <span
                             style={{
-                              color: '#ffffff',
+                              color: 'var(--mono-ffffff)',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
                               whiteSpace: 'nowrap',
@@ -872,7 +872,7 @@ export default function CreatePage() {
                             onClick={() => setFiles(prev => prev.filter((_, i) => i !== idx))}
                             className="btn btn-ghost"
                             style={{ padding: '0.1rem 0.2rem', color: 'var(--text-dim)', marginLeft: '0.2rem' }}
-                            title="Remove file"
+                            title="移除文件"
                           >
                             <X size={12} />
                           </button>
@@ -884,7 +884,7 @@ export default function CreatePage() {
 
                 <p style={{ fontSize: '0.785rem', color: 'var(--text-dim)', marginTop: '0.4rem', marginBottom: 0, flexShrink: 0, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <Zap size={13} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
-                  <span>Live Pad supports real-time collaborative typing, instant file sharing, and cross-device phone pairing via QR code.</span>
+                  <span>多人实时编辑、即时分享文件，手机扫码即可加入。</span>
                 </p>
               </div>
             )}
@@ -894,21 +894,21 @@ export default function CreatePage() {
           <div className={`create-controls-grid ${mode === 'live' ? 'create-controls-grid--live' : ''}`}>
             {/* Custom URL input */}
             <div className="field field-custom-url">
-              <label className="label">Custom URL <span style={{color:'var(--text-dim)'}}>(optional)</span></label>
+              <label className="label">自定义网址 <span style={{color:'var(--text-dim)'}}>（可选）</span></label>
               <div className="url-group" style={{ display:'flex', alignItems:'stretch', height:'42px' }}>
-                <span className="url-prefix" style={{ height:'42px', boxSizing:'border-box', padding:'0 0.85rem', background:'#000000', border:'1px solid var(--border)', borderRight:'none', borderRadius:'10px 0 0 10px', color:'var(--text-dim)', fontSize:'0.85rem', whiteSpace:'nowrap', display:'flex', alignItems:'center', gap:'0.35rem', transition:'all 180ms ease' }}>
-                  <LinkIcon size={14} /> <span className="url-hostname">{mode === 'live' ? HOST + 'live/' : HOST}</span>
+                <span className="url-prefix" style={{ height:'42px', boxSizing:'border-box', padding:'0 0.85rem', background:'var(--mono-000000)', border:'1px solid var(--border)', borderRight:'none', borderRadius:'10px 0 0 10px', color:'var(--text-dim)', fontSize:'0.85rem', whiteSpace:'nowrap', display:'flex', alignItems:'center', gap:'0.35rem', transition:'all 180ms ease' }}>
+                  <LinkIcon size={14} /> <span className="url-hostname" title={mode === 'live' ? HOST + 'live/' : HOST}>{mode === 'live' ? HOST + 'live/' : HOST}</span>
                 </span>
                 <input
                   className="input"
                   style={{ height:'42px', boxSizing:'border-box', borderRadius:'0 10px 10px 0', flex:1 }}
-                  placeholder={mode === 'live' ? 'my-live-room' : 'your-custom-slug'}
+                  placeholder={mode === 'live' ? '输入房间路径' : '自定义路径'}
                   value={slug}
                   onChange={e => {
                     const typed = e.target.value.toLowerCase()
                     const cleaned = typed.replace(/[^a-z0-9-]/g, '')
                     setSlug(cleaned)
-                    setSlugHint(cleaned === typed ? '' : 'Only lowercase letters, numbers and hyphens are allowed.')
+                    setSlugHint(cleaned === typed ? '' : '只能使用小写字母、数字和连字符。')
                   }}
                   maxLength={50}
                   spellCheck={false}
@@ -922,11 +922,11 @@ export default function CreatePage() {
             {/* Edit code (only for text/file modes) */}
             {mode !== 'live' && (
               <div className="field field-edit-code">
-                <label className="label">Edit Code <span style={{color:'var(--text-muted)'}}>*</span></label>
+                <label className="label">编辑码 <span style={{color:'var(--text-muted)'}}>*</span></label>
                 <input
                   className="input"
                   type="password"
-                  placeholder="Secret edit code"
+                  placeholder="设置编辑码"
                   value={editCode}
                   onChange={e => setEditCode(e.target.value)}
                   minLength={4}
@@ -939,28 +939,28 @@ export default function CreatePage() {
             {/* Expiration Select (only for text/file modes) */}
             {mode !== 'live' && (
               <div className="field field-expiration">
-                <label className="label">Expiration <span style={{color:'var(--text-muted)'}}>*</span></label>
+                <label className="label">有效期 <span style={{color:'var(--text-muted)'}}>*</span></label>
                 <select
                   className="input"
-                  aria-label="Expiration"
+                  aria-label="有效期"
                   value={ttl}
                   onChange={e => setTtl(e.target.value)}
-                  style={{ height:'42px', boxSizing:'border-box', padding: '0 0.75rem', cursor: 'pointer', background: '#000000', color: '#ffffff', border: '1px solid var(--border)' }}
+                  style={{ height:'42px', boxSizing:'border-box', padding: '0 0.75rem', cursor: 'pointer', background: 'var(--mono-000000)', color: 'var(--mono-ffffff)', border: '1px solid var(--border)' }}
                 >
-                  <option value="600">10 Minutes</option>
-                  <option value="3600">1 Hour</option>
-                  <option value="21600">6 Hours (Default)</option>
-                  <option value="86400">1 Day</option>
-                  <option value="604800">7 Days</option>
-                  <option value="2592000">30 Days</option>
-                  <option value="permanent">Permanent</option>
+                  <option value="600">10 分钟</option>
+                  <option value="3600">1 小时</option>
+                  <option value="21600">6 小时（默认）</option>
+                  <option value="86400">1 天</option>
+                  <option value="604800">7 天</option>
+                  <option value="2592000">30 天</option>
+                  <option value="permanent">永久</option>
                 </select>
               </div>
             )}
 
             {/* Lock / View Password */}
             <div className="field field-password-lock">
-              <label className="label">{mode === 'live' ? 'Room Security' : 'Password Lock'}</label>
+              <label className="label">{mode === 'live' ? '房间安全' : '密码保护'}</label>
               <div style={{ display:'flex', flexDirection:'column', gap:'0.4rem' }}>
                 <label
                   style={{
@@ -971,7 +971,7 @@ export default function CreatePage() {
                     userSelect: 'none',
                     height: '42px',
                     padding: '0 0.75rem',
-                    background: '#000000',
+                    background: 'var(--mono-000000)',
                     border: lockContent ? '1px solid var(--border-active)' : '1px solid var(--border)',
                     borderRadius: '10px',
                     width: '100%',
@@ -985,19 +985,19 @@ export default function CreatePage() {
                       setLockContent(e.target.checked)
                       if (!e.target.checked) setViewPassword('')
                     }}
-                    style={{ accentColor: '#71717a', width: 15, height: 15, cursor: 'pointer' }}
+                    style={{ accentColor: 'var(--mono-71717a)', width: 15, height: 15, cursor: 'pointer' }}
                   />
                   {!lockContent ? (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flex: 1 }}>
                       <Lock size={13} style={{ color: 'var(--text-dim)' }} />
                       <span style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-                        {mode === 'live' ? 'Password protect room' : 'Encrypt paste'}
+                        {mode === 'live' ? '设置房间密码' : '加密内容'}
                       </span>
                     </div>
                   ) : (
                     <input
                       type="password"
-                      placeholder={mode === 'live' ? 'Room password (min 4 chars)...' : 'View password...'}
+                      placeholder={mode === 'live' ? '房间密码（至少 4 个字符）' : '查看密码…'}
                       value={viewPassword}
                       onChange={e => setViewPassword(e.target.value)}
                       minLength={4}
@@ -1010,7 +1010,7 @@ export default function CreatePage() {
                         border: 'none',
                         padding: '0 4px',
                         fontSize: '0.8125rem',
-                        color: '#ffffff',
+                        color: 'var(--mono-ffffff)',
                         outline: 'none',
                         boxShadow: 'none'
                       }}
@@ -1025,7 +1025,7 @@ export default function CreatePage() {
                     fontSize: '0.75rem', 
                     color: 'var(--text-muted)', 
                     padding: '0.5rem 0.65rem',
-                    background: '#141414',
+                    background: 'var(--mono-141414)',
                     border: '1px solid var(--border)',
                     borderRadius: '8px',
                     display: 'flex',
@@ -1033,8 +1033,8 @@ export default function CreatePage() {
                     gap: '0.45rem',
                     marginTop: '0.35rem'
                   }}>
-                    <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: '2px', color: '#ffffff' }} />
-                    <span>Only text is encrypted. File binaries remain unencrypted in storage.</span>
+                    <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--mono-ffffff)' }} />
+                    <span>仅加密文本，文件将以未加密形式存储。</span>
                   </div>
                 )}
               </div>
@@ -1049,11 +1049,11 @@ export default function CreatePage() {
                 style={{ padding:'0 1.5rem', fontSize:'0.9375rem', height:'42px', width: '100%', gap: '0.5rem' }}
               >
                 {loading ? (
-                  <><div className="spinner" />{mode === 'live' ? 'Opening Room…' : 'Creating…'}</>
+                  <><div className="spinner" />{mode === 'live' ? '正在打开房间…' : '正在创建…'}</>
                 ) : mode === 'live' ? (
-                  <><Zap size={16} /> Host LivePad <ArrowRight size={16} /></>
+                  <><Zap size={16} /> 开启协作板 <ArrowRight size={16} /></>
                 ) : (
-                  <>Create Link <ArrowRight size={16} /></>
+                  <>创建链接 <ArrowRight size={16} /></>
                 )}
               </button>
             </div>
@@ -1061,7 +1061,7 @@ export default function CreatePage() {
 
           {/* Error Message */}
           {error && (
-            <div style={{ marginTop:'0.75rem', padding:'0.55rem 0.85rem', background:'#18181b', border:'1px solid #52525b', borderRadius:'10px', fontSize:'0.85rem', color:'#ffffff' }}>
+            <div style={{ marginTop:'0.75rem', padding:'0.55rem 0.85rem', background:'var(--mono-18181b)', border:'1px solid var(--mono-52525b)', borderRadius:'10px', fontSize:'0.85rem', color:'var(--mono-ffffff)' }}>
               {errorText(error)}
             </div>
           )}
@@ -1071,7 +1071,7 @@ export default function CreatePage() {
           <>
             {/* ── Semantic SEO Feature Highlights (Crawlable) ──────────────────── */}
             <aside
-              aria-label="Features and capabilities"
+              aria-label="功能介绍"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -1087,36 +1087,36 @@ export default function CreatePage() {
               }}
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <Zap size={13} style={{ color: 'var(--text-muted)' }} /> Real-Time Live Sync
+                <Zap size={13} style={{ color: 'var(--text-muted)' }} /> 实时同步
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <Lock size={13} style={{ color: 'var(--text-muted)' }} /> AES-256 Client-Side Encryption
+                <Lock size={13} style={{ color: 'var(--text-muted)' }} /> AES-256 本地加密
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <Upload size={13} style={{ color: 'var(--text-muted)' }} /> Multi-File Uploads
+                <Upload size={13} style={{ color: 'var(--text-muted)' }} /> 多文件上传
               </span>
               <Link to="/beam" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)', textDecoration: 'none' }}>
-                <Radio size={13} /> Bigger files? Clip Beam
+                <Radio size={13} /> 大文件直传 · Clip Beam
               </Link>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                <LinkIcon size={13} style={{ color: 'var(--text-muted)' }} /> Custom Slugs &amp; CLI Access
+                <LinkIcon size={13} style={{ color: 'var(--text-muted)' }} /> 自定义链接与命令行
               </span>
               <Link to="/about#film" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)', textDecoration: 'none' }}>
-                <Play size={13} /> Watch the film
+                <Play size={13} /> 观看短片
               </Link>
               <Link to="/about" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', color: 'var(--text-muted)', textDecoration: 'none' }}>
-                <Info size={13} /> About Clip
+                <Info size={13} /> 关于 Clip
               </Link>
             </aside>
             <footer style={{ textAlign: 'center', fontSize: '0.7rem', color: 'var(--text-dim)', paddingBottom: '0.5rem', flexShrink: 0 }}>
-              Quotes powered by{' '}
+              语录来自{' '}
               <a href="https://github.com/Chronos778/quotes_api" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>
-                Quotes API
+                语录 API
               </a>
               {' · '}
-              <Link to="/guides" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Guides</Link>
+              <Link to="/guides" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>指南</Link>
               {' · '}
-              <Link to="/alternatives" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Compare</Link>
+              <Link to="/alternatives" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>对比</Link>
             </footer>
           </>
         )}

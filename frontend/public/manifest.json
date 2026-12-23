@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Clip - File Sharing & Text Sharing",
+  "name": "Clip - 文件与文本分享",
   "short_name": "Clip",
-  "description": "Fast, free, zero-account file sharing, text sharing, and real-time live collaboration.",
+  "description": "免费分享文件与文本，支持实时协作。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

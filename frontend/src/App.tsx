@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import ThemeToggle from './components/ThemeToggle'
 import PageLoader from './components/PageLoader'
 import ErrorBoundary from './components/ErrorBoundary'
 import { lazyWithRetry } from './lib/lazyWithRetry'
@@ -91,6 +92,7 @@ export default function App() {
   useWarmPages()
   return (
     <BrowserRouter>
+      <ThemeToggle />
       <AnalyticsTracker />
       <ErrorBoundary>
       <Suspense fallback={<PageLoader />}>

@@ -533,9 +533,9 @@ test('formatting: PINs, sizes, durations and time left', () => {
   assert.equal(formatBytes(-1), '0 B')
   assert.equal(formatDuration(59.6), '1m 0s')
   assert.equal(formatDuration(3725), '1h 2m')
-  assert.equal(formatEta(Infinity), 'Calculating...')
-  assert.equal(formatEta(42), '42s left')
-  assert.equal(formatEta(0.4), '<1s left')
+  assert.equal(formatEta(Infinity), '正在计算…')
+  assert.equal(formatEta(42), '剩余 42s')
+  assert.equal(formatEta(0.4), '剩余 <1s')
 })
 
 console.log('\n\x1b[1m\x1b[36mClip Beam reconnect (room held for a dropped sender)\x1b[0m')

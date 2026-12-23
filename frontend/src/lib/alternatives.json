@@ -1,655 +1,894 @@
 {
   "snapdrop": {
     "path": "/snapdrop-alternative",
-    "canonical": "https://clip.foo.ng/snapdrop-alternative",
-    "seoTitle": "Clip Beam vs Snapdrop & PairDrop - P2P File Transfer Compared",
-    "description": "An honest comparison of Clip Beam, Snapdrop and PairDrop: pairing across networks, resume, checksums, multiple receivers and encryption. Free, no account.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/snapdrop-alternative",
+    "seoTitle": "Clip Beam 与 Snapdrop / PairDrop 对比",
+    "description": "从局域网发现与跨网配对的角度，比较两种分享方式。两台设备就在同一 Wi-Fi 下，希望直接点击自动出现的设备。这种情况下可以考虑 Snapdrop / PairDrop。",
     "keywords": "snapdrop alternative, pairdrop alternative, p2p file transfer, browser to browser file transfer, send files without uploading, local file sharing",
-    "eyebrow": "Snapdrop & PairDrop alternative",
-    "h1": "Clip Beam vs Snapdrop and PairDrop",
-    "intro": "Snapdrop and PairDrop are great for moving a file to the laptop next to you. Clip Beam is built for the cases they do not cover: two people on different networks, several receivers at once, and a transfer that survives a dropped connection.",
+    "eyebrow": "局域网发现与跨网配对",
+    "h1": "Clip Beam 与 Snapdrop / PairDrop 对比",
+    "intro": "从局域网发现与跨网配对的角度，比较两种分享方式。两台设备就在同一 Wi-Fi 下，希望直接点击自动出现的设备。这种情况下可以考虑 Snapdrop / PairDrop。",
     "columns": {
       "clip": "Clip Beam",
       "other": "Snapdrop / PairDrop"
     },
     "rows": [
       {
-        "feature": "Account needed",
-        "clip": "None",
-        "other": "None"
+        "feature": "账号",
+        "clip": "无需",
+        "other": "无需"
       },
       {
-        "feature": "Finding the other device",
-        "clip": "6-digit PIN, link, QR code or a nearby radar",
-        "other": "Snapdrop lists devices on the same network; PairDrop pairs with a shared room code"
+        "feature": "发现设备",
+        "clip": "附近发现、配对码、链接或二维码",
+        "other": "Snapdrop 显示同网设备，PairDrop 支持房间码"
       },
       {
-        "feature": "Across different networks",
-        "clip": "Yes, with optional TURN relay for strict networks",
-        "other": "PairDrop works with a room code; plain Snapdrop needs the same local network"
+        "feature": "跨网络",
+        "clip": "支持",
+        "other": "PairDrop 可使用房间码，Snapdrop 需要同网"
       },
       {
-        "feature": "Files per session",
-        "clip": "As many as you like, and you can add more while connected",
-        "other": "One at a time"
+        "feature": "每次连接的文件数",
+        "clip": "可连续追加",
+        "other": "每次一个"
       },
       {
-        "feature": "Receivers per sender",
-        "clip": "Up to 8 at once, each with its own progress and time left",
-        "other": "One receiver per transfer"
+        "feature": "接收人数",
+        "clip": "最多 8 人",
+        "other": "每次一个接收方"
       },
       {
-        "feature": "After a dropped connection",
-        "clip": "Continues where it stopped, and survives a reload in Chrome and Edge",
-        "other": "Starts again from the beginning"
+        "feature": "断线处理",
+        "clip": "支持断点续传",
+        "other": "重新开始"
       },
       {
-        "feature": "Integrity check",
-        "clip": "SHA-256 checked on both ends",
-        "other": "No end-to-end checksum shown to either person"
+        "feature": "完整性校验",
+        "clip": "SHA-256",
+        "other": "双方不显示端到端校验值"
       },
       {
-        "feature": "Being asked before receiving",
-        "clip": "The receiver accepts, declines or blocks each sender",
-        "other": "Nearby devices appear automatically for the sender to pick"
+        "feature": "接收确认",
+        "clip": "可逐个确认或全部接收",
+        "other": "附近设备自动出现"
       },
       {
-        "feature": "Cost",
-        "clip": "Free, open source, no size paywall",
-        "other": "Free"
+        "feature": "费用",
+        "clip": "免费",
+        "other": "免费"
       }
     ],
-    "whenOtherTitle": "When Snapdrop or PairDrop is the better choice",
+    "whenOtherTitle": "什么时候适合用 Snapdrop / PairDrop？",
     "whenOther": [
-      "You and the other person are on the same Wi-Fi and need one quick file moved. Tapping a device that appears on its own is hard to beat.",
-      "You want the smallest possible surface area: one page, the devices it can see, and nothing else to configure.",
-      "You are fine restarting a transfer if the connection drops. For a screenshot or a PDF, that never matters."
+      "两台设备就在同一 Wi-Fi 下，希望直接点击自动出现的设备。"
     ],
     "crossLink": {
-      "label": "Clip vs WeTransfer",
+      "label": "Clip 与 WeTransfer 对比",
       "path": "/wetransfer-alternative"
     },
     "faq": [
       {
-        "q": "Is Clip Beam a drop-in replacement for Snapdrop?",
-        "a": "For same-network transfers, effectively yes: open clip.foo.ng/beam, switch on receiving, and the nearby radar lists people who opted in. It also pairs by PIN, link or QR across networks, which is where it differs from plain Snapdrop."
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
       },
       {
-        "q": "Do both people need to keep the page open?",
-        "a": "Yes. Beam streams the file directly between the two browsers, so nothing is stored and both tabs must stay open until it finishes. If that does not suit you, upload the file to a normal Clip link instead and it can be downloaded later, until it expires."
-      },
-      {
-        "q": "Does Clip Beam check that the file arrived intact?",
-        "a": "Yes. Both sides compute a SHA-256 hash and compare it, so a damaged transfer is caught instead of saved."
-      },
-      {
-        "q": "Can I send to more than one person at once?",
-        "a": "Yes, up to 8 receivers in one session. Each one gets its own progress, speed and time-left, and each chooses Accept, Decline or Accept all for every file."
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
       }
     ]
   },
   "wetransfer": {
     "path": "/wetransfer-alternative",
-    "canonical": "https://clip.foo.ng/wetransfer-alternative",
-    "seoTitle": "Clip vs WeTransfer - Send Large Files Without Uploading First",
-    "description": "Compare Clip and WeTransfer: browser-to-browser transfer with no upload, custom links, optional end-to-end encryption, expiry and cost. Free, no account.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/wetransfer-alternative",
+    "seoTitle": "Clip 与 WeTransfer 对比",
+    "description": "从临时链接与离线接收的角度，比较两种分享方式。接收方稍后才上线，需要通过托管链接下载较大的文件。这种情况下可以考虑 WeTransfer。",
     "keywords": "wetransfer alternative, send large files free, transfer files without uploading, wetransfer 2gb limit alternative, free file transfer no account",
-    "eyebrow": "WeTransfer alternative",
-    "h1": "Clip vs WeTransfer",
-    "intro": "WeTransfer uploads your file to a server and keeps it for a week. Clip can do that too, with custom links and a password lock, and it can also send the file straight from your browser to the other person's browser with nothing stored in between.",
+    "eyebrow": "临时链接与离线接收",
+    "h1": "Clip 与 WeTransfer 对比",
+    "intro": "从临时链接与离线接收的角度，比较两种分享方式。接收方稍后才上线，需要通过托管链接下载较大的文件。这种情况下可以考虑 WeTransfer。",
     "columns": {
       "clip": "Clip",
       "other": "WeTransfer"
     },
     "rows": [
       {
-        "feature": "Account needed",
-        "clip": "None",
-        "other": "None on the free plan"
+        "feature": "账号",
+        "clip": "无需",
+        "other": "免费版无需"
       },
       {
-        "feature": "Where the file goes",
-        "clip": "Browser to browser with Beam, or Clip storage for links",
-        "other": "Uploaded to WeTransfer servers first"
+        "feature": "文件去向",
+        "clip": "普通附件临时存储，Beam 直接传输",
+        "other": "先上传到服务器"
       },
       {
-        "feature": "Free size limit",
-        "clip": "No fixed limit in Chrome and Edge, which stream to disk; about 2 GB in Firefox and Safari",
-        "other": "Around 2 GB per transfer on the free plan"
+        "feature": "免费大小限制",
+        "clip": "Beam 支持直接写盘时不限大小",
+        "other": "免费版每次约 2 GB"
       },
       {
-        "feature": "How long it stays",
-        "clip": "Beam stores nothing; files attached to links are deleted 2 hours after upload",
-        "other": "7 days on the free plan"
+        "feature": "保留时间",
+        "clip": "普通附件 2 小时，直传不留存",
+        "other": "免费版 7 天"
       },
       {
-        "feature": "Client-side encryption",
-        "clip": "Optional AES-256-GCM password lock applied in the browser",
-        "other": "Encrypted in transit; no end-to-end scheme you hold the key to"
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "传输加密，密钥由服务方管理"
       },
       {
-        "feature": "Custom link",
-        "clip": "Any slug you like, such as /my-notes",
-        "other": "Random link only"
+        "feature": "自定义链接",
+        "clip": "支持",
+        "other": "随机链接"
       },
       {
-        "feature": "Text and code sharing",
-        "clip": "Markdown, KaTeX, syntax highlighting and a terminal-friendly raw view",
-        "other": "A message alongside a transfer, not a pastebin"
+        "feature": "文本和代码",
+        "clip": "支持 Markdown 和代码块",
+        "other": "传输时附带留言"
       },
       {
-        "feature": "Terminal access",
-        "clip": "curl -fL clip.foo.ng/r/<slug>",
-        "other": "No"
+        "feature": "终端访问",
+        "clip": "支持 curl",
+        "other": "不支持"
       },
       {
-        "feature": "Cost",
-        "clip": "Free, open source, no size paywall",
-        "other": "Free tier with paid plans"
+        "feature": "费用",
+        "clip": "免费",
+        "other": "含免费和付费方案"
       }
     ],
-    "whenOtherTitle": "When WeTransfer is the better choice",
+    "whenOtherTitle": "什么时候适合用 WeTransfer？",
     "whenOther": [
-      "The recipient is not online when you send. WeTransfer stores the file; Beam needs both people connected at the same time.",
-      "You want a link that keeps working for a week without thinking about it. Clip links last from 10 minutes to 30 days, but files attached to them are deleted 2 hours after upload.",
-      "You want the brand reassurance a client already recognises. That is a real advantage, and no feature list replaces it."
+      "接收方稍后才上线，需要通过托管链接下载较大的文件。"
     ],
     "crossLink": {
-      "label": "Clip Beam vs Wormhole",
+      "label": "Clip Beam 与 Wormhole 对比",
       "path": "/wormhole-alternative"
     },
     "faq": [
       {
-        "q": "Can Clip send files bigger than WeTransfer's free limit?",
-        "a": "Yes. Clip Beam streams straight from your disk to the other browser over WebRTC. Chrome and Edge write the file to disk as it arrives, so multi-gigabyte files work; Firefox and Safari keep it in memory, up to about 2 GB. Both people stay connected while it transfers."
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
       },
       {
-        "q": "Are my files stored on Clip's servers?",
-        "a": "With Beam, no: the bytes go directly between the two browsers. With a normal Clip link the file is stored so the recipient can download it later, and attached files are deleted 2 hours after upload."
-      },
-      {
-        "q": "Is Clip free?",
-        "a": "Yes. There is no account, no subscription and no file-size paywall. Clip is open source."
-      },
-      {
-        "q": "Can the recipient download after I close my laptop?",
-        "a": "Only if you used a Clip link rather than Beam. A Clip link stays available until it expires; a Beam transfer ends when either browser disconnects."
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
       }
     ]
   },
   "rentry": {
     "path": "/rentry-alternative",
-    "canonical": "https://clip.foo.ng/rentry-alternative",
-    "seoTitle": "Clip vs Rentry - Markdown & Encrypted Pastebin Compared",
-    "description": "Compare Clip and Rentry: markdown, client-side encryption, live collaboration, file attachments, and custom URLs. Free, no account.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/rentry-alternative",
+    "seoTitle": "Clip 与 Rentry 对比",
+    "description": "从Markdown 发布与附件的角度，比较两种分享方式。主要发布格式化 Markdown 页面，图片已由其他服务托管。这种情况下可以考虑 Rentry。",
     "keywords": "rentry alternative, rentry co alternative, markdown pastebin, encrypted pastebin, anonymous pastebin, share markdown online, rentry edit code",
-    "eyebrow": "Rentry alternative",
-    "h1": "Clip vs Rentry: Markdown Sharing & Encrypted Pastebin",
-    "intro": "Rentry is a beloved, minimalist markdown pastebin with custom URLs and edit codes. Clip preserves everything great about Rentry—zero accounts, custom edit codes, and fast markdown rendering—while adding client-side AES encryption, binary file uploads, and a real-time collaborative Live Pad.",
+    "eyebrow": "Markdown 发布与附件",
+    "h1": "Clip 与 Rentry 对比",
+    "intro": "从Markdown 发布与附件的角度，比较两种分享方式。主要发布格式化 Markdown 页面，图片已由其他服务托管。这种情况下可以考虑 Rentry。",
     "columns": {
       "clip": "Clip",
       "other": "Rentry"
     },
     "rows": [
       {
-        "feature": "Account needed",
-        "clip": "None",
-        "other": "None"
+        "feature": "账号",
+        "clip": "无需",
+        "other": "无需"
       },
       {
-        "feature": "Markdown & math support",
-        "clip": "Full GFM, syntax highlighting & KaTeX math formulas",
-        "other": "Markdown formatting"
+        "feature": "Markdown 和数学公式",
+        "clip": "Markdown 与 KaTeX",
+        "other": "Markdown 排版"
       },
       {
-        "feature": "Client-side encryption",
-        "clip": "AES-256-GCM in browser before upload",
-        "other": "Plaintext on server"
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "服务端明文"
       },
       {
-        "feature": "File attachments",
-        "clip": "Upload multi-file bundles & ZIPs with browser preview",
-        "other": "Text only (requires external image hosting)"
+        "feature": "附件",
+        "clip": "支持多个附件",
+        "other": "仅文本，图片需外部托管"
       },
       {
-        "feature": "Real-time collaboration",
-        "clip": "Live Pad with instant WebSocket sync & phone QR pair",
-        "other": "Static edits only"
+        "feature": "实时协作",
+        "clip": "协作板",
+        "other": "静态编辑"
       },
       {
-        "feature": "Custom URL & secret edit code",
-        "clip": "Custom slug anytime + secret edit code",
-        "other": "Custom URL + edit code"
+        "feature": "自定义网址和编辑码",
+        "clip": "支持",
+        "other": "支持自定义网址和编辑码"
       },
       {
-        "feature": "Large file transfer",
-        "clip": "Clip Beam (multi-GB WebRTC P2P)",
-        "other": "No"
+        "feature": "大文件传输",
+        "clip": "Beam 直传",
+        "other": "不支持"
       },
       {
-        "feature": "CLI terminal access",
-        "clip": "curl -sL clip.foo.ng/r/<slug>",
-        "other": "API / raw view"
+        "feature": "终端访问",
+        "clip": "支持 curl",
+        "other": "API 或原文视图"
       },
       {
-        "feature": "Cost",
-        "clip": "100% Free & Open Source",
-        "other": "Free"
+        "feature": "费用",
+        "clip": "免费",
+        "other": "免费"
       }
     ],
-    "whenOtherTitle": "When Rentry is the better choice",
+    "whenOtherTitle": "什么时候适合用 Rentry？",
     "whenOther": [
-      "You want a barebones, text-only document that loads with minimal client-side JavaScript.",
-      "You only need simple markdown notes and do not require file attachments, encryption, or live co-authoring."
+      "主要发布格式化 Markdown 页面，图片已由其他服务托管。"
     ],
     "crossLink": {
-      "label": "Clip vs Pastebin",
+      "label": "Clip 与 Pastebin.com 对比",
       "path": "/pastebin-alternative"
     },
     "faq": [
       {
-        "q": "Can I edit my clips like on Rentry?",
-        "a": "Yes. Clip lets you set a secret edit code so you can update or delete your text and files later."
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
       },
       {
-        "q": "Is Clip's markdown compatible with Rentry?",
-        "a": "Yes. Clip supports GitHub Flavored Markdown (GFM), syntax highlighting, tables, task lists, and KaTeX math formulas."
-      },
-      {
-        "q": "Does Rentry encrypt text in the browser?",
-        "a": "No. Rentry stores plain text. Clip provides an optional password field that encrypts text and file contents with AES-256-GCM before upload."
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
       }
     ]
   },
   "pastebin": {
     "path": "/pastebin-alternative",
-    "canonical": "https://clip.foo.ng/pastebin-alternative",
-    "seoTitle": "Clip vs Pastebin - Anonymous, Encrypted Code Sharing",
-    "description": "Compare Clip and Pastebin: zero accounts, client-side AES encryption, syntax highlighting, multi-file uploads and CLI curl. Free.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/pastebin-alternative",
+    "seoTitle": "Clip 与 Pastebin.com 对比",
+    "description": "从代码分享与访问控制的角度，比较两种分享方式。需要在已有的代码分享社区发布、归档和查找公开内容。这种情况下可以考虑 Pastebin.com。",
     "keywords": "pastebin alternative, free pastebin, encrypted pastebin, anonymous code sharing, pastebin no account, hastebin alternative, ghostbin alternative",
-    "eyebrow": "Pastebin alternative",
-    "h1": "Clip vs Pastebin: Zero-Account Encrypted Code Sharing",
-    "intro": "Pastebin has been the web's standard snippet repository for two decades, but modern workflows demand privacy, encryption, and zero registration. Clip gives developers instant code sharing with client-side AES-256 encryption, syntax highlighting, and CLI curl access without ads, accounts, or CAPTCHAs.",
+    "eyebrow": "代码分享与访问控制",
+    "h1": "Clip 与 Pastebin.com 对比",
+    "intro": "从代码分享与访问控制的角度，比较两种分享方式。需要在已有的代码分享社区发布、归档和查找公开内容。这种情况下可以考虑 Pastebin.com。",
     "columns": {
       "clip": "Clip",
       "other": "Pastebin.com"
     },
     "rows": [
       {
-        "feature": "Account needed",
-        "clip": "Zero accounts, no registration",
-        "other": "Account required for unlisted & private pastes"
+        "feature": "账号",
+        "clip": "无需",
+        "other": "不公开或私密分享需要账号"
       },
       {
-        "feature": "Client-side encryption",
-        "clip": "AES-256-GCM in browser (server holds ciphertext)",
-        "other": "Plaintext on server"
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "服务端明文"
       },
       {
-        "feature": "Ads and trackers",
-        "clip": "Zero ads, zero third-party trackers",
-        "other": "Heavy advertising on free tier"
+        "feature": "广告与跟踪",
+        "clip": "无广告，含站内统计",
+        "other": "免费版含广告"
       },
       {
-        "feature": "File attachments",
-        "clip": "Multi-file uploads, screenshots & ZIP archives",
-        "other": "Text only (512 KB paste limit)"
+        "feature": "附件",
+        "clip": "支持多文件",
+        "other": "仅文本，上限 512 KB"
       },
       {
-        "feature": "P2P large file transfer",
-        "clip": "Clip Beam (direct WebRTC streaming)",
-        "other": "No"
+        "feature": "点对点大文件",
+        "clip": "Beam 直传",
+        "other": "不支持"
       },
       {
-        "feature": "Real-time sync",
-        "clip": "Live Pad with instant multi-device editing",
-        "other": "No"
+        "feature": "实时同步",
+        "clip": "协作板",
+        "other": "不支持"
       },
       {
-        "feature": "Custom URLs",
-        "clip": "Custom slugs anytime for free",
-        "other": "Requires paid PRO subscription"
+        "feature": "自定义网址",
+        "clip": "支持",
+        "other": "需要专业版"
       },
       {
-        "feature": "Expiration options",
-        "clip": "1h, 6h, 1d, 7d, 30d, or permanent",
-        "other": "10m to 1 month (some require PRO)"
+        "feature": "有效期",
+        "clip": "10 分钟至 30 天或永久文本",
+        "other": "10 分钟至 1 个月，部分需付费"
       },
       {
-        "feature": "CLI terminal access",
-        "clip": "curl -sL clip.foo.ng/r/<slug>",
-        "other": "Requires API key and login"
+        "feature": "终端访问",
+        "clip": "支持 curl",
+        "other": "需要登录和 API 密钥"
       },
       {
-        "feature": "Cost",
-        "clip": "100% Free & Open Source",
-        "other": "Freemium with paid PRO tiers"
+        "feature": "费用",
+        "clip": "免费",
+        "other": "含免费和专业版"
       }
     ],
-    "whenOtherTitle": "When Pastebin.com is the better choice",
+    "whenOtherTitle": "什么时候适合用 Pastebin.com？",
     "whenOther": [
-      "You need a publicly indexed archive that anyone can discover through Pastebin's public search engine.",
-      "You are working with legacy automation tools that specifically integrate with the Pastebin API."
+      "需要在已有的代码分享社区发布、归档和查找公开内容。"
     ],
     "crossLink": {
-      "label": "Clip vs Rentry",
+      "label": "Clip 与 Rentry 对比",
       "path": "/rentry-alternative"
     },
     "faq": [
       {
-        "q": "Can I paste code directly from terminal?",
-        "a": "Yes. Use curl -sL https://clip.foo.ng/r/<slug> to fetch raw code, or POST snippets directly from your terminal."
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
       },
       {
-        "q": "Does Clip require an account for private pastes?",
-        "a": "No. Clip requires zero accounts. Password encryption runs entirely in your browser using AES-256-GCM."
-      },
-      {
-        "q": "What programming languages are supported?",
-        "a": "Clip supports syntax highlighting for JavaScript, TypeScript, Python, Rust, Go, C/C++, HTML, CSS, JSON, SQL, Shell, Markdown, and 50+ languages via Prism."
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
       }
     ]
   },
   "wormhole": {
     "path": "/wormhole-alternative",
-    "canonical": "https://clip.foo.ng/wormhole-alternative",
-    "seoTitle": "Clip Beam vs Wormhole - P2P & Encrypted File Sharing Compared",
-    "description": "Compare Clip Beam and Wormhole: browser-to-browser WebRTC streaming, large files, end-to-end encryption, and resume. Free, no account.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/wormhole-alternative",
+    "seoTitle": "Clip Beam 与 Wormhole 对比",
+    "description": "从云端暂存与直传的角度，比较两种分享方式。希望对方通过下载链接接收文件，并需要临时云端存储。这种情况下可以考虑 Wormhole。",
     "keywords": "wormhole alternative, wormhole app alternative, end to end encrypted file transfer, p2p file transfer, send large files browser to browser, webrtc file sharing",
-    "eyebrow": "Wormhole alternative",
-    "h1": "Clip Beam vs Wormhole: Encrypted & Direct File Transfer",
-    "intro": "Wormhole popularized end-to-end encrypted file sharing with auto-expiring links. Clip Beam takes privacy a step further: large files stream directly from browser to browser over WebRTC without touching an intermediary server, supporting multi-gigabyte transfers and dropped connection resume.",
+    "eyebrow": "云端暂存与直传",
+    "h1": "Clip Beam 与 Wormhole 对比",
+    "intro": "从云端暂存与直传的角度，比较两种分享方式。希望对方通过下载链接接收文件，并需要临时云端存储。这种情况下可以考虑 Wormhole。",
     "columns": {
       "clip": "Clip Beam",
       "other": "Wormhole"
     },
     "rows": [
       {
-        "feature": "Transfer architecture",
-        "clip": "Direct WebRTC browser-to-browser (or edge storage)",
-        "other": "Cloud server upload with P2P handoff"
+        "feature": "传输方式",
+        "clip": "WebRTC 直传",
+        "other": "云端上传结合点对点传输"
       },
       {
-        "feature": "Server storage",
-        "clip": "Zero bytes stored with Beam; no cloud copies",
-        "other": "Stored in cloud servers for link downloads"
+        "feature": "服务器存储",
+        "clip": "不保存直传文件",
+        "other": "云端暂存供链接下载"
       },
       {
-        "feature": "File size limit",
-        "clip": "No fixed limit in Chrome/Edge (streams to disk); ~2 GB Safari",
-        "other": "10 GB maximum per transfer"
+        "feature": "文件大小限制",
+        "clip": "直接写盘时不限大小",
+        "other": "每次最多 10 GB"
       },
       {
-        "feature": "Dropped connection resume",
-        "clip": "Continues from last byte with SHA-256 integrity verification",
-        "other": "Limited resume capabilities"
+        "feature": "断点续传",
+        "clip": "支持",
+        "other": "续传能力有限"
       },
       {
-        "feature": "Multiple receivers",
-        "clip": "Send to up to 8 peers simultaneously",
-        "other": "1 receiver at a time"
+        "feature": "多人接收",
+        "clip": "最多 8 人",
+        "other": "每次一人"
       },
       {
-        "feature": "Device discovery",
-        "clip": "Nearby Radar (local Wi-Fi), 6-digit PIN, QR code, or link",
-        "other": "Link only"
+        "feature": "设备发现",
+        "clip": "附近发现和扫码配对",
+        "other": "仅链接"
       },
       {
-        "feature": "Integrated text & live pad",
-        "clip": "Yes (Live Pad + Markdown pastebin built-in)",
-        "other": "Files only"
+        "feature": "文本和协作板",
+        "clip": "支持",
+        "other": "仅文件"
       },
       {
-        "feature": "Cost",
-        "clip": "100% Free & Open Source",
-        "other": "Free"
+        "feature": "费用",
+        "clip": "免费",
+        "other": "免费"
       }
     ],
-    "whenOtherTitle": "When Wormhole is the better choice",
+    "whenOtherTitle": "什么时候适合用 Wormhole？",
     "whenOther": [
-      "You need the recipient to download the file hours later when your computer will be turned off. (You can also use standard Clip file uploads for this).",
-      "You want a simple single-link workflow without PIN or radar discovery."
+      "希望对方通过下载链接接收文件，并需要临时云端存储。"
     ],
     "crossLink": {
-      "label": "Clip Beam vs Snapdrop & PairDrop",
+      "label": "Clip Beam 与 Snapdrop / PairDrop 对比",
       "path": "/snapdrop-alternative"
     },
     "faq": [
       {
-        "q": "Does Clip Beam upload my files to any server?",
-        "a": "No. Clip Beam streams data directly between sender and receiver browsers via an encrypted WebRTC peer connection."
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
       },
       {
-        "q": "How large of a file can Clip Beam send?",
-        "a": "Chrome and Edge stream directly to disk, allowing multi-gigabyte files (tested up to 50 GB+). Firefox and Safari hold transfers in memory, handling up to about 2 GB."
-      },
-      {
-        "q": "Does Clip Beam work across different networks?",
-        "a": "Yes. Clip Beam uses WebRTC with STUN/TURN traversal, so it works whether devices are on the same Wi-Fi or across different continents."
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
       }
     ]
   },
   "sendanywhere": {
     "path": "/sendanywhere-alternative",
-    "canonical": "https://clip.foo.ng/sendanywhere-alternative",
-    "seoTitle": "Clip Beam vs Send Anywhere - Browser P2P With No App",
-    "description": "Compare Clip Beam and Send Anywhere: zero app installs, 6-digit PIN browser P2P transfer, no ads, and multi-GB streaming. Free.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/sendanywhere-alternative",
+    "seoTitle": "Clip Beam 与 Send Anywhere 对比",
+    "description": "从六位配对码与多设备接收的角度，比较两种分享方式。双方已经安装并习惯使用原生客户端。这种情况下可以考虑 Send Anywhere。",
     "keywords": "send anywhere alternative, sendanywhere web alternative, 6 digit key file transfer, browser p2p file sharing, no app file transfer",
-    "eyebrow": "Send Anywhere alternative",
-    "h1": "Clip Beam vs Send Anywhere: 6-Digit PIN File Transfer",
-    "intro": "Send Anywhere made 6-digit key transfers famous, but its free web version shows ads, throttles large transfers, and pushes native apps. Clip Beam runs 100% in your browser with a 6-digit PIN, zero ads, and direct WebRTC streaming.",
-    "columns": { "clip": "Clip Beam", "other": "Send Anywhere" },
+    "eyebrow": "六位配对码与多设备接收",
+    "h1": "Clip Beam 与 Send Anywhere 对比",
+    "intro": "从六位配对码与多设备接收的角度，比较两种分享方式。双方已经安装并习惯使用原生客户端。这种情况下可以考虑 Send Anywhere。",
+    "columns": {
+      "clip": "Clip Beam",
+      "other": "Send Anywhere"
+    },
     "rows": [
-      { "feature": "6-digit PIN transfer", "clip": "Built in (plus link, QR, and nearby radar)", "other": "Built in" },
-      { "feature": "App required for big files", "clip": "None — Chrome & Edge stream straight to disk", "other": "Desktop/mobile app pushed for large or batch transfers" },
-      { "feature": "Ads on web", "clip": "Zero ads, zero popups", "other": "Display ads on the free web version" },
-      { "feature": "Multi-receiver transfer", "clip": "Up to 8 receivers simultaneously", "other": "Single receiver per key" },
-      { "feature": "SHA-256 verification & resume", "clip": "Yes, automatic resume + SHA-256 hash check", "other": "Limited browser resume" },
-      { "feature": "Live text & code sharing", "clip": "Included (Live Pad + Markdown pastebin)", "other": "File-focused" },
-      { "feature": "Cost", "clip": "100% Free & Open Source", "other": "Free with paid Pro subscription" }
+      {
+        "feature": "六位配对码",
+        "clip": "支持",
+        "other": "内置"
+      },
+      {
+        "feature": "大文件需安装应用",
+        "clip": "支持直接写盘的浏览器即可",
+        "other": "大文件和批量传输推荐客户端"
+      },
+      {
+        "feature": "网页广告",
+        "clip": "无",
+        "other": "免费网页版含广告"
+      },
+      {
+        "feature": "多人接收",
+        "clip": "最多 8 人",
+        "other": "每个配对码一人"
+      },
+      {
+        "feature": "SHA-256 校验与续传",
+        "clip": "支持",
+        "other": "浏览器续传有限"
+      },
+      {
+        "feature": "实时文本和代码",
+        "clip": "协作板",
+        "other": "侧重文件"
+      },
+      {
+        "feature": "费用",
+        "clip": "免费",
+        "other": "含免费和专业版"
+      }
     ],
-    "whenOtherTitle": "When Send Anywhere is the better choice",
+    "whenOtherTitle": "什么时候适合用 Send Anywhere？",
     "whenOther": [
-      "You want native iOS/Android background transfers without keeping a browser tab open.",
-      "You use Send Anywhere's cloud link storage for 48-hour asynchronous downloads."
+      "双方已经安装并习惯使用原生客户端。"
     ],
-    "crossLink": { "label": "Clip Beam vs Snapdrop & PairDrop", "path": "/snapdrop-alternative" },
+    "crossLink": {
+      "label": "Clip Beam 与 Snapdrop / PairDrop 对比",
+      "path": "/snapdrop-alternative"
+    },
     "faq": [
-      { "q": "Does Clip Beam also use a 6-digit code like Send Anywhere?", "a": "Yes. Open clip.foo.ng/beam, select your files, and share the 6-digit PIN, QR code, or direct link." },
-      { "q": "Do I have to install an app for 10 GB+ files?", "a": "No. In Chrome and Edge, Clip Beam writes incoming bytes straight to disk using the File System Access API." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "filemail": {
     "path": "/filemail-alternative",
-    "canonical": "https://clip.foo.ng/filemail-alternative",
-    "seoTitle": "Clip vs Filemail - Free Large File Transfer Without 5 GB Cap",
-    "description": "Compare Clip and Filemail: skip the 5 GB free cap and email forms with direct browser P2P transfer, AES-256 encryption, and custom URLs.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/filemail-alternative",
+    "seoTitle": "Clip 与 Filemail 对比",
+    "description": "从邮件发送与大文件直传的角度，比较两种分享方式。接收方需要邮件通知，或团队已有品牌域名和付费方案。这种情况下可以考虑 Filemail。",
     "keywords": "filemail alternative, send files larger than 5gb free, free file transfer no email, webrtc large file sharing",
-    "eyebrow": "Filemail alternative",
-    "h1": "Clip vs Filemail: Send Beyond the 5 GB Free Limit",
-    "intro": "Filemail gives you 5 GB per free transfer via cloud servers and pushes desktop software or paid tiers for bigger payloads. Clip combines fast edge links with direct browser-to-browser Clip Beam streaming so multi-GB transfers never wait on a cloud queue.",
-    "columns": { "clip": "Clip", "other": "Filemail" },
+    "eyebrow": "邮件发送与大文件直传",
+    "h1": "Clip 与 Filemail 对比",
+    "intro": "从邮件发送与大文件直传的角度，比较两种分享方式。接收方需要邮件通知，或团队已有品牌域名和付费方案。这种情况下可以考虑 Filemail。",
+    "columns": {
+      "clip": "Clip",
+      "other": "Filemail"
+    },
     "rows": [
-      { "feature": "Free size cap", "clip": "No fixed cap in Chrome/Edge via Beam P2P", "other": "5 GB cap on the free plan" },
-      { "feature": "Account or email required", "clip": "Never", "other": "No account for basic 5 GB; email form shown" },
-      { "feature": "Client-side encryption", "clip": "AES-256-GCM in browser before upload", "other": "Paid plans for password/extra security" },
-      { "feature": "Custom vanity URL", "clip": "Custom slugs anytime for free", "other": "Custom subdomain on paid plans" },
-      { "feature": "Code, notes & live pad", "clip": "Markdown, KaTeX, syntax highlighting & Live Pad", "other": "Files only" },
-      { "feature": "Cost", "clip": "100% Free & Open Source", "other": "Freemium ($10–$24+/mo Pro)" }
+      {
+        "feature": "免费大小限制",
+        "clip": "Beam 直接写盘时不限大小",
+        "other": "免费版 5 GB"
+      },
+      {
+        "feature": "账号或邮箱",
+        "clip": "无需",
+        "other": "基础传输无需账号，有邮件表单"
+      },
+      {
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "密码及额外安全功能需付费"
+      },
+      {
+        "feature": "自定义网址",
+        "clip": "自定义路径",
+        "other": "付费自定义子域名"
+      },
+      {
+        "feature": "代码、笔记和协作板",
+        "clip": "支持",
+        "other": "仅文件"
+      },
+      {
+        "feature": "费用",
+        "clip": "免费",
+        "other": "含免费和付费方案"
+      }
     ],
-    "whenOtherTitle": "When Filemail is the better choice",
+    "whenOtherTitle": "什么时候适合用 Filemail？",
     "whenOther": [
-      "You need automated email notifications when a recipient downloads a 5 GB file days later.",
-      "You want an Outlook/desktop plugin for regular corporate client deliveries."
+      "接收方需要邮件通知，或团队已有品牌域名和付费方案。"
     ],
-    "crossLink": { "label": "Clip vs Smash", "path": "/smash-alternative" },
+    "crossLink": {
+      "label": "Clip 与 Smash (FromSmash) 对比",
+      "path": "/smash-alternative"
+    },
     "faq": [
-      { "q": "Can Clip send files larger than Filemail's 5 GB limit?", "a": "Yes. With Clip Beam, data flows directly from your browser to the recipient's browser over WebRTC with no 5 GB server wall." },
-      { "q": "Can I password-protect files for free?", "a": "Yes. Clip lets you set a browser-side AES-256-GCM password lock for free without upgrading to a paid tier." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "smash": {
     "path": "/smash-alternative",
-    "canonical": "https://clip.foo.ng/smash-alternative",
-    "seoTitle": "Clip vs Smash (FromSmash) - P2P Transfer + Encrypted Notes",
-    "description": "Compare Clip and Smash: instant browser-to-browser transfer without server upload queues, plus live collaborative notes and CLI curl.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/smash-alternative",
+    "seoTitle": "Clip 与 Smash (FromSmash) 对比",
+    "description": "从上传优先级与直传速度的角度，比较两种分享方式。需要通过托管链接异步发送文件或使用团队订阅。这种情况下可以考虑 Smash (FromSmash)。",
     "keywords": "smash alternative, fromsmash alternative, send large files without upload wait, free file sharing online",
-    "eyebrow": "Smash alternative",
-    "h1": "Clip vs Smash: Instant P2P Without Upload Queues",
-    "intro": "Smash removes file-size caps by storing files in the cloud, though free transfers over 2 GB sit behind priority queues. Clip Beam skips cloud storage entirely by streaming directly between browsers, and adds an encrypted pastebin and real-time Live Pad.",
-    "columns": { "clip": "Clip", "other": "Smash (FromSmash)" },
+    "eyebrow": "上传优先级与直传速度",
+    "h1": "Clip 与 Smash (FromSmash) 对比",
+    "intro": "从上传优先级与直传速度的角度，比较两种分享方式。需要通过托管链接异步发送文件或使用团队订阅。这种情况下可以考虑 Smash (FromSmash)。",
+    "columns": {
+      "clip": "Clip",
+      "other": "Smash (FromSmash)"
+    },
     "rows": [
-      { "feature": "Transfer speed / priority", "clip": "Direct browser-to-browser P2P (no server queue)", "other": "Uploads over 2 GB deprioritized on free tier" },
-      { "feature": "Client-side encryption", "clip": "Zero-knowledge AES-256-GCM in browser", "other": "Password protection + server-side encryption" },
-      { "feature": "Text, code & live notes", "clip": "Full Markdown pastebin + real-time Live Pad", "other": "File transfers only" },
-      { "feature": "Terminal / curl support", "clip": "curl -sL clip.foo.ng/r/<slug>", "other": "Web UI / paid API" },
-      { "feature": "Custom URL slugs", "clip": "Free custom slugs (/my-link)", "other": "Custom link requires paid plan" },
-      { "feature": "Cost", "clip": "100% Free & Open Source", "other": "Free tier + Pro/Team subscriptions" }
+      {
+        "feature": "传输速度与优先级",
+        "clip": "直传速度取决于双方网络",
+        "other": "免费版超过 2 GB 的上传优先级较低"
+      },
+      {
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "密码保护和服务端加密"
+      },
+      {
+        "feature": "文本、代码和实时笔记",
+        "clip": "支持",
+        "other": "仅文件传输"
+      },
+      {
+        "feature": "终端和 curl",
+        "clip": "支持",
+        "other": "网页或付费 API"
+      },
+      {
+        "feature": "自定义网址",
+        "clip": "支持",
+        "other": "需要付费方案"
+      },
+      {
+        "feature": "费用",
+        "clip": "免费",
+        "other": "免费版和专业、团队订阅"
+      }
     ],
-    "whenOtherTitle": "When Smash is the better choice",
+    "whenOtherTitle": "什么时候适合用 Smash (FromSmash)？",
     "whenOther": [
-      "You want to upload a 10 GB video once and leave the link active for 7 days while your computer is off.",
-      "You need custom branded download wallpapers for agency clients."
+      "需要通过托管链接异步发送文件或使用团队订阅。"
     ],
-    "crossLink": { "label": "Clip vs SwissTransfer", "path": "/swisstransfer-alternative" },
+    "crossLink": {
+      "label": "Clip 与 SwissTransfer 对比",
+      "path": "/swisstransfer-alternative"
+    },
     "faq": [
-      { "q": "Why is Clip Beam faster than cloud uploaders when both users are online?", "a": "Cloud uploaders make you upload the entire file first before the recipient can finish downloading. Clip Beam streams chunks directly as the receiver saves them." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "swisstransfer": {
     "path": "/swisstransfer-alternative",
-    "canonical": "https://clip.foo.ng/swisstransfer-alternative",
-    "seoTitle": "Clip vs SwissTransfer - Zero-Knowledge Encryption & Live Pad",
-    "description": "Compare Clip and SwissTransfer: browser-side AES-256 encryption, P2P large file streaming, custom URLs, and real-time notepad.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/swisstransfer-alternative",
+    "seoTitle": "Clip 与 SwissTransfer 对比",
+    "description": "从云端容量与文件留存的角度，比较两种分享方式。双方无法同时在线，需要托管大型文件供稍后下载。这种情况下可以考虑 SwissTransfer。",
     "keywords": "swisstransfer alternative, infomaniak swisstransfer vs clip, encrypted file sharing free, 50gb file transfer",
-    "eyebrow": "SwissTransfer alternative",
-    "h1": "Clip vs SwissTransfer: P2P Transfers & Encrypted Notes",
-    "intro": "SwissTransfer is respected for Swiss privacy and its 50 GB free cloud allowance, though it enforces download count limits, regional CAPTCHAs, and has no text/code sharing. Clip offers zero-CAPTCHA direct P2P transfers, browser-side AES-256 encryption, and a Live Pad.",
-    "columns": { "clip": "Clip", "other": "SwissTransfer" },
+    "eyebrow": "云端容量与文件留存",
+    "h1": "Clip 与 SwissTransfer 对比",
+    "intro": "从云端容量与文件留存的角度，比较两种分享方式。双方无法同时在线，需要托管大型文件供稍后下载。这种情况下可以考虑 SwissTransfer。",
+    "columns": {
+      "clip": "Clip",
+      "other": "SwissTransfer"
+    },
     "rows": [
-      { "feature": "Account / verification", "clip": "Zero account, zero email verification", "other": "No account; email/CAPTCHA checks on sends" },
-      { "feature": "Zero-knowledge encryption", "clip": "AES-256-GCM in browser (server never sees keys)", "other": "Optional password + Swiss server storage" },
-      { "feature": "Large file ceiling", "clip": "Unlimited P2P via Clip Beam (Chrome/Edge)", "other": "50 GB cloud limit, 500 transfers/day cap" },
-      { "feature": "Text, markdown & live sync", "clip": "Built-in Live Pad + Markdown + KaTeX + CLI", "other": "Files only" },
-      { "feature": "Custom URLs", "clip": "Any available custom slug for free", "other": "Random generated link only" },
-      { "feature": "Open source", "clip": "100% Open Source on GitHub", "other": "Proprietary web service" }
+      {
+        "feature": "账号与验证",
+        "clip": "无需",
+        "other": "无需账号，可能需要邮件或验证码"
+      },
+      {
+        "feature": "零知识加密",
+        "clip": "可选浏览器加密",
+        "other": "可选密码与瑞士服务器存储"
+      },
+      {
+        "feature": "文件上限",
+        "clip": "Beam 直接写盘时不限大小",
+        "other": "云端 50 GB，每日最多 500 次传输"
+      },
+      {
+        "feature": "文本、Markdown 和同步",
+        "clip": "支持",
+        "other": "仅文件"
+      },
+      {
+        "feature": "自定义网址",
+        "clip": "支持",
+        "other": "随机链接"
+      },
+      {
+        "feature": "开源",
+        "clip": "公开源码",
+        "other": "专有网络服务"
+      }
     ],
-    "whenOtherTitle": "When SwissTransfer is the better choice",
+    "whenOtherTitle": "什么时候适合用 SwissTransfer？",
     "whenOther": [
-      "You need Swiss-hosted asynchronous storage for up to 30 days so recipients can download anytime.",
-      "You send large 20–50 GB archives to recipients who are in a different time zone."
+      "双方无法同时在线，需要托管大型文件供稍后下载。"
     ],
-    "crossLink": { "label": "Clip vs Pixeldrain", "path": "/pixeldrain-alternative" },
+    "crossLink": {
+      "label": "Clip 与 Pixeldrain 对比",
+      "path": "/pixeldrain-alternative"
+    },
     "faq": [
-      { "q": "Does Clip require CAPTCHAs or email confirmation like some cloud transfer tools?", "a": "No. Open Clip, paste or drop your files, and get your link or 6-digit Beam PIN immediately." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "pixeldrain": {
     "path": "/pixeldrain-alternative",
-    "canonical": "https://clip.foo.ng/pixeldrain-alternative",
-    "seoTitle": "Clip vs Pixeldrain - Unthrottled P2P & Encrypted Sharing",
-    "description": "Compare Clip and Pixeldrain: no bandwidth throttling, client-side AES-256 encryption, custom links, and collaborative Live Pad.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/pixeldrain-alternative",
+    "seoTitle": "Clip 与 Pixeldrain 对比",
+    "description": "从下载流量与文件托管的角度，比较两种分享方式。需要持久的文件托管和下载页面。这种情况下可以考虑 Pixeldrain。",
     "keywords": "pixeldrain alternative, pixeldrain speed limit alternative, fast free file sharing no throttle, encrypted file share",
-    "eyebrow": "Pixeldrain alternative",
-    "h1": "Clip vs Pixeldrain: Unthrottled Speed & Client Encryption",
-    "intro": "Pixeldrain is great for hosting public files up to 20 GB, though free downloads throttle once global bandwidth quotas fill up. Clip Beam connects sender and receiver directly at full peer bandwidth, and adds AES-256 client-side encryption for private shares.",
-    "columns": { "clip": "Clip", "other": "Pixeldrain" },
+    "eyebrow": "下载流量与文件托管",
+    "h1": "Clip 与 Pixeldrain 对比",
+    "intro": "从下载流量与文件托管的角度，比较两种分享方式。需要持久的文件托管和下载页面。这种情况下可以考虑 Pixeldrain。",
+    "columns": {
+      "clip": "Clip",
+      "other": "Pixeldrain"
+    },
     "rows": [
-      { "feature": "Download speed limits", "clip": "Full P2P network speed via Clip Beam", "other": "Throttled after 6 GB/day free bandwidth quota" },
-      { "feature": "Client-side encryption", "clip": "Optional AES-256-GCM in browser", "other": "No end-to-end client encryption" },
-      { "feature": "Custom URL slugs", "clip": "Free custom slugs + secret edit codes", "other": "Random IDs only" },
-      { "feature": "Collaborative live notepad", "clip": "Live Pad with Phone Pair QR & OT sync", "other": "File hosting only" },
-      { "feature": "Open source", "clip": "100% Open Source", "other": "Partially open / SaaS hosted" }
+      {
+        "feature": "下载限速",
+        "clip": "直传取决于双方网络",
+        "other": "免费流量每日 6 GB 后限速"
+      },
+      {
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "无客户端端到端加密"
+      },
+      {
+        "feature": "自定义网址",
+        "clip": "支持",
+        "other": "随机 ID"
+      },
+      {
+        "feature": "实时协作板",
+        "clip": "支持",
+        "other": "仅文件托管"
+      },
+      {
+        "feature": "开源",
+        "clip": "公开源码",
+        "other": "部分开放，托管服务"
+      }
     ],
-    "whenOtherTitle": "When Pixeldrain is the better choice",
+    "whenOtherTitle": "什么时候适合用 Pixeldrain？",
     "whenOther": [
-      "You want to host a public video or image gallery that stays online for 60 days without keeping your PC on.",
-      "You want built-in streaming video playback directly on the download page."
+      "需要持久的文件托管和下载页面。"
     ],
-    "crossLink": { "label": "Clip vs GoFile", "path": "/gofile-alternative" },
+    "crossLink": {
+      "label": "Clip 与 GoFile 对比",
+      "path": "/gofile-alternative"
+    },
     "faq": [
-      { "q": "Does Clip throttle download speeds?", "a": "No. Clip Beam streams directly between browsers over WebRTC, so transfers run as fast as your connection allows." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "gofile": {
     "path": "/gofile-alternative",
-    "canonical": "https://clip.foo.ng/gofile-alternative",
-    "seoTitle": "Clip vs GoFile - Ad-Free Encrypted Sharing & Live Sync",
-    "description": "Compare Clip and GoFile: zero ads, client-side AES-256 encryption, custom vanity URLs, CLI curl access, and P2P transfers.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/gofile-alternative",
+    "seoTitle": "Clip 与 GoFile 对比",
+    "description": "从文件夹托管与隐私的角度，比较两种分享方式。需要云端文件夹管理，或接收方无法与发送方同时在线。这种情况下可以考虑 GoFile。",
     "keywords": "gofile alternative, gofile io alternative no ads, private file sharing, anonymous encrypted file upload",
-    "eyebrow": "GoFile alternative",
-    "h1": "Clip vs GoFile: Clean, Ad-Free & Encrypted File Sharing",
-    "intro": "GoFile offers unlimited cloud uploads, but free users often encounter ads, cold-storage lockouts, or server congestion. Clip stays 100% ad-free and open source, combining custom links, browser-side encryption, and direct P2P Beam transfers.",
-    "columns": { "clip": "Clip", "other": "GoFile" },
+    "eyebrow": "文件夹托管与隐私",
+    "h1": "Clip 与 GoFile 对比",
+    "intro": "从文件夹托管与隐私的角度，比较两种分享方式。需要云端文件夹管理，或接收方无法与发送方同时在线。这种情况下可以考虑 GoFile。",
+    "columns": {
+      "clip": "Clip",
+      "other": "GoFile"
+    },
     "rows": [
-      { "feature": "Ads & popups", "clip": "Zero ads, zero trackers", "other": "Display ads on free download pages" },
-      { "feature": "Client-side encryption", "clip": "AES-256-GCM in browser", "other": "Paid tier for encrypted/private features" },
-      { "feature": "Custom URLs & edit codes", "clip": "Free custom slugs & secret edit codes", "other": "Random folder IDs" },
-      { "feature": "Text, code & live pad", "clip": "Built-in Markdown, KaTeX, Live Pad & curl", "other": "File folders only" },
-      { "feature": "Direct P2P (zero server storage)", "clip": "Clip Beam WebRTC streaming", "other": "Cloud server storage only" }
+      {
+        "feature": "广告与弹窗",
+        "clip": "无广告",
+        "other": "免费下载页含广告"
+      },
+      {
+        "feature": "客户端加密",
+        "clip": "可选浏览器加密",
+        "other": "加密和隐私功能需付费"
+      },
+      {
+        "feature": "自定义网址与编辑码",
+        "clip": "支持",
+        "other": "随机文件夹 ID"
+      },
+      {
+        "feature": "文本、代码和协作板",
+        "clip": "支持",
+        "other": "仅文件夹"
+      },
+      {
+        "feature": "点对点直传",
+        "clip": "Beam 直传",
+        "other": "仅云端存储"
+      }
     ],
-    "whenOtherTitle": "When GoFile is the better choice",
+    "whenOtherTitle": "什么时候适合用 GoFile？",
     "whenOther": [
-      "You need a permanent-style public download folder that remains active as long as people download it.",
-      "You want to upload multi-GB files asynchronously without both peers online."
+      "需要云端文件夹管理，或接收方无法与发送方同时在线。"
     ],
-    "crossLink": { "label": "Clip vs Google Drive", "path": "/google-drive-alternative" },
+    "crossLink": {
+      "label": "Clip 与 Google Drive 对比",
+      "path": "/google-drive-alternative"
+    },
     "faq": [
-      { "q": "Is Clip completely ad-free?", "a": "Yes. Clip has zero banner ads, zero popups, and no paid upsell walls." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "google-drive": {
     "path": "/google-drive-alternative",
-    "canonical": "https://clip.foo.ng/google-drive-alternative",
-    "seoTitle": "Clip vs Google Drive - Share Files Without Logging In",
-    "description": "Compare Clip and Google Drive for quick sharing: zero login on shared PCs, instant QR transfer, self-destruct links, and P2P Beam.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/google-drive-alternative",
+    "seoTitle": "Clip 与 Google Drive 对比",
+    "description": "从共享电脑与长期协作的角度，比较两种分享方式。需要长期保存资料、管理成员权限，或使用 Google 文档共同编辑。这种情况下可以考虑 Google Drive。",
     "keywords": "google drive alternative no login, share files without google account, transfer files shared computer, quick file share",
-    "eyebrow": "Google Drive alternative",
-    "h1": "Clip vs Google Drive: Share Without Logging Into Shared PCs",
-    "intro": "Google Drive is built for long-term cloud storage, not quick sharing on a lab, library, or friend's computer. Signing into your Google account on someone else's machine risks leaving your email and Drive exposed. Clip needs zero login on either side.",
-    "columns": { "clip": "Clip", "other": "Google Drive" },
+    "eyebrow": "共享电脑与长期协作",
+    "h1": "Clip 与 Google Drive 对比",
+    "intro": "从共享电脑与长期协作的角度，比较两种分享方式。需要长期保存资料、管理成员权限，或使用 Google 文档共同编辑。这种情况下可以考虑 Google Drive。",
+    "columns": {
+      "clip": "Clip",
+      "other": "Google Drive"
+    },
     "rows": [
-      { "feature": "Account required", "clip": "None — works instantly in any browser", "other": "Google account mandatory to upload" },
-      { "feature": "Safe on public/lab PCs", "clip": "Yes — nothing to log into or forget to sign out", "other": "Risk leaving your entire Google session open" },
-      { "feature": "Zero-knowledge encryption", "clip": "Optional AES-256-GCM in browser", "other": "Google holds server encryption keys" },
-      { "feature": "Auto-expiring links", "clip": "10 min to 30 days, or 2h file auto-delete", "other": "Manual unsharing required" },
-      { "feature": "Phone-to-PC QR sync", "clip": "Instant Live Pad QR code", "other": "Requires Drive app or mobile browser login" }
+      {
+        "feature": "账号",
+        "clip": "无需",
+        "other": "上传需 Google 账号"
+      },
+      {
+        "feature": "公共电脑使用",
+        "clip": "无需登录个人账号",
+        "other": "需注意退出整个 Google 会话"
+      },
+      {
+        "feature": "零知识加密",
+        "clip": "可选浏览器加密",
+        "other": "密钥由 Google 管理"
+      },
+      {
+        "feature": "自动到期",
+        "clip": "支持",
+        "other": "需手动取消分享"
+      },
+      {
+        "feature": "手机扫码同步",
+        "clip": "协作板扫码",
+        "other": "需要应用或移动浏览器登录"
+      }
     ],
-    "whenOtherTitle": "When Google Drive is the better choice",
+    "whenOtherTitle": "什么时候适合用 Google Drive？",
     "whenOther": [
-      "You want 15 GB of long-term personal cloud backup and Google Docs/Sheets editing.",
-      "You are collaborating with a team over months with granular folder permissions."
+      "需要长期保存资料、管理成员权限，或使用 Google 文档共同编辑。"
     ],
-    "crossLink": { "label": "Clip vs Dropbox", "path": "/dropbox-alternative" },
+    "crossLink": {
+      "label": "Clip 与 Dropbox 对比",
+      "path": "/dropbox-alternative"
+    },
     "faq": [
-      { "q": "Why use Clip instead of Google Drive in college labs or offices?", "a": "You never type your password on a shared computer. Open clip.foo.ng, scan the QR code or enter a custom link, grab your file, and close the tab." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   },
   "dropbox": {
     "path": "/dropbox-alternative",
-    "canonical": "https://clip.foo.ng/dropbox-alternative",
-    "seoTitle": "Clip vs Dropbox - Instant File Sharing Without Sync Apps",
-    "description": "Compare Clip and Dropbox: no account, no 2 GB storage cap, zero desktop sync bloat, browser-to-browser P2P, and encrypted links.",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/dropbox-alternative",
+    "seoTitle": "Clip 与 Dropbox 对比",
+    "description": "从文件同步与临时分享的角度，比较两种分享方式。需要长期同步文件夹、保留历史版本或管理团队空间。这种情况下可以考虑 Dropbox。",
     "keywords": "dropbox alternative free, share files without dropbox account, dropbox 2gb limit alternative, instant file link",
-    "eyebrow": "Dropbox alternative",
-    "h1": "Clip vs Dropbox: Quick File Links Without Account Bloat",
-    "intro": "Dropbox limits free accounts to 2 GB total storage and prompts recipients to sign in or install sync apps. Clip lets you share code, notes, and files immediately with custom URLs—or stream massive files directly via Clip Beam with zero storage cap.",
-    "columns": { "clip": "Clip", "other": "Dropbox" },
+    "eyebrow": "文件同步与临时分享",
+    "h1": "Clip 与 Dropbox 对比",
+    "intro": "从文件同步与临时分享的角度，比较两种分享方式。需要长期同步文件夹、保留历史版本或管理团队空间。这种情况下可以考虑 Dropbox。",
+    "columns": {
+      "clip": "Clip",
+      "other": "Dropbox"
+    },
     "rows": [
-      { "feature": "Account required", "clip": "Zero account on sender or receiver side", "other": "Account required (2 GB free quota)" },
-      { "feature": "Large file cap", "clip": "No server cap via Clip Beam P2P", "other": "2 GB total free storage / Transfer caps" },
-      { "feature": "Self-destructing shares", "clip": "Built-in expiry timers (1h–30d)", "other": "Link expiration locked to paid plans" },
-      { "feature": "Browser-side encryption", "clip": "AES-256-GCM before upload", "other": "Server-managed encryption keys" },
-      { "feature": "Live collaborative notepad & CLI", "clip": "Built-in Live Pad + curl CLI", "other": "Separate Paper product; no simple curl paste" }
+      {
+        "feature": "账号",
+        "clip": "无需",
+        "other": "需账号，免费空间 2 GB"
+      },
+      {
+        "feature": "大文件限制",
+        "clip": "Beam 直接写盘时不限大小",
+        "other": "免费总空间 2 GB，传输另有限制"
+      },
+      {
+        "feature": "自动删除",
+        "clip": "支持",
+        "other": "链接到期需付费"
+      },
+      {
+        "feature": "浏览器加密",
+        "clip": "可选",
+        "other": "服务端管理密钥"
+      },
+      {
+        "feature": "协作板和终端",
+        "clip": "支持",
+        "other": "使用独立 Paper 产品，缺少简易 curl 分享"
+      }
     ],
-    "whenOtherTitle": "When Dropbox is the better choice",
+    "whenOtherTitle": "什么时候适合用 Dropbox？",
     "whenOther": [
-      "You want automatic continuous desktop folder syncing across your own work machines.",
-      "You need long-term file versioning and team workspace administration."
+      "需要长期同步文件夹、保留历史版本或管理团队空间。"
     ],
-    "crossLink": { "label": "Clip vs WeTransfer", "path": "/wetransfer-alternative" },
+    "crossLink": {
+      "label": "Clip 与 WeTransfer 对比",
+      "path": "/wetransfer-alternative"
+    },
     "faq": [
-      { "q": "Do my recipients get prompted to create an account on Clip?", "a": "Never. Recipients open the link or enter the 6-digit Beam PIN and download immediately." }
+      {
+        "q": "什么时候适合用 Clip？",
+        "a": "想快速分享文字和附件、用二维码加入协作板，或在两台在线设备之间直传文件时，可以使用 Clip。"
+      },
+      {
+        "q": "双方必须同时在线吗？",
+        "a": "普通链接可以稍后打开。使用 Beam 时双方需要同时在线。请保持页面打开，直到传输完成。断线后可尝试续传。"
+      }
     ]
   }
 }

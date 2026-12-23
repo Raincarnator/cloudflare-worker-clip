@@ -111,10 +111,10 @@ const ICE_RESTART_WAIT_MS = 10_000
 const IN_FLIGHT: TransferStatus[] = ['offered', 'transferring', 'verifying']
 
 const MSG = {
-  connectFailed: 'Could not open a direct connection to this device. A VPN, Wi-Fi client isolation, firewall, or mobile carrier NAT may be blocking peer-to-peer traffic.',
-  connectFailedNoTurn: 'Could not open a direct connection to this device (no relay fallback is enabled on this server). Disable any VPN, ensure both devices are on the same non-isolated Wi-Fi, or check firewall settings.',
-  corrupt: 'This device reported that the file did not match the original (SHA-256 mismatch), so it was discarded. Send it again.',
-  lost: 'Connection lost. Waiting for this device to reconnect.',
+  connectFailed: '无法直连，请检查 VPN、网络隔离或防火墙。',
+  connectFailedNoTurn: '无法直连且服务器未配置中继，请检查 VPN、网络隔离或防火墙。',
+  corrupt: '接收方校验失败，文件已丢弃，请重新发送。',
+  lost: '连接中断，等待设备重新连接。',
 }
 
 function connectFailedMessage(): string {
@@ -340,7 +340,7 @@ class Leg {
     this.heartbeat = setInterval(() => {
       if (this.dc?.readyState !== 'open') return
       if (Date.now() - this.lastHeard > HEARTBEAT_TIMEOUT_MS) {
-        this.lost('The connection went quiet.')
+        this.lost('连接无响应。')
         return
       }
       this.send({ t: 'ping' })
@@ -466,7 +466,7 @@ class Leg {
     this.decide = null
     if (decision === 'aborted' || this.epoch !== epoch) return
     if (!decision.accept) {
-      this.setTransfer(meta, { status: decision.cancelled ? 'cancelled' : 'declined', error: decision.cancelled ? 'The receiver withdrew.' : null })
+      this.setTransfer(meta, { status: decision.cancelled ? 'cancelled' : 'declined', error: decision.cancelled ? '接收方已退出。' : null })
       this.nextIdx = meta.id + 1
       return
     }
@@ -519,7 +519,7 @@ class Leg {
     this.cur = null
     if (this.epoch !== epoch) return
     if (cur.cancelled) {
-      this.setTransfer(meta, { status: 'cancelled', error: 'Cancelled.' })
+      this.setTransfer(meta, { status: 'cancelled', error: '已取消。' })
       this.nextIdx = meta.id + 1
       return
     }
@@ -534,7 +534,7 @@ class Leg {
     if (verdict === 'aborted' || this.epoch !== epoch) return
     this.nextIdx = meta.id + 1
     if (verdict === 'cancelled') {
-      this.setTransfer(meta, { status: 'cancelled', error: 'The receiver cancelled.' })
+      this.setTransfer(meta, { status: 'cancelled', error: '接收方已取消。' })
     } else if (verdict.ok) {
       this.setTransfer(meta, {
         status: 'done', bytes: meta.size, speed: 0, eta: 0,
@@ -634,7 +634,7 @@ class Leg {
     this.epoch += 1
     this.abortWaiters()
     this.cur = null
-    this.settleInFlight('cancelled', who === 'you' ? 'You ended the connection.' : 'The receiver ended the connection.')
+    this.settleInFlight('cancelled', who === 'you' ? '你已结束连接。' : '接收方已结束连接。')
     this.shutdownConnection()
     this.info = { ...this.info, endedBy: who }
     this.set({ phase: 'ended' })
@@ -737,9 +737,9 @@ class Leg {
           local = stats.get(s.localCandidateId)?.candidateType
         }
       })
-      const route = local === 'host' ? 'Direct, same network'
-        : local === 'relay' ? 'Relayed'
-        : local ? 'Direct, over the internet' : null
+      const route = local === 'host' ? '局域网直连'
+        : local === 'relay' ? '中继传输'
+        : local ? '互联网直连' : null
       if (route) this.set({ route })
     }).catch(() => undefined) // cosmetic only: the label just stays empty
   }
@@ -808,7 +808,7 @@ export class BeamSender {
   private summary(): FileOffer {
     const metas = this.entries.map((e) => e.meta)
     return {
-      name: metas.length === 1 ? metas[0].name : `${metas.length} files`,
+      name: metas.length === 1 ? metas[0].name : `${metas.length} 个文件`,
       size: metas.reduce((n, m) => n + m.size, 0),
       type: '',
     }
@@ -826,7 +826,7 @@ export class BeamSender {
       ws = new WebSocket(beamWsUrl(reclaiming ? this.state.pin ?? undefined : undefined, this.state.myName, reclaiming ? this.token : undefined))
     } catch {
       if (reclaiming) this.scheduleReconnect()
-      else this.fail('Could not reach Clip Beam.')
+      else this.fail('无法连接 Clip Beam。')
       return
     }
     this.ws = ws
@@ -850,7 +850,7 @@ export class BeamSender {
       this.pingTimer = null
       if (this.state.phase === 'stopped' || this.state.phase === 'error' || this.stopping) return
       if (this.state.phase === 'connecting' && !this.token) {
-        this.fail('Could not reach Clip Beam. Check your connection and try again.')
+        this.fail('无法连接 Clip Beam，请检查网络后重试。')
         return
       }
       // The room is held for a while for a sender that dropped, and running connections are direct, so keep going
@@ -863,7 +863,7 @@ export class BeamSender {
     if (this.reconnectTimer || this.disposed) return
     if (!this.reconnectSince) this.reconnectSince = Date.now()
     if (Date.now() - this.reconnectSince > RECONNECT_GIVE_UP_MS) {
-      this.fail('Lost the connection to Clip for too long. This Beam has closed; start a new one.')
+      this.fail('连接中断过久，请重新发起传输。')
       return
     }
     this.update({ connection: 'reconnecting' })
@@ -955,7 +955,7 @@ export class BeamSender {
           // The room re-announces receivers after this sender reconnects; a leg that is still fine stays as it is
           return
         }
-        const leg = new Leg(msg.id, msg.name || 'Guest', {
+        const leg = new Leg(msg.id, msg.name || '访客', {
           files: () => this.entries,
           signal: (to, data) => this.send({ type: 'signal', to, data }),
           changed: () => this.publish(),
@@ -979,10 +979,10 @@ export class BeamSender {
         break
       case 'error':
         this.fail(msg.code === 'expired'
-          ? 'This Beam timed out after 10 minutes with nobody connected. Start a new one.'
+          ? '10 分钟内无人连接，请重新发起传输。'
           : msg.code === 'no_room'
-            ? 'This Beam is no longer open (it was held for 10 minutes after the connection dropped). Start a new one.'
-            : msg.message || 'Something went wrong.')
+            ? '传输已关闭，断线后仅保留 10 分钟。请重新发起。'
+            : msg.message || '操作失败。')
         break
       default:
         break

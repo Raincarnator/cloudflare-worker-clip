@@ -133,7 +133,7 @@ export async function createDiskWriter(name: string, size: number, type: string)
 /** The browser's own downloads path: parts are kept in memory and downloaded at the end (up to 2 GB). */
 export function createMemoryWriter(name: string, size: number, type: string): DiskWriter {
   if (size > MEMORY_LIMIT) {
-    throw new UnsupportedSizeError('This browser can only receive files up to 2 GB. Open this page in Chrome or Edge to receive larger files.')
+    throw new UnsupportedSizeError('此浏览器最多接收 2 GB，请用 Chrome 或 Edge 接收更大的文件。')
   }
   return memoryWriter(name, type, [])
 }
@@ -153,7 +153,7 @@ export function canPickFolder(): boolean {
 /** Opens the folder picker. Must be called from a click. Throws AbortError if the dialog is closed. */
 export async function pickFolder(): Promise<FileSystemDirectoryHandle> {
   const picker = directoryPicker()
-  if (!picker) throw new Error('This browser cannot save into a chosen folder.')
+  if (!picker) throw new Error('此浏览器无法保存到指定文件夹。')
   return picker({ mode: 'readwrite' })
 }
 
@@ -193,12 +193,12 @@ export async function hasWritePermission(token: ResumeToken, prompt: boolean): P
 export async function reopenWriter(token: ResumeToken, have: number, name: string, type: string): Promise<DiskWriter> {
   if (token.kind === 'download') {
     const stored = token.parts.reduce((n, p) => n + p.size, 0)
-    if (stored !== have) throw new ResumeUnavailableError('The partly received data is no longer available.')
+    if (stored !== have) throw new ResumeUnavailableError('之前接收的数据已不可用。')
     return memoryWriter(name, type, token.parts)
   }
   try {
     const file = await token.handle.getFile()
-    if (file.size < have) throw new ResumeUnavailableError('The partly saved file is smaller than expected. It may have been moved or changed.')
+    if (file.size < have) throw new ResumeUnavailableError('已保存的文件小于预期，可能被修改。')
     const writable = await token.handle.createWritable({ keepExistingData: true })
     await writable.truncate(have)
     await writable.seek(have)

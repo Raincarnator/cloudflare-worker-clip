@@ -19,7 +19,7 @@
   backdrop-filter: blur(8px);
   transition: color 0.2s, border-color 0.2s;
 }
-.qw-fab:hover { color: #fff; border-color: var(--border-active); }
+.qw-fab:hover { color: var(--mono-ffffff); border-color: var(--border-active); }
 
 .qw-card {
   width: min(340px, calc(100vw - 28px));
@@ -50,13 +50,13 @@
   color: var(--text-dim);
   cursor: pointer;
 }
-.qw-actions button:hover:not(:disabled) { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.qw-actions button:hover:not(:disabled) { color: var(--mono-ffffff); background: rgba(var(--ink-rgb), 0.08); }
 
 .qw-text {
   padding-right: 44px;
   font-size: 0.82rem;
   line-height: 1.5;
-  color: #e4e4e7;
+  color: var(--mono-e4e4e7);
 }
 .qw-muted { color: var(--text-dim); }
 .qw-author { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted); }

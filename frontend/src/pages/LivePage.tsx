@@ -133,7 +133,7 @@ function LiveImageThumbnail({
       onClick={onClick}
       style={{
         height: '110px',
-        background: '#000000',
+        background: 'var(--mono-000000)',
         cursor: 'pointer',
         display: 'flex',
         alignItems: 'center',
@@ -141,7 +141,7 @@ function LiveImageThumbnail({
         position: 'relative',
         overflow: 'hidden',
       }}
-      title="Click to view image"
+      title="点击查看图片"
     >
       <img
         src={src}
@@ -168,7 +168,7 @@ function LiveImageThumbnail({
         onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
         onMouseLeave={e => (e.currentTarget.style.opacity = '0')}
       >
-        <Eye size={20} style={{ color: '#ffffff' }} />
+        <Eye size={20} style={{ color: 'var(--mono-ffffff)' }} />
       </div>
     </div>
   )
@@ -191,10 +191,10 @@ export default function LivePage() {
   }, [rawSlug, navigate])
 
   useSeo({
-    title: slug ? `Live Pad /${slug} - Real-Time Text & File Sync | Clip` : 'Live Pad - Real-Time Collaborative Sync | Clip',
-    description: 'Instant collaborative notepad and live file sharing room. Type and drop files with real-time WebSocket synchronization across devices.',
+    title: slug ? `协作板 /${slug} - 实时同步文本和文件 | Clip` : '实时协作板 - Clip',
+    description: '多人实时编辑文本、同步文件，手机扫码即可加入。',
     // Every room is the same tool: point them all at the landing page rather than indexing each room
-    canonicalUrl: 'https://clip.foo.ng/live',
+    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/live',
   })
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -351,11 +351,11 @@ export default function LivePage() {
   // Copy link
   const copyLiveLink = async () => {
     if (!(await copyToClipboard(window.location.href))) {
-      showToast('Could not copy automatically. Copy the link from the address bar.', 'error')
+      showToast('自动复制失败，请从地址栏复制链接。', 'error')
       return
     }
     setCopiedLink(true)
-    showToast('Live Pad URL copied to clipboard!', 'success')
+    showToast('协作板链接已复制！', 'success')
     setTimeout(() => setCopiedLink(false), 2000)
   }
 
@@ -363,7 +363,7 @@ export default function LivePage() {
   const handleUpload = useCallback(async (fileList: FileList | File[]) => {
     if (!slug) return
     if (isProtected && !isAuthenticated) {
-      showToast('Please unlock room to upload files.', 'error')
+      showToast('请先解锁房间再上传文件。', 'error')
       return
     }
     const queue = normalizeFileInputFiles(fileList)
@@ -372,7 +372,7 @@ export default function LivePage() {
     const validFiles: File[] = []
     for (const f of queue) {
       if (f.size > 25 * 1024 * 1024) {
-        showToast(`"${f.name}" exceeds the 25 MB limit.`, 'error')
+        showToast(`"${f.name}" 超过 25 MB 限制。`, 'error')
       } else {
         validFiles.push(f)
       }
@@ -381,7 +381,7 @@ export default function LivePage() {
     if (validFiles.length === 0) return
 
     if (validFiles.length > 1) {
-      showToast(`Uploading ${validFiles.length} files...`, 'info')
+      showToast(`正在上传 ${validFiles.length} 个文件…`, 'info')
     }
 
     // Upload with concurrency pool (up to 3 files concurrently)
@@ -418,10 +418,10 @@ export default function LivePage() {
 
           successCount++
           if (validFiles.length === 1) {
-            showToast(`Uploaded ${f.name}`, 'success')
+            showToast(`已上传 ${f.name}`, 'success')
           }
         } catch (err) {
-          console.error('Upload failed:', err)
+          console.error('上传失败', err)
           failedNames.push(f.name)
         } finally {
           setUploadingFiles(prev => prev.filter(item => item.id !== tempId))
@@ -434,14 +434,14 @@ export default function LivePage() {
 
     if (validFiles.length > 1) {
       if (failedNames.length === 0) {
-        showToast(`Successfully uploaded ${successCount} files`, 'success')
+        showToast(`已上传 ${successCount} 个文件`, 'success')
       } else if (successCount > 0) {
-        showToast(`Uploaded ${successCount} files (${failedNames.length} failed)`, 'info')
+        showToast(`已上传 ${successCount} 个文件（${failedNames.length} 个失败）`, 'info')
       } else {
-        showToast(`Failed to upload ${failedNames.length} files.`, 'error')
+        showToast(`${failedNames.length} 个文件上传失败。`, 'error')
       }
     } else if (failedNames.length > 0) {
-      showToast(`Failed to upload ${failedNames[0]}. Please try again.`, 'error')
+      showToast(`${failedNames[0]} 上传失败，请重试。`, 'error')
     }
   }, [slug, addLocalFile, showToast, isProtected, isAuthenticated, isP2PActive, sendP2PFile, setLocalP2PBlob])
 
@@ -450,7 +450,7 @@ export default function LivePage() {
     const handleDragEnter = (e: DragEvent) => {
       e.preventDefault()
       dragCounterRef.current++
-      if (e.dataTransfer?.types?.includes('Files')) {
+      if (e.dataTransfer?.types?.includes('文件')) {
         setIsDragging(true)
       }
     }
@@ -477,7 +477,7 @@ export default function LivePage() {
         if (extracted.length > 0) {
           handleUpload(extracted)
         } else if (e.dataTransfer.items && e.dataTransfer.items.length > 0) {
-          showToast('The dropped folder contains no files.', 'info')
+          showToast('拖入的文件夹为空。', 'info')
         }
       }
     }
@@ -505,7 +505,7 @@ export default function LivePage() {
       if (fileItems.length > 0) {
         e.preventDefault()
         if (isProtected && !isAuthenticated) {
-          showToast('Please unlock room to attach files.', 'error')
+          showToast('请先解锁房间再添加文件。', 'error')
           return
         }
 
@@ -531,11 +531,11 @@ export default function LivePage() {
               return f && f.size === 0 && !f.type && !f.name.includes('.')
             })
             if (attemptedFolder) {
-              showToast('Browsers do not permit reading folder contents from clipboard (Ctrl+V). Please drag & drop the folder or use "Add Folder".', 'info')
+              showToast('浏览器不允许从剪贴板读取文件夹，请拖放或点击添加文件夹。', 'info')
             }
           }
         } catch (err) {
-          console.error('Failed to extract clipboard files:', err)
+          console.error('读取剪贴板文件失败', err)
         }
       }
     }
@@ -577,16 +577,16 @@ export default function LivePage() {
   const handleDeleteFile = async (fileId: string): Promise<boolean> => {
     if (!slug) return false
     const file = files.find(f => f.id === fileId)
-    if (!window.confirm(`Remove "${file?.fileName ?? 'this file'}" for everyone in this LivePad? This cannot be undone.`)) return false
+    if (!window.confirm(`确定为所有人删除「${file?.fileName ?? '此文件'}」吗？此操作无法撤销。`)) return false
     try {
       await deleteLiveFile(slug, fileId)
       removeLocalFile(fileId)
       setSelectedFileIds(prev => prev.filter(id => id !== fileId))
-      showToast('File removed', 'info')
+      showToast('文件已移除', 'info')
       return true
     } catch (err) {
-      console.error('Delete failed:', err)
-      showToast('Failed to delete file', 'error')
+      console.error('删除失败', err)
+      showToast('文件删除失败', 'error')
       return false
     }
   }
@@ -614,10 +614,10 @@ export default function LivePage() {
       await batchDeleteLiveFiles(slug, selectedFileIds)
       removeLocalFiles(selectedFileIds)
       setSelectedFileIds([])
-      showToast(`Removed ${count} file${count > 1 ? 's' : ''}`, 'info')
+      showToast(`已移除 ${count} 个文件`, 'info')
     } catch (err) {
-      console.error('Batch delete failed:', err)
-      showToast('Failed to delete selected files.', 'error')
+      console.error('批量删除失败', err)
+      showToast('所选文件删除失败。', 'error')
     } finally {
       setIsBatchDeleting(false)
     }
@@ -631,7 +631,7 @@ export default function LivePage() {
     try {
       await authenticate(enterPass)
     } catch (err: unknown) {
-      console.error('Auth error:', err)
+      console.error('验证失败', err)
     } finally {
       setIsAuthenticating(false)
     }
@@ -659,9 +659,9 @@ export default function LivePage() {
       setIsAuthenticated(true)
       await replaceLiveFiles(slug, files, plain, '')
       setShowSecurityModal(false)
-      showToast('LivePad is now public! Anyone with the link can join.', 'success')
+      showToast('房间已公开，持有链接即可加入。', 'success')
     } catch (err: unknown) {
-      setSecurityError(err instanceof Error ? err.message : 'Failed to make room public.')
+      setSecurityError(err instanceof Error ? err.message : '无法公开房间。')
     } finally {
       setSecurityLoading(false)
     }
@@ -670,7 +670,7 @@ export default function LivePage() {
   // Update / Set Room Password handler
   const handleSetRoomPassword = async () => {
     if (!slug || newRoomPassword.length < 4) {
-      setSecurityError('Password must be at least 4 characters.')
+      setSecurityError('密码至少需要 4 个字符。')
       return
     }
     setSecurityLoading(true)
@@ -699,9 +699,9 @@ export default function LivePage() {
       await replaceLiveFiles(slug, files, plain, newRoomPassword)
       setNewRoomPassword('')
       setShowSecurityModal(false)
-      showToast('Room password successfully updated!', 'success')
+      showToast('房间密码已更新！', 'success')
     } catch (err: unknown) {
-      setSecurityError(err instanceof Error ? err.message : 'Failed to update room password.')
+      setSecurityError(err instanceof Error ? err.message : '更新房间密码失败。')
     } finally {
       setSecurityLoading(false)
     }
@@ -717,7 +717,7 @@ export default function LivePage() {
         buf = await p2pBlob.arrayBuffer()
       } else {
         const res = await fetchLiveFile(slug, f)
-        if (!res.ok) throw new Error('Fetch failed')
+        if (!res.ok) throw new Error('获取失败')
         buf = await res.arrayBuffer()
       }
 
@@ -748,9 +748,9 @@ export default function LivePage() {
       document.body.removeChild(a)
       setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000)
     } catch (err) {
-      console.error('Download error:', err)
+      console.error('下载错误', err)
       if (isProtected) {
-        showToast('Could not download this file. Please try again.', 'error')
+        showToast('下载失败，请重试。', 'error')
         return
       }
       const a = document.createElement('a')
@@ -777,7 +777,7 @@ export default function LivePage() {
       a.remove()
       setTimeout(() => URL.revokeObjectURL(url), 10_000)
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Could not build the ZIP. Please try again.', 'error')
+      showToast(err instanceof Error ? err.message : '创建 ZIP 失败，请重试。', 'error')
     } finally {
       setIsZipping(false)
     }
@@ -794,7 +794,7 @@ export default function LivePage() {
           buf = await p2pBlob.arrayBuffer()
         } else {
           const res = await fetchLiveFile(slug, f)
-          if (!res.ok) throw new Error('Fetch failed')
+          if (!res.ok) throw new Error('获取失败')
           buf = await res.arrayBuffer()
         }
 
@@ -847,11 +847,11 @@ export default function LivePage() {
   // Custom slug validation helper
   const validateCustomSlug = (s: string): string | null => {
     const trimmed = s.trim().toLowerCase()
-    if (!trimmed) return 'Please enter a custom URL.'
-    if (trimmed.length < 3) return 'Custom URL must be at least 3 characters.'
-    if (trimmed.length > 50) return 'Custom URL must be 50 characters or fewer.'
-    if (trimmed.startsWith('-') || trimmed.endsWith('-')) return 'Custom URL cannot start or end with a hyphen.'
-    if (!/^[a-z0-9][a-z0-9-]*[a-z0-9]$/.test(trimmed)) return 'Custom URL can only contain lowercase letters, numbers, and hyphens.'
+    if (!trimmed) return '请输入自定义网址。'
+    if (trimmed.length < 3) return '网址至少需要 3 个字符。'
+    if (trimmed.length > 50) return '网址不能超过 50 个字符。'
+    if (trimmed.startsWith('-') || trimmed.endsWith('-')) return '网址首尾不能是连字符。'
+    if (!/^[a-z0-9][a-z0-9-]*[a-z0-9]$/.test(trimmed)) return '网址只能包含小写字母、数字和连字符。'
     const reserved = new Set([
       'api', 'edit', 'new', 'create', 'help', 'about',
       '404', 'not-found', 'admin', 'login', 'signup',
@@ -860,7 +860,7 @@ export default function LivePage() {
       'raw', 'zip', 'r', 'z', 'f',
       'live', 'livepad', 'room', 'ws', 'new-slug',
     ])
-    if (reserved.has(trimmed)) return `'${trimmed}' is a reserved URL. Please choose another.`
+    if (reserved.has(trimmed)) return `'${trimmed}' 是保留网址，请换一个。`
     return null
   }
 
@@ -873,13 +873,13 @@ export default function LivePage() {
 
     try {
       if (!text.trim() && files.length === 0) {
-        setSaveError('Cannot save an empty clip. Please add text or files first.')
+        setSaveError('请先添加文本或文件。')
         setSaveSaving(false)
         return
       }
 
       if (savePassword && savePassword.length < 4) {
-        setSaveError('Password must be at least 4 characters.')
+        setSaveError('密码至少需要 4 个字符。')
         setSaveSaving(false)
         return
       }
@@ -900,7 +900,7 @@ export default function LivePage() {
       // Check total aggregate file size before attempting download & upload
       const totalFileSize = files.reduce((acc, f) => acc + (f.fileSize || 0), 0)
       if (totalFileSize > 50 * 1024 * 1024) {
-        setSaveError(`Attached files (${formatBytes(totalFileSize)}) exceed the maximum clip export limit (50 MB). Please remove some files before saving.`)
+        setSaveError(`附件（${formatBytes(totalFileSize)}）超过 50 MB 导出上限，请先移除部分文件。`)
         setSaveSaving(false)
         return
       }
@@ -941,7 +941,7 @@ export default function LivePage() {
               buf = await res.arrayBuffer()
             }
           } catch (e) {
-            if (import.meta.env.DEV) console.warn('Fetch live file failed:', e)
+            if (import.meta.env.DEV) console.warn('获取协作文件失败', e)
           }
         }
         if (!buf) {
@@ -990,24 +990,24 @@ export default function LivePage() {
             createdSlug = targetSlug
           } catch (updateErr: unknown) {
             if ((updateErr as { error?: string })?.error === 'wrong_edit_code') {
-              setSaveError(`The URL '/${targetSlug}' already exists. To update it, provide its existing edit code, or choose a different custom URL.`)
+              setSaveError(`网址 /${targetSlug} 已存在，请提供原编辑码以更新，或换一个网址。`)
             } else {
-              setSaveError(`The custom URL '/${targetSlug}' is already taken. Please choose another URL.`)
+              setSaveError(`网址 /${targetSlug} 已被占用，请换一个。`)
             }
             return
           }
         } else {
           const apiErr = err as { error?: string }
           const errorMap: Record<string, string> = {
-            slug_taken: `The URL '/${targetSlug}' is already taken. Please choose another URL.`,
-            slug_invalid: 'Custom URL is invalid. Must be 3–50 lowercase alphanumeric characters or hyphens (cannot start or end with a hyphen).',
-            slug_reserved: 'This URL is reserved by the system. Please choose another.',
-            missing_edit_code: 'Edit code must be at least 4 characters.',
-            no_content: 'Please add some text or files before saving a clip.',
-            file_too_large: 'Files exceed maximum upload size (50 MB total).',
-            text_too_large: 'Text exceeds maximum allowable size (2 MB).',
+            slug_taken: `网址 /${targetSlug} 已被占用，请换一个。`,
+            slug_invalid: '网址应为 3 至 50 位小写字母、数字或连字符。',
+            slug_reserved: '此网址为系统保留，请换一个。',
+            missing_edit_code: '编辑码至少需要 4 个字符。',
+            no_content: '请先输入文本或添加文件。',
+            file_too_large: '文件总大小超过 50 MB。',
+            text_too_large: '文本超过 2 MB。',
           }
-          setSaveError(errorMap[apiErr?.error ?? ''] || apiErr?.error || 'Failed to save clip. Please try again.')
+          setSaveError(errorMap[apiErr?.error ?? ''] || apiErr?.error || '保存分享失败，请重试。')
           return
         }
       }
@@ -1017,7 +1017,7 @@ export default function LivePage() {
       showToast(`Exported to /${createdSlug}!`, 'success')
       navigate(`/${createdSlug}`)
     } catch (err: unknown) {
-      setSaveError(err instanceof Error ? err.message : 'Failed to save clip. Please try again.')
+      setSaveError(err instanceof Error ? err.message : '保存分享失败，请重试。')
     } finally {
       setSaveSaving(false)
     }
@@ -1027,9 +1027,9 @@ export default function LivePage() {
   const getFileIcon = (mime: string, filename: string = '') => {
     if (isImageFile(mime, filename)) return <ImageIcon size={18} style={{ color: '#34d399' }} />
     if (isVideoFile(mime, filename)) return <Film size={18} style={{ color: '#f472b6' }} />
-    if (isAudioFile(mime, filename)) return <Music size={18} style={{ color: '#ffffff' }} />
+    if (isAudioFile(mime, filename)) return <Music size={18} style={{ color: 'var(--mono-ffffff)' }} />
     if (isPdfFile(mime, filename)) return <FileText size={18} style={{ color: '#ef4444' }} />
-    if (isArchiveFile(mime, filename)) return <FileArchive size={18} style={{ color: '#a1a1aa' }} />
+    if (isArchiveFile(mime, filename)) return <FileArchive size={18} style={{ color: 'var(--mono-a1a1aa)' }} />
     if (isTextOrCodeFile(mime, filename)) return <Code size={18} style={{ color: '#60a5fa' }} />
     return <FileIcon size={18} style={{ color: '#94a3b8' }} />
   }
@@ -1055,24 +1055,24 @@ export default function LivePage() {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            border: '2px dashed #ffffff',
+            border: '2px dashed var(--mono-ffffff)',
             pointerEvents: 'none',
             animation: 'fadeIn 150ms ease-out',
           }}
         >
-          <Upload size={56} style={{ color: '#ffffff', marginBottom: '1.25rem' }} />
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.5rem' }}>
-            Drop files or folders to share in real time
+          <Upload size={56} style={{ color: 'var(--mono-ffffff)', marginBottom: '1.25rem' }} />
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--mono-ffffff)', marginBottom: '0.5rem' }}>
+            拖入文件或文件夹即可实时分享
           </h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>
-            All devices in this Live Pad will receive them instantly · Supports each and every file type
+            协作板内的所有设备都会立即收到文件
           </p>
         </div>
       )}
 
       <main className="content-box animate-fade-up" style={{ height: '100%', maxHeight: isMobile ? 'calc(100dvh - 1rem)' : 'calc(100vh - 2rem)', display: 'flex', flexDirection: 'column' }}>
         <h1 style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', border: 0 }}>
-          Live Pad - Real-Time Collaborative Text and File Sharing
+          协作板 - 实时分享文本和文件
         </h1>
         {/* ── Top Header Navigation ────────────────────────────────────────── */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem', flexWrap: 'wrap', gap: '0.5rem', flexShrink: 0 }}>
@@ -1080,10 +1080,10 @@ export default function LivePage() {
             <Link
               to="/"
               className="btn btn-ghost"
-              aria-label="Home"
+              aria-label="首页"
               style={{ padding: '0.4rem 0.65rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
             >
-              <ArrowLeft size={16} /> {!isMobile && 'Home'}
+              <ArrowLeft size={16} /> {!isMobile && '首页'}
             </Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <Logo />
@@ -1093,16 +1093,16 @@ export default function LivePage() {
                   alignItems: 'center',
                   gap: '0.35rem',
                   padding: '0.2rem 0.55rem',
-                  background: '#141414',
+                  background: 'var(--mono-141414)',
                   border: '1px solid var(--border)',
                   borderRadius: '20px',
-                  color: '#ffffff',
+                  color: 'var(--mono-ffffff)',
                   fontSize: '0.75rem',
                   fontWeight: 600,
                   letterSpacing: '0.04em',
                 }}
               >
-                <Zap size={13} style={{ color: '#ffffff' }} /> Live Pad
+                <Zap size={13} style={{ color: 'var(--mono-ffffff)' }} /> 协作板
               </span>
             </div>
           </div>
@@ -1116,25 +1116,25 @@ export default function LivePage() {
                 alignItems: 'center',
                 gap: '0.45rem',
                 padding: '0.35rem 0.65rem',
-                background: '#0a0a0a',
+                background: 'var(--mono-0a0a0a)',
                 border: '1px solid var(--border)',
                 borderRadius: '20px',
                 fontSize: '0.8rem',
-                color: status === 'connected' ? '#ffffff' : 'var(--text-muted)',
+                color: status === 'connected' ? 'var(--mono-ffffff)' : 'var(--text-muted)',
               }}
-              title={status === 'connected' ? `${peers} active device${peers === 1 ? '' : 's'}` : status}
+              title={status === 'connected' ? `${peers} 台设备在线` : ({ connecting: '连接中', disconnected: '已断开', reconnecting: '重连中' })[status]}
             >
               <span
                 style={{
                   width: '8px',
                   height: '8px',
                   borderRadius: '50%',
-                  background: status === 'connected' ? '#ffffff' : '#52525b',
-                  boxShadow: status === 'connected' ? '0 0 6px rgba(255, 255, 255, 0.6)' : 'none',
+                  background: status === 'connected' ? 'var(--mono-ffffff)' : 'var(--mono-52525b)',
+                  boxShadow: status === 'connected' ? '0 0 6px rgba(var(--ink-rgb), 0.6)' : 'none',
                 }}
               />
-              <span style={{ fontWeight: 600, color: '#ffffff' }}>
-                {status === 'connected' ? (isMobile ? peers : `${peers} ${peers === 1 ? 'device' : 'devices'}`) : status}
+              <span style={{ fontWeight: 600, color: 'var(--mono-ffffff)' }}>
+                {status === 'connected' ? (isMobile ? peers : `${peers} 台设备`) : ({ connecting: '连接中', disconnected: '已断开', reconnecting: '重连中' })[status]}
               </span>
             </div>
 
@@ -1146,12 +1146,12 @@ export default function LivePage() {
                   alignItems: 'center',
                   gap: '0.35rem',
                   padding: '0.35rem 0.65rem',
-                  background: '#141414',
-                  border: '1px solid #27272a',
+                  background: 'var(--mono-141414)',
+                  border: '1px solid var(--mono-27272a)',
                   borderRadius: '20px',
                   fontSize: '0.75rem',
                   fontWeight: 600,
-                  color: '#ffffff',
+                  color: 'var(--mono-ffffff)',
                   letterSpacing: '0.02em',
                 }}
                 title={`WebRTC DataChannel active with ${p2pPeerCount} local peer${p2pPeerCount === 1 ? '' : 's'}. Direct LAN transfer speed.`}
@@ -1161,11 +1161,11 @@ export default function LivePage() {
                     width: '6px',
                     height: '6px',
                     borderRadius: '50%',
-                    background: '#ffffff',
-                    boxShadow: '0 0 6px rgba(255, 255, 255, 0.8)',
+                    background: 'var(--mono-ffffff)',
+                    boxShadow: '0 0 6px rgba(var(--ink-rgb), 0.8)',
                   }}
                 />
-                <span>LAN Direct</span>
+                <span>局域网直连</span>
               </div>
             )}
 
@@ -1175,10 +1175,10 @@ export default function LivePage() {
                 type="button"
                 onClick={() => setShowQrModal(true)}
                 className="btn btn-secondary"
-                title="Share QR code with phone"
+                title="用手机扫描二维码"
                 style={{ padding: '0.4rem 0.75rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
               >
-                <QrCode size={15} /> Phone Pair
+                <QrCode size={15} /> 手机配对
               </button>
             )}
 
@@ -1189,8 +1189,8 @@ export default function LivePage() {
               className="btn btn-secondary"
               style={{ padding: '0.4rem 0.75rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
             >
-              {copiedLink ? <Check size={15} style={{ color: '#ffffff' }} /> : <Copy size={15} />}
-              <span>{copiedLink ? 'Copied' : (isMobile ? 'URL' : 'Share URL')}</span>
+              {copiedLink ? <Check size={15} style={{ color: 'var(--mono-ffffff)' }} /> : <Copy size={15} />}
+              <span>{copiedLink ? '已复制' : (isMobile ? 'URL' : '分享链接')}</span>
             </button>
 
             {/* Room Security / Public Status Toggle */}
@@ -1211,12 +1211,12 @@ export default function LivePage() {
                   gap: '0.4rem',
                   borderColor: isProtected ? 'rgba(16, 185, 129, 0.4)' : undefined,
                 }}
-                title={isProtected ? 'Room is password protected. Click to manage or make public.' : 'Room is public. Click to add password.'}
+                title={isProtected ? '房间已加密保护，点击管理密码或公开房间。' : '房间已公开，点击设置密码。'}
               >
                 {isProtected ? (
-                  <><Lock size={14} color="#10b981" /> <span>Protected</span></>
+                  <><Lock size={14} color="#10b981" /> <span>已保护</span></>
                 ) : (
-                  <><Unlock size={14} style={{ color: 'var(--text-muted)' }} /> <span>Public</span></>
+                  <><Unlock size={14} style={{ color: 'var(--text-muted)' }} /> <span>公开</span></>
                 )}
               </button>
             )}
@@ -1228,9 +1228,9 @@ export default function LivePage() {
                 onClick={handleOpenSaveModal}
                 className="btn btn-primary"
                 style={{ padding: '0.4rem 0.85rem', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}
-                title="Save as permanent clip (Ctrl+S)"
+                title="保存为永久分享（Ctrl+S）"
               >
-                <Lock size={14} /> <span>{isMobile ? 'Save' : 'Save as Clip'}</span>
+                <Lock size={14} /> <span>{isMobile ? '保存' : '另存为分享'}</span>
               </button>
             )}
           </div>
@@ -1241,24 +1241,24 @@ export default function LivePage() {
           {!isProtectionChecked ? (
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '3.5rem 1rem', textAlign: 'center' }}>
               <div className="spinner" style={{ width: 28, height: 28, borderWidth: 3, marginBottom: '0.85rem' }} />
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Connecting to LivePad…</p>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>正在连接协作板…</p>
             </div>
           ) : isProtected && !isAuthenticated ? (
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '2.5rem 1rem', textAlign: 'center' }}>
-              <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#141414', border: '1px solid #27272a', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-                <Lock size={26} color="#ffffff" />
+              <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--mono-141414)', border: '1px solid var(--mono-27272a)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
+                <Lock size={26} color="var(--mono-ffffff)" />
               </div>
-              <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.5rem' }}>
-                This LivePad is Password Protected
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--mono-ffffff)', marginBottom: '0.5rem' }}>
+                协作板已设置密码
               </h2>
               <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '1.5rem', maxWidth: 420, lineHeight: 1.6 }}>
-                Enter the room password to join and decrypt this real-time session.
+                输入房间密码即可加入。
               </p>
               <form onSubmit={handleUnlock} style={{ display: 'flex', gap: '0.6rem', width: '100%', maxWidth: 360 }}>
                 <input
                   type="password"
                   className="input"
-                  placeholder="Enter password…"
+                  placeholder="输入密码…"
                   value={enterPass}
                   onChange={e => setEnterPass(e.target.value)}
                   autoFocus
@@ -1270,7 +1270,7 @@ export default function LivePage() {
                   disabled={isAuthenticating || !enterPass}
                   style={{ padding: '0 1.5rem', fontWeight: 600 }}
                 >
-                  {isAuthenticating ? <div className="spinner" style={{ borderColor: '#000', borderTopColor: 'transparent' }} /> : 'Unlock'}
+                  {isAuthenticating ? <div className="spinner" style={{ borderColor: 'var(--mono-000000)', borderTopColor: 'transparent' }} /> : '解锁'}
                 </button>
               </form>
               {authError && (
@@ -1290,7 +1290,7 @@ export default function LivePage() {
                     alignItems: 'center',
                     gap: '0.65rem',
                     padding: '0.75rem 1rem',
-                    background: '#18181b',
+                    background: 'var(--mono-18181b)',
                     border: '1px solid #ef4444',
                     borderRadius: '8px',
                     color: '#f87171',
@@ -1312,7 +1312,7 @@ export default function LivePage() {
               alignItems: 'center',
               justifyContent: 'space-between',
               padding: '0.4rem 0.75rem',
-              background: '#050505',
+              background: 'var(--mono-050505)',
               border: '1px solid var(--border)',
               borderRadius: '8px',
               fontSize: '0.8125rem',
@@ -1323,18 +1323,18 @@ export default function LivePage() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)' }}>
-              <span style={{ color: '#ffffff', fontWeight: 600 }}>Room: /{slug}</span>
+              <span style={{ color: 'var(--mono-ffffff)', fontWeight: 600 }}>房间 /{slug}</span>
               {!isMobile && (
                 <>
                   <span>•</span>
-                  <span>Type or drop files anytime - no need to press save!</span>
+                  <span>随时输入或拖入文件，自动同步，无需保存。</span>
                 </>
               )}
             </div>
 
             {/* Mobile Tab Switcher or Desktop Stats */}
             {isMobile ? (
-              <div style={{ display: 'flex', gap: '0.25rem', background: '#121214', padding: '0.2rem', borderRadius: '6px', border: '1px solid var(--border)' }}>
+              <div style={{ display: 'flex', gap: '0.25rem', background: 'var(--mono-121214)', padding: '0.2rem', borderRadius: '6px', border: '1px solid var(--border)' }}>
                 <button
                   type="button"
                   onClick={() => setMobileTab('editor')}
@@ -1344,13 +1344,13 @@ export default function LivePage() {
                     fontWeight: 600,
                     borderRadius: '4px',
                     border: 'none',
-                    background: mobileTab === 'editor' ? '#ffffff' : 'transparent',
-                    color: mobileTab === 'editor' ? '#000000' : 'var(--text-muted)',
+                    background: mobileTab === 'editor' ? 'var(--mono-ffffff)' : 'transparent',
+                    color: mobileTab === 'editor' ? 'var(--mono-000000)' : 'var(--text-muted)',
                     cursor: 'pointer',
                     transition: 'all 120ms ease',
                   }}
                 >
-                  Editor
+                  编辑器
                 </button>
                 <button
                   type="button"
@@ -1361,28 +1361,28 @@ export default function LivePage() {
                     fontWeight: 600,
                     borderRadius: '4px',
                     border: 'none',
-                    background: mobileTab === 'files' ? '#ffffff' : 'transparent',
-                    color: mobileTab === 'files' ? '#000000' : 'var(--text-muted)',
+                    background: mobileTab === 'files' ? 'var(--mono-ffffff)' : 'transparent',
+                    color: mobileTab === 'files' ? 'var(--mono-000000)' : 'var(--text-muted)',
                     cursor: 'pointer',
                     transition: 'all 120ms ease',
                   }}
                 >
-                  Files ({files.length})
+                  文件（{files.length})
                 </button>
               </div>
             ) : (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', color: 'var(--text-dim)', fontSize: '0.775rem' }}>
-                <span>{charCount} chars</span>
-                <span>{wordCount} words</span>
+                <span>{charCount} 字符</span>
+                <span>{wordCount} 词</span>
                 <span>{lineCount} lines</span>
                 <button
                   type="button"
                   onClick={() => setShowFilesPanel(prev => !prev)}
                   className="btn btn-ghost"
-                  style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem', gap: '0.35rem', color: showFilesPanel ? '#ffffff' : 'var(--text-muted)' }}
-                  title={showFilesPanel ? 'Hide files panel' : 'Show files panel'}
+                  style={{ padding: '0.2rem 0.5rem', fontSize: '0.75rem', gap: '0.35rem', color: showFilesPanel ? 'var(--mono-ffffff)' : 'var(--text-muted)' }}
+                  title={showFilesPanel ? '隐藏文件面板' : '显示文件面板'}
                 >
-                  <Folder size={13} /> {showFilesPanel ? 'Hide Files' : `Files (${files.length})`}
+                  <Folder size={13} /> {showFilesPanel ? '隐藏文件' : `Files (${files.length})`}
                 </button>
               </div>
             )}
@@ -1404,9 +1404,7 @@ export default function LivePage() {
                   onKeyUp={handleCursorTrack}
                   onClick={handleCursorTrack}
                   onSelect={handleCursorTrack}
-                  placeholder={`Start typing here... everything synchronizes live to any other device opening this URL.
-
-Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any files onto this window.`}
+                  placeholder={`在此输入，内容将实时同步到房间内的其他设备…`}
                   style={{
                     width: '100%',
                     height: '100%',
@@ -1415,7 +1413,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     fontSize: isMobile ? '16px' : '0.95rem',
                     lineHeight: 1.65,
                     fontFamily: 'var(--font-mono)',
-                    background: '#050505',
+                    background: 'var(--mono-050505)',
                     padding: isMobile ? '0.85rem' : '1.1rem',
                     borderRadius: '10px',
                     border: '1px solid var(--border)',
@@ -1437,7 +1435,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                   minHeight: 0,
                   display: 'flex',
                   flexDirection: 'column',
-                  background: '#050505',
+                  background: 'var(--mono-050505)',
                   border: '1px solid var(--border)',
                   borderRadius: '10px',
                   padding: '0.85rem',
@@ -1450,15 +1448,15 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                   {/* Title Bar */}
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', minWidth: 0, flexWrap: 'nowrap' }}>
-                      <span style={{ fontWeight: 600, fontSize: '0.875rem', color: '#ffffff', whiteSpace: 'nowrap' }}>
-                        Files & Media
+                      <span style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--mono-ffffff)', whiteSpace: 'nowrap' }}>
+                        文件与媒体
                       </span>
                       <span
                         style={{
                           fontSize: '0.72rem',
                           fontWeight: 600,
-                          color: '#ffffff',
-                          background: '#27272a',
+                          color: 'var(--mono-ffffff)',
+                          background: 'var(--mono-27272a)',
                           padding: '0.1rem 0.45rem',
                           borderRadius: '999px',
                           lineHeight: 1,
@@ -1471,8 +1469,8 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         style={{
                           fontSize: '0.68rem',
                           color: 'var(--text-muted)',
-                          background: '#141414',
-                          border: '1px solid #27272a',
+                          background: 'var(--mono-141414)',
+                          border: '1px solid var(--mono-27272a)',
                           padding: '0.15rem 0.45rem',
                           borderRadius: '4px',
                           display: 'inline-flex',
@@ -1482,9 +1480,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                           lineHeight: 1,
                           flexShrink: 0,
                         }}
-                        title="Temporary 24-hour storage"
+                        title="临时保存 24 小时"
                       >
-                        <Clock size={10} /> 24h
+                        <Clock size={10} /> 24 小时
                       </span>
                     </div>
 
@@ -1512,7 +1510,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                             flexShrink: 0,
                             height: '28px',
                           }}
-                          title="Download all room files in a ZIP archive"
+                          title="打包下载所有房间文件"
                         >
                           <Download size={12} /> ZIP
                         </a>
@@ -1537,9 +1535,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         boxSizing: 'border-box',
                         whiteSpace: 'nowrap',
                       }}
-                      title="Upload individual files or media"
+                      title="上传文件或媒体"
                     >
-                      <Upload size={13} /> Add Files
+                      <Upload size={13} /> 添加文件
                       <input
                         type="file"
                         multiple
@@ -1568,9 +1566,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         boxSizing: 'border-box',
                         whiteSpace: 'nowrap',
                       }}
-                      title="Upload entire folder structure"
+                      title="上传整个文件夹"
                     >
-                      <FolderPlus size={13} /> Add Folder
+                      <FolderPlus size={13} /> 添加文件夹
                       <input
                         type="file"
                         // @ts-expect-error webkitdirectory is standard in HTML5 directory picker
@@ -1596,21 +1594,21 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         key={u.id}
                         style={{
                           padding: '0.5rem 0.75rem',
-                          background: '#121214',
+                          background: 'var(--mono-121214)',
                           border: '1px solid var(--border)',
                           borderRadius: '8px',
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginBottom: '0.25rem' }}>
-                          <span style={{ color: '#ffffff', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Uploading {u.name}...</span>
-                          <span style={{ color: '#ffffff' }}>{u.pct}%</span>
+                          <span style={{ color: 'var(--mono-ffffff)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>正在上传 {u.name}...</span>
+                          <span style={{ color: 'var(--mono-ffffff)' }}>{u.pct}%</span>
                         </div>
-                        <div style={{ height: '3px', background: '#27272a', borderRadius: '2px', overflow: 'hidden' }}>
+                        <div style={{ height: '3px', background: 'var(--mono-27272a)', borderRadius: '2px', overflow: 'hidden' }}>
                           <div
                             style={{
                               height: '100%',
                               width: `${u.pct}%`,
-                              background: '#ffffff',
+                              background: 'var(--mono-ffffff)',
                               transition: 'width 100ms ease',
                             }}
                           />
@@ -1628,7 +1626,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       padding: '0.35rem 0.6rem',
-                      background: '#0d0d10',
+                      background: 'var(--mono-0d0d10)',
                       border: '1px solid var(--border)',
                       borderRadius: '6px',
                       marginBottom: '0.6rem',
@@ -1642,14 +1640,14 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         checked={files.length > 0 && selectedFileIds.length === files.length}
                         onChange={toggleSelectAll}
                       />
-                      <span>Select All ({files.length})</span>
+                      <span>全选（{files.length})</span>
                     </label>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       {selectedFileIds.length > 0 && (
                         <>
-                          <span style={{ color: '#ffffff', fontWeight: 600 }}>
-                            {selectedFileIds.length} selected
+                          <span style={{ color: 'var(--mono-ffffff)', fontWeight: 600 }}>
+                            已选 {selectedFileIds.length} 项
                           </span>
                           <button
                             type="button"
@@ -1659,7 +1657,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                             style={{ padding: '0.2rem 0.5rem', fontSize: '0.725rem', color: '#ef4444', gap: '0.3rem' }}
                           >
                             {isBatchDeleting ? <div className="spinner" style={{ width: 12, height: 12 }} /> : <Trash2 size={12} />}
-                            Delete ({selectedFileIds.length})
+                            删除（{selectedFileIds.length})
                           </button>
                         </>
                       )}
@@ -1677,7 +1675,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                       flexDirection: 'column',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      background: '#070707',
+                      background: 'var(--mono-070707)',
                       border: '1px dashed var(--border)',
                       borderRadius: '8px',
                       textAlign: 'center',
@@ -1686,11 +1684,11 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     }}
                   >
                     <Upload size={28} style={{ color: 'var(--text-dim)', marginBottom: '0.65rem' }} />
-                    <p style={{ fontSize: '0.85rem', fontWeight: 600, color: '#ffffff', margin: 0 }}>
-                      No files uploaded yet
+                    <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--mono-ffffff)', margin: 0 }}>
+                      暂无文件
                     </p>
                     <p style={{ fontSize: '0.775rem', color: 'var(--text-dim)', marginTop: '0.4rem', lineHeight: 1.4 }}>
-                      Paste screenshots with <kbd style={{ background: '#222', padding: '0.1rem 0.3rem', borderRadius: '4px' }}>Ctrl+V</kbd> or drag & drop files or folders here.
+                      粘贴截图请按 <kbd style={{ background: 'var(--mono-222222)', padding: '0.1rem 0.3rem', borderRadius: '4px' }}>Ctrl+V</kbd> 或将文件、文件夹拖到这里。
                     </p>
                   </div>
                 ) : (
@@ -1720,8 +1718,8 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         <div
                           key={f.id}
                           style={{
-                            background: selectedFileIds.includes(f.id) ? '#18181b' : '#0a0a0a',
-                            border: selectedFileIds.includes(f.id) ? '1px solid #71717a' : '1px solid var(--border)',
+                            background: selectedFileIds.includes(f.id) ? 'var(--mono-18181b)' : 'var(--mono-0a0a0a)',
+                            border: selectedFileIds.includes(f.id) ? '1px solid var(--mono-71717a)' : '1px solid var(--border)',
                             borderRadius: '8px',
                             overflow: 'hidden',
                             display: 'flex',
@@ -1744,7 +1742,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                               onClick={() => handleTriggerPreview(f)}
                               style={{
                                 height: '70px',
-                                background: 'linear-gradient(135deg, #180d1e 0%, #0d0d12 100%)',
+                                background: 'linear-gradient(135deg, var(--mono-180d1e) 0%, var(--mono-0d0d12) 100%)',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -1752,63 +1750,63 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 position: 'relative',
                                 gap: '0.5rem',
                               }}
-                              title="Click to play video"
+                              title="点击播放视频"
                             >
                               <div style={{ background: 'rgba(244,114,182,0.15)', border: '1px solid rgba(244,114,182,0.3)', padding: '0.4rem', borderRadius: '50%' }}>
                                 <Play size={18} style={{ color: '#f472b6', marginLeft: '2px' }} />
                               </div>
-                              <span style={{ fontSize: '0.75rem', color: '#f472b6', fontWeight: 600 }}>Play Video</span>
+                              <span style={{ fontSize: '0.75rem', color: '#f472b6', fontWeight: 600 }}>播放视频</span>
                             </div>
                           ) : isAud ? (
                             <div
                               onClick={() => handleTriggerPreview(f)}
                               style={{
                                 height: '56px',
-                                background: 'linear-gradient(135deg, #18181b 0%, #0e0e10 100%)',
+                                background: 'linear-gradient(135deg, var(--mono-18181b) 0%, var(--mono-0e0e10) 100%)',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 gap: '0.5rem',
                               }}
-                              title="Click to play audio"
+                              title="点击播放音频"
                             >
-                              <Music size={18} style={{ color: '#ffffff' }} />
-                              <span style={{ fontSize: '0.75rem', color: '#ffffff', fontWeight: 600 }}>Play Audio</span>
+                              <Music size={18} style={{ color: 'var(--mono-ffffff)' }} />
+                              <span style={{ fontSize: '0.75rem', color: 'var(--mono-ffffff)', fontWeight: 600 }}>播放音频</span>
                             </div>
                           ) : isCode ? (
                             <div
                               onClick={() => handleTriggerPreview(f)}
                               style={{
                                 height: '56px',
-                                background: '#0a0d14',
+                                background: 'var(--mono-0a0d14)',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 gap: '0.5rem',
                               }}
-                              title="Click to preview code"
+                              title="点击预览代码"
                             >
                               <Code size={18} style={{ color: '#60a5fa' }} />
-                              <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>Preview Source</span>
+                              <span style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>预览源码</span>
                             </div>
                           ) : (
                             <div
                               onClick={() => handleTriggerPreview(f)}
                               style={{
                                 height: '56px',
-                                background: '#0e0e10',
+                                background: 'var(--mono-0e0e10)',
                                 cursor: 'pointer',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 gap: '0.5rem',
                               }}
-                              title="Click to preview file"
+                              title="点击预览文件"
                             >
                               {getFileIcon(f.fileMime, f.fileName)}
-                              <span style={{ fontSize: '0.75rem', color: '#a1a1aa', fontWeight: 500 }}>{badge} File</span>
+                              <span style={{ fontSize: '0.75rem', color: 'var(--mono-a1a1aa)', fontWeight: 500 }}>{badge} 文件</span>
                             </div>
                           )}
 
@@ -1821,7 +1819,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 onChange={() => toggleSelectFile(f.id)}
                                 onClick={e => e.stopPropagation()}
                                 style={{ cursor: 'pointer', flexShrink: 0 }}
-                                title="Select file"
+                                title="选择文件"
                               />
                               <div
                                 onClick={() => handleTriggerPreview(f)}
@@ -1832,7 +1830,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 style={{
                                   fontSize: '0.8rem',
                                   fontWeight: 600,
-                                  color: '#ffffff',
+                                  color: 'var(--mono-ffffff)',
                                   whiteSpace: 'nowrap',
                                   overflow: 'hidden',
                                   textOverflow: 'ellipsis',
@@ -1849,9 +1847,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 <span
                                   style={{
                                     fontSize: '0.625rem',
-                                    background: '#1a1a1e',
-                                    border: '1px solid rgba(255,255,255,0.08)',
-                                    color: '#d4d4d8',
+                                    background: 'var(--mono-1a1a1e)',
+                                    border: '1px solid rgba(var(--ink-rgb),0.08)',
+                                    color: 'var(--mono-d4d4d8)',
                                     padding: '0.05rem 0.35rem',
                                     borderRadius: '3px',
                                     fontWeight: 600,
@@ -1870,9 +1868,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 onClick={() => handleTriggerPreview(f)}
                                 className="btn btn-ghost"
                                 style={{ padding: '0.25rem 0.4rem', color: 'var(--text-muted)' }}
-                                title="Preview file"
-                                aria-label="Preview file"
-                                onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
+                                title="预览文件"
+                                aria-label="预览文件"
+                                onMouseEnter={e => (e.currentTarget.style.color = 'var(--mono-ffffff)')}
                                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
                               >
                                 <Eye size={12} />
@@ -1882,8 +1880,8 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 onClick={() => handleDownloadLiveFile(f)}
                                 className="btn btn-secondary"
                                 style={{ padding: '0.25rem 0.5rem', fontSize: '0.725rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
-                                title="Download"
-                                aria-label="Download file"
+                                title="下载"
+                                aria-label="下载文件"
                               >
                                 <Download size={12} />
                               </button>
@@ -1891,10 +1889,10 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                                 type="button"
                                 onClick={() => handleDeleteFile(f.id)}
                                 className="btn btn-ghost"
-                                title="Remove file for everyone"
-                                aria-label="Remove file for everyone"
+                                title="为所有人移除此文件"
+                                aria-label="为所有人移除此文件"
                                 style={{ padding: '0.25rem 0.4rem', color: 'var(--text-muted)' }}
-                                onMouseEnter={e => (e.currentTarget.style.color = '#ffffff')}
+                                onMouseEnter={e => (e.currentTarget.style.color = 'var(--mono-ffffff)')}
                                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
                               >
                                 <Trash2 size={13} />
@@ -1999,8 +1997,8 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <QrCode size={20} style={{ color: '#ffffff' }} />
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>Connect Phone</h3>
+                <QrCode size={20} style={{ color: 'var(--mono-ffffff)' }} />
+                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0 }}>连接手机</h3>
               </div>
               <button onClick={() => setShowQrModal(false)} className="btn btn-ghost" style={{ padding: '0.25rem' }}>
                 <X size={18} />
@@ -2008,16 +2006,16 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
             </div>
 
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
-              Scan this code with your phone&apos;s camera to immediately join and type into this room live.
+              用手机相机扫码即可加入此协作板。
             </p>
 
             <div
               style={{
                 display: 'inline-block',
                 padding: '1.25rem',
-                background: '#ffffff',
+                background: '#fff',
                 borderRadius: '12px',
-                boxShadow: '0 0 25px rgba(255, 255, 255, 0.08)',
+                boxShadow: '0 0 25px rgba(var(--ink-rgb), 0.08)',
                 marginBottom: '1.25rem',
               }}
             >
@@ -2075,8 +2073,8 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Lock size={18} style={{ color: '#ffffff' }} />
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>Save as Permanent Clip</h3>
+                <Lock size={18} style={{ color: 'var(--mono-ffffff)' }} />
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0 }}>保存为永久分享</h3>
               </div>
               <button onClick={() => setShowSaveModal(false)} className="btn btn-ghost" style={{ padding: '0.25rem' }}>
                 <X size={18} />
@@ -2084,19 +2082,19 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
             </div>
 
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
-              Export this live session into a shareable, permanent or custom-timed clip with an edit code.
+              将当前协作内容保存为永久或限时分享链接。
             </p>
 
             {saveError && (
-              <div style={{ padding: '0.65rem 0.85rem', background: '#18181b', border: '1px solid #52525b', borderRadius: '8px', color: '#ffffff', fontSize: '0.8rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <AlertCircle size={14} style={{ color: '#ffffff', flexShrink: 0 }} />
+              <div style={{ padding: '0.65rem 0.85rem', background: 'var(--mono-18181b)', border: '1px solid var(--mono-52525b)', borderRadius: '8px', color: 'var(--mono-ffffff)', fontSize: '0.8rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <AlertCircle size={14} style={{ color: 'var(--mono-ffffff)', flexShrink: 0 }} />
                 <span>{saveError}</span>
               </div>
             )}
 
             <form onSubmit={handleSaveAsClip} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label className="label">Clip URL / Slug</label>
+                <label className="label">分享网址</label>
                 <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.5rem' }}>
                   <button
                     type="button"
@@ -2108,7 +2106,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     className={`btn ${saveSlugChoice === 'room' ? 'btn-primary' : 'btn-ghost'}`}
                     style={{ flex: 1, padding: '0.35rem 0.5rem', fontSize: '0.78rem' }}
                   >
-                    Room (/{slug})
+                    当前房间（/{slug})
                   </button>
                   <button
                     type="button"
@@ -2122,7 +2120,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     className={`btn ${saveSlugChoice === 'custom' ? 'btn-primary' : 'btn-ghost'}`}
                     style={{ flex: 1, padding: '0.35rem 0.5rem', fontSize: '0.78rem' }}
                   >
-                    Custom
+                    自定义
                   </button>
                   <button
                     type="button"
@@ -2130,7 +2128,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     className={`btn ${saveSlugChoice === 'random' ? 'btn-primary' : 'btn-ghost'}`}
                     style={{ flex: 1, padding: '0.35rem 0.5rem', fontSize: '0.78rem' }}
                   >
-                    Random
+                    随机
                   </button>
                 </div>
                 {saveSlugChoice === 'custom' && (
@@ -2139,7 +2137,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                       <span
                         style={{
                           padding: '0 0.65rem',
-                          background: '#0a0a0c',
+                          background: 'var(--mono-0a0a0c)',
                           border: '1px solid var(--border)',
                           borderRight: 'none',
                           borderRadius: '8px 0 0 8px',
@@ -2163,7 +2161,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                           if (cached) setSaveEditCode(cached)
                         }}
                         className="input"
-                        placeholder="your-custom-slug"
+                        placeholder="自定义路径"
                         style={{ fontSize: '0.85rem', borderRadius: '0 8px 8px 0', flex: 1 }}
                         maxLength={50}
                         spellCheck={false}
@@ -2172,7 +2170,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     </div>
                     {saveCustomSlug.length > 0 && saveCustomSlug.length < 3 && (
                       <p style={{ margin: '0.35rem 0 0', fontSize: '0.72rem', color: 'var(--text-dim)' }}>
-                        Custom slug must be at least 3 characters.
+                        网址至少需要 3 个字符。
                       </p>
                     )}
                   </div>
@@ -2180,38 +2178,38 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
               </div>
 
               <div>
-                <label className="label">Edit Code <span style={{ color: 'var(--text-muted)' }}>*</span></label>
+                <label className="label">编辑码 <span style={{ color: 'var(--text-muted)' }}>*</span></label>
                 <input
                   type="text"
                   required
                   value={saveEditCode}
                   onChange={e => setSaveEditCode(e.target.value)}
                   className="input"
-                  placeholder="Secret code to edit later"
+                  placeholder="用于日后编辑的密钥"
                 />
               </div>
 
               <div>
-                <label className="label">Expiration</label>
+                <label className="label">有效期</label>
                 <select
                   value={saveTtl}
                   onChange={e => setSaveTtl(e.target.value)}
                   className="input"
                 >
-                  <option value="3600">1 Hour</option>
-                  <option value="21600">6 Hours (Default)</option>
-                  <option value="86400">1 Day</option>
-                  <option value="604800">7 Days</option>
-                  <option value="2592000">30 Days</option>
-                  <option value="permanent">Permanent (Text only)</option>
+                  <option value="3600">1 小时</option>
+                  <option value="21600">6 小时（默认）</option>
+                  <option value="86400">1 天</option>
+                  <option value="604800">7 天</option>
+                  <option value="2592000">30 天</option>
+                  <option value="permanent">永久（仅文本）</option>
                 </select>
               </div>
 
               <div>
                 <label className="label">
-                  Password Encryption{' '}
+                  密码加密{' '}
                   <span style={{ color: 'var(--text-dim)' }}>
-                    {sessionStorage.getItem('clip_live_pass_' + slug) ? '(Pre-filled from room password)' : '(Optional)'}
+                    {sessionStorage.getItem('clip_live_pass_' + slug) ? '（已填入房间密码）' : '(Optional)'}
                   </span>
                 </label>
                 <input
@@ -2219,7 +2217,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                   value={savePassword}
                   onChange={e => setSavePassword(e.target.value)}
                   className="input"
-                  placeholder="Optional zero-knowledge password"
+                  placeholder="可选，输入加密密码"
                 />
               </div>
 
@@ -2230,7 +2228,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                   className="btn btn-secondary"
                   style={{ flex: 1 }}
                 >
-                  Cancel
+                  取消
                 </button>
                 <button
                   type="submit"
@@ -2243,10 +2241,10 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                   style={{ flex: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}
                 >
                   {saveSaving ? (
-                    'Saving Clip...'
+                    '正在保存…'
                   ) : (
                     <>
-                      <span>Create Clip</span>
+                      <span>创建分享</span>
                       <ArrowRight size={14} />
                     </>
                   )}
@@ -2263,23 +2261,23 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
           <div
             className="card animate-fade-up"
             onClick={e => e.stopPropagation()}
-            style={{ maxWidth: 440, width: '92%', padding: '1.75rem', border: '1px solid #3f3f46', background: '#0a0a0a' }}
+            style={{ maxWidth: 440, width: '92%', padding: '1.75rem', border: '1px solid var(--mono-3f3f46)', background: 'var(--mono-0a0a0a)' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <div style={{ width: 34, height: 34, borderRadius: 8, background: '#18181b', border: '1px solid #27272a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {isProtected ? <Lock size={18} color="#10b981" /> : <Unlock size={18} color="#ffffff" />}
+                <div style={{ width: 34, height: 34, borderRadius: 8, background: 'var(--mono-18181b)', border: '1px solid var(--mono-27272a)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {isProtected ? <Lock size={18} color="#10b981" /> : <Unlock size={18} color="var(--mono-ffffff)" />}
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#ffffff' }}>LivePad Security</h3>
-                  <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>Room: /{slug}</p>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--mono-ffffff)' }}>协作板安全设置</h3>
+                  <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>房间 /{slug}</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowSecurityModal(false)}
                 disabled={securityLoading}
                 className="btn btn-ghost"
-                style={{ padding: '0.35rem 0.5rem', color: '#a1a1aa' }}
+                style={{ padding: '0.35rem 0.5rem', color: 'var(--mono-a1a1aa)' }}
               >
                 <X size={16} />
               </button>
@@ -2287,12 +2285,12 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
 
             {isProtected ? (
               <div>
-                <div style={{ padding: '0.75rem', background: '#121214', border: '1px solid #27272a', borderRadius: 8, marginBottom: '1.25rem' }}>
+                <div style={{ padding: '0.75rem', background: 'var(--mono-121214)', border: '1px solid var(--mono-27272a)', borderRadius: 8, marginBottom: '1.25rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#10b981', fontWeight: 600, fontSize: '0.85rem', marginBottom: 4 }}>
-                    <Check size={14} /> Password Protection Active
+                    <Check size={14} /> 已开启密码保护
                   </div>
                   <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                    Visitors must enter the room password to join and decrypt content.
+                    访客需输入房间密码才能加入并访问内容。
                   </p>
                 </div>
 
@@ -2304,18 +2302,18 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                     className="btn btn-secondary"
                     style={{ width: '100%', justifyContent: 'center', gap: '0.45rem', padding: '0.6rem 1rem', fontWeight: 600 }}
                   >
-                    {securityLoading ? <div className="spinner" /> : <><Unlock size={15} /> Make Room Public (Remove Password)</>}
+                    {securityLoading ? <div className="spinner" /> : <><Unlock size={15} /> 公开房间（移除密码）</>}
                   </button>
 
                   <div style={{ borderTop: '1px solid var(--border)', paddingTop: '0.85rem', marginTop: '0.25rem' }}>
                     <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>
-                      Or Change Room Password
+                      或修改房间密码
                     </label>
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                       <input
                         type="password"
                         className="input"
-                        placeholder="New password (min 4 chars)…"
+                        placeholder="新密码（至少 4 个字符）"
                         value={newRoomPassword}
                         onChange={e => setNewRoomPassword(e.target.value)}
                         style={{ flex: 1 }}
@@ -2327,7 +2325,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                         className="btn btn-primary"
                         style={{ padding: '0 1rem', fontWeight: 600 }}
                       >
-                        Change
+                        修改
                       </button>
                     </div>
                   </div>
@@ -2335,24 +2333,24 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
               </div>
             ) : (
               <div>
-                <div style={{ padding: '0.75rem', background: '#121214', border: '1px solid #27272a', borderRadius: 8, marginBottom: '1.25rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#ffffff', fontWeight: 600, fontSize: '0.85rem', marginBottom: 4 }}>
-                    <Unlock size={14} /> Public Room
+                <div style={{ padding: '0.75rem', background: 'var(--mono-121214)', border: '1px solid var(--mono-27272a)', borderRadius: 8, marginBottom: '1.25rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--mono-ffffff)', fontWeight: 600, fontSize: '0.85rem', marginBottom: 4 }}>
+                    <Unlock size={14} /> 公开房间
                   </div>
                   <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                    Anyone with the link can currently view, edit text, and send files without entering a password.
+                    持有链接的任何人均可查看、编辑文本和发送文件。
                   </p>
                 </div>
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: 6 }}>
-                    Set Password Protection
+                    设置密码保护
                   </label>
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <input
                       type="password"
                       className="input"
-                      placeholder="Enter password (min 4 chars)…"
+                      placeholder="输入密码（至少 4 个字符）"
                       value={newRoomPassword}
                       onChange={e => setNewRoomPassword(e.target.value)}
                       style={{ flex: 1 }}
@@ -2365,7 +2363,7 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
                       className="btn btn-primary"
                       style={{ padding: '0 1.25rem', fontWeight: 600 }}
                     >
-                      {securityLoading ? <div className="spinner" /> : 'Set Password'}
+                      {securityLoading ? <div className="spinner" /> : '设置密码'}
                     </button>
                   </div>
                 </div>
@@ -2390,9 +2388,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
             bottom: '1.5rem',
             left: '50%',
             transform: 'translateX(-50%)',
-            background: '#121214',
-            border: '1px solid #3f3f46',
-            color: '#ffffff',
+            background: 'var(--mono-121214)',
+            border: '1px solid var(--mono-3f3f46)',
+            color: 'var(--mono-ffffff)',
             padding: '0.65rem 1.25rem',
             borderRadius: '10px',
             fontSize: '0.85rem',
@@ -2405,9 +2403,9 @@ Tip: Paste images directly from your clipboard (Ctrl+V) or drag and drop any fil
             animation: 'fadeIn 150ms ease',
           }}
         >
-          {toast.type === 'error' && <AlertCircle size={16} style={{ color: '#ffffff' }} />}
-          {toast.type === 'success' && <Check size={16} style={{ color: '#ffffff' }} />}
-          {toast.type === 'info' && <Zap size={16} style={{ color: '#ffffff' }} />}
+          {toast.type === 'error' && <AlertCircle size={16} style={{ color: 'var(--mono-ffffff)' }} />}
+          {toast.type === 'success' && <Check size={16} style={{ color: 'var(--mono-ffffff)' }} />}
+          {toast.type === 'info' && <Zap size={16} style={{ color: 'var(--mono-ffffff)' }} />}
           <span>{toast.message}</span>
         </div>
       )}

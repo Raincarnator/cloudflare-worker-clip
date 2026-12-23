@@ -45,9 +45,9 @@ function summarisePhase(role: 'sender' | 'receiver' | null, sender: SenderState,
 
 export default function BeamPage() {
   useSeo({
-    title: 'Clip Beam - Send big files browser to browser',
-    description: 'Send big files straight from one browser to another over an encrypted peer-to-peer connection. Nothing is uploaded, no account needed.',
-    canonicalUrl: 'https://clip.foo.ng/beam',
+    title: 'Clip Beam - 浏览器之间直传大文件',
+    description: '加密点对点传输，无需上传到服务器或注册账号。',
+    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/beam',
   })
 
   const beam = useBeam()
@@ -87,31 +87,31 @@ export default function BeamPage() {
       {/* Same top bar as Live Pad: Home, logo with a mode pill, status chip and actions on the right */}
       <header className="beam-topbar">
         <div className="beam-topbar-left">
-          <Link to="/" className="btn btn-ghost beam-home" aria-label="Home"><ArrowLeft size={16} /><span>Home</span></Link>
+          <Link to="/" className="btn btn-ghost beam-home" aria-label="首页"><ArrowLeft size={16} /><span>首页</span></Link>
           <Logo />
           <span className="beam-pill"><Radio size={13} /> Beam</span>
         </div>
         <div className="beam-topbar-right">
           {role === 'sender' && sender.phase !== 'connecting' && (
-            <span className="beam-chip" data-testid="beam-chip" title="People connected right now">
-              <span className={`beam-chip-dot${live > 0 ? ' is-on' : ''}`} /> {live} connected
+            <span className="beam-chip" data-testid="beam-chip" title="当前连接人数">
+              <span className={`beam-chip-dot${live > 0 ? ' is-on' : ''}`} /> 已连接 {live} 人
             </span>
           )}
           {role === 'receiver' && receiver.senderName && receiver.phase !== 'error' && receiver.phase !== 'ended' && (
             <span className="beam-chip" data-testid="beam-chip">
-              <span className={`beam-chip-dot${receiver.phase === 'connected' ? ' is-on' : ''}`} /> {receiver.phase === 'connected' ? 'Connected' : receiver.phase === 'interrupted' ? 'Reconnecting' : 'Connecting'}
+              <span className={`beam-chip-dot${receiver.phase === 'connected' ? ' is-on' : ''}`} /> {receiver.phase === 'connected' ? '已连接' : receiver.phase === 'interrupted' ? '正在重连' : '正在连接'}
             </span>
           )}
           {senderOpen && (
-            <button type="button" className="btn btn-danger beam-top-btn" onClick={beam.stopSharing}><X size={15} /> Stop sharing</button>
+            <button type="button" className="btn btn-danger beam-top-btn" onClick={beam.stopSharing}><X size={15} /> 停止分享</button>
           )}
           {showDisconnect && (
-            <button type="button" className="btn btn-danger beam-top-btn" onClick={beam.disconnectReceiver} data-testid="beam-disconnect"><X size={15} /> Disconnect</button>
+            <button type="button" className="btn btn-danger beam-top-btn" onClick={beam.disconnectReceiver} data-testid="beam-disconnect"><X size={15} /> 断开连接</button>
           )}
         </div>
       </header>
 
-      <h1 className="beam-sr-only">Clip Beam: send big files from one browser to another</h1>
+      <h1 className="beam-sr-only">Clip Beam 浏览器大文件直传</h1>
       <section className="card card-glow card-content beam-card" aria-live="polite">
         {role === null ? (
           <StartPanels onSend={beam.send} onJoin={(pin) => beam.join(pin)} visible={beam.visible} onVisible={beam.setVisible} onRespond={beam.respondInvite} unfinished={beam.unfinished} onResume={beam.resumeUnfinished} onDiscard={beam.discardUnfinished} />
@@ -129,10 +129,10 @@ export default function BeamPage() {
       </section>
 
       <ul className="beam-facts">
-        <li><Radio size={13} /> Peer to peer, no size cap in Chrome and Edge</li>
-        <li><Users size={13} /> Up to 8 people at once, any number of files</li>
-        <li><ShieldCheck size={13} /> DTLS encrypted, SHA-256 checked</li>
-        <li><X size={13} /> Nothing stored on Clip servers</li>
+        <li><Radio size={13} /> 点对点传输，Chrome 和 Edge 无大小限制</li>
+        <li><Users size={13} /> 最多同时发送给 8 人，文件数量不限</li>
+        <li><ShieldCheck size={13} /> DTLS 加密，SHA-256 校验</li>
+        <li><X size={13} /> Clip 服务器不保存文件</li>
       </ul>
     </div>
   )
@@ -173,7 +173,7 @@ function StartPanels({ onSend, onJoin, visible, onVisible, onRespond, unfinished
     e.preventDefault()
     const pin = parsePin(pinText)
     if (!pin) {
-      setPinError('Enter the 6-digit PIN shown on the sending device.')
+      setPinError('请输入发送设备上的 6 位配对码。')
       return
     }
     trackEvent('beam_receive_joined')
@@ -185,30 +185,30 @@ function StartPanels({ onSend, onJoin, visible, onVisible, onRespond, unfinished
       <div className="beam-scroll">
         <div className="beam-start-inner">
           {unfinished.length > 0 && (
-            <section className="beam-panel beam-unfinished" aria-label="Unfinished transfers">
-              <div className="beam-panel-title"><RotateCcw size={15} /> Unfinished transfers <span className="beam-count">{unfinished.length}</span></div>
+            <section className="beam-panel beam-unfinished" aria-label="未完成的传输">
+              <div className="beam-panel-title"><RotateCcw size={15} /> 未完成的传输 <span className="beam-count">{unfinished.length}</span></div>
               <ul className="beam-legs">
                 {unfinished.map((r) => (
                   <li key={r.rk} className="beam-leg" data-unfinished={r.name}>
                     <div className="beam-leg-head">
                       <span className="beam-leg-name">{r.name}</span>
-                      <span className="beam-leg-status">{formatBytes(r.have)} of {formatBytes(r.size)} saved{r.senderName ? ` · from ${r.senderName}` : ''}</span>
+                      <span className="beam-leg-status">{formatBytes(r.have)} / {formatBytes(r.size)} 已保存{r.senderName ? ` · 来自 ${r.senderName}` : ''}</span>
                     </div>
                     <div className="beam-bar"><div className="beam-bar-fill" style={{ width: `${r.size > 0 ? Math.min(100, (r.have / r.size) * 100) : 0}%` }} /></div>
                     <div className="beam-actions">
-                      <button type="button" className="btn btn-primary" onClick={() => onResume(r)}><RotateCcw size={15} /> Reconnect and continue</button>
-                      <button type="button" className="btn btn-ghost" onClick={() => onDiscard(r.rk)}>Forget it</button>
+                      <button type="button" className="btn btn-primary" onClick={() => onResume(r)}><RotateCcw size={15} /> 重连并继续</button>
+                      <button type="button" className="btn btn-ghost" onClick={() => onDiscard(r.rk)}>移除记录</button>
                     </div>
                   </li>
                 ))}
               </ul>
-              <p className="beam-hint">The sender has to still be sharing (their page open). The part you already have stays where you saved it.</p>
+              <p className="beam-hint">发送方需保持分享页面打开。已接收的部分会保留在原位置。</p>
             </section>
           )}
 
           <div className="beam-start-grid">
           <section className="beam-panel beam-start-panel">
-            <h2 className="beam-card-title"><Send size={18} /> Send files</h2>
+            <h2 className="beam-card-title"><Send size={18} /> 发送文件</h2>
             <button
               type="button"
               className={`beam-drop${dragging ? ' is-dragging' : ''}`}
@@ -218,24 +218,24 @@ function StartPanels({ onSend, onJoin, visible, onVisible, onRespond, unfinished
               onDrop={onDrop}
             >
               <Upload size={30} />
-              <span className="beam-drop-title">Drop files here</span>
-              <span className="beam-drop-sub">or click to choose. Big files are fine, and you can add more later.</span>
+              <span className="beam-drop-title">将文件拖到这里</span>
+              <span className="beam-drop-sub">或点击选择。支持大文件，也可以稍后继续添加。</span>
             </button>
             <input
               ref={inputRef}
               type="file"
               multiple
               className="beam-hidden-input"
-              aria-label="Choose files to send"
+              aria-label="选择要发送的文件"
               onChange={(e) => { pick(e.target.files); e.target.value = '' }}
             />
-            <p className="beam-hint beam-center">You will get a PIN, a QR code and a radar of people nearby. Add more files whenever you like.</p>
+            <p className="beam-hint beam-center">选择后会显示配对码、二维码和附近设备。随时可以追加文件。</p>
           </section>
 
           <section className="beam-panel beam-start-panel">
-            <h2 className="beam-card-title"><ArrowDownToLine size={18} /> Receive files</h2>
+            <h2 className="beam-card-title"><ArrowDownToLine size={18} /> 接收文件</h2>
             <form className="beam-join" onSubmit={onSubmit}>
-              <label className="label" htmlFor="beam-pin">PIN from the sender</label>
+              <label className="label" htmlFor="beam-pin">发送方的配对码</label>
               <input
                 id="beam-pin"
                 className="input beam-pin-input"
@@ -247,18 +247,18 @@ function StartPanels({ onSend, onJoin, visible, onVisible, onRespond, unfinished
                 onChange={(e) => { setPinText(e.target.value); setPinError('') }}
               />
               {pinError && <p className="error-msg">{pinError}</p>}
-              <button type="submit" className="btn btn-primary btn-full">Connect</button>
+              <button type="submit" className="btn btn-primary btn-full">连接</button>
             </form>
             <p className="beam-hint">
               {canStreamToDisk()
-                ? 'You choose where each file is saved, or one folder for all of them.'
-                : `This browser keeps each file in memory until it finishes, so it can receive files up to ${formatBytes(MEMORY_LIMIT)} each. Use Chrome or Edge for bigger files.`}
+                ? '可以分别选择保存位置，也可以统一保存到同一文件夹。'
+                : `此浏览器会在内存中接收文件，单个文件不能超过 ${formatBytes(MEMORY_LIMIT)}。更大的文件请使用 Chrome 或 Edge。`}
             </p>
             <ReceiveMode visible={visible} onVisible={onVisible} onRespond={onRespond} />
-            <ol className="beam-steps" aria-label="How receiving works">
-              <li><b>1</b><span>Enter the sender&apos;s PIN, or switch on nearby so they can find you.</span></li>
-              <li><b>2</b><span>Accept each file when it appears, or accept all.</span></li>
-              <li><b>3</b><span>Pick where it is saved. It is checked when it arrives.</span></li>
+            <ol className="beam-steps" aria-label="如何接收">
+              <li><b>1</b><span>输入发送方的配对码，或允许附近设备发现你。</span></li>
+              <li><b>2</b><span>逐个接收文件，或选择全部接收。</span></li>
+              <li><b>3</b><span>选择保存位置，接收完成后将自动校验。</span></li>
             </ol>
           </section>
           </div>
@@ -278,15 +278,15 @@ function ReceiveMode({ visible, onVisible, onRespond }: Pick<StartProps, 'visibl
           role="switch"
           checked={visible.on}
           onChange={(e) => onVisible(e.target.checked)}
-          aria-label="Show me to nearby senders"
+          aria-label="允许附近的发送方发现我"
         />
         <span className="beam-switch-track" aria-hidden="true"><span className="beam-switch-thumb" /></span>
         <span>
-          <span className="beam-switch-title">Show me to nearby senders</span>
+          <span className="beam-switch-title">允许附近的发送方发现我</span>
           <span className="beam-hint beam-switch-sub">
             {visible.on
-              ? 'Visible only while this page is open. Close the tab or switch this off to disappear.'
-              : 'Off by default. Senders on your network can then ask to connect, which you can decline.'}
+              ? '仅在此页面打开时可见。关闭标签页或此开关即可隐藏。'
+              : '默认关闭。开启后，同一网络的设备可请求连接，你可以拒绝。'}
           </span>
         </span>
       </label>
@@ -297,10 +297,10 @@ function ReceiveMode({ visible, onVisible, onRespond }: Pick<StartProps, 'visibl
             <span aria-hidden="true">{avatarFor(visible.name)}</span>
           </span>
           <div>
-            <div className="beam-visible-name" data-testid="beam-visible-name">{visible.name} <span className="beam-person-you">you</span></div>
+            <div className="beam-visible-name" data-testid="beam-visible-name">{visible.name} <span className="beam-person-you">你</span></div>
             <div className="beam-muted">
               <span className={`beam-dot${visible.status === 'online' ? '' : ' is-off'}`} />{' '}
-              {visible.status === 'online' ? 'Waiting for requests...' : visible.status === 'connecting' ? 'Connecting...' : 'Offline. Switch off and on to retry.'}
+              {visible.status === 'online' ? '等待连接请求…' : visible.status === 'connecting' ? '正在连接…' : '已离线，请关闭后重新开启。'}
             </div>
           </div>
         </div>
@@ -313,15 +313,15 @@ function ReceiveMode({ visible, onVisible, onRespond }: Pick<StartProps, 'visibl
               <span aria-hidden="true">{avatarFor(inv.from.name)}</span>
             </span>
             <div className="beam-invite-text">
-              <strong>{inv.from.name}</strong> wants to connect and send you
+              <strong>{inv.from.name}</strong> 想要连接并向你发送
               <div className="beam-file-name">{inv.offer.name}</div>
-              <div className="beam-muted">{formatBytes(inv.offer.size)}. You still choose whether to accept each file.</div>
+              <div className="beam-muted">{formatBytes(inv.offer.size)}。你仍可以逐个决定是否接收。</div>
             </div>
           </div>
           <div className="beam-actions">
-            <button type="button" className="btn btn-primary" onClick={() => onRespond(inv, true)}><ArrowDownToLine size={15} /> Connect</button>
-            <button type="button" className="btn btn-ghost" onClick={() => onRespond(inv, false)}>Decline</button>
-            <button type="button" className="btn btn-ghost" onClick={() => onRespond(inv, false, true)} title="Decline and hide future requests from this sender"><Ban size={15} /> Block</button>
+            <button type="button" className="btn btn-primary" onClick={() => onRespond(inv, true)}><ArrowDownToLine size={15} /> 连接</button>
+            <button type="button" className="btn btn-ghost" onClick={() => onRespond(inv, false)}>拒绝</button>
+            <button type="button" className="btn btn-ghost" onClick={() => onRespond(inv, false, true)} title="拒绝并屏蔽该发送方的后续请求"><Ban size={15} /> 屏蔽</button>
           </div>
         </div>
       ))}

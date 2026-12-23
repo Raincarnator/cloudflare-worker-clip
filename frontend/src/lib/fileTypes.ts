@@ -306,5 +306,5 @@ export function getFileTypeBadge(filename: string, mime?: string): string {
     const sub = mime.split('/')[1]
     if (sub) return sub.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4)
   }
-  return 'FILE'
+  return '文件'
 }

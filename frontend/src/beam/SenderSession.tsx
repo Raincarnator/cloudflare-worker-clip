@@ -31,9 +31,9 @@ export default function SenderSession({ state, actions }: { state: SenderState; 
     return (
       <div className="beam-result is-error" role="alert">
         <TriangleAlert size={32} />
-        <h2>Beam closed</h2>
+        <h2>传输已关闭</h2>
         <p className="beam-error-text">{state.error}</p>
-        <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> Start over</button>
+        <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> 重新开始</button>
       </div>
     )
   }
@@ -49,27 +49,27 @@ export default function SenderSession({ state, actions }: { state: SenderState; 
 
           {state.connection === 'reconnecting' && open && (
             <div className="beam-banner" role="status" data-testid="beam-sender-reconnecting">
-              <span><span className="beam-dot" /> Lost the connection to Clip. Reconnecting... Connections already open keep going.</span>
-              <button type="button" className="btn btn-ghost" onClick={actions.onReconnect}><RotateCcw size={15} /> Reconnect now</button>
+              <span><span className="beam-dot" /> 与 Clip 断开，正在重连。已有的直连仍可使用。</span>
+              <button type="button" className="btn btn-ghost" onClick={actions.onReconnect}><RotateCcw size={15} /> 立即重连</button>
             </div>
           )}
 
-          {phase === 'connecting' && <p className="beam-status"><span className="beam-dot" /> Opening a Beam room...</p>}
+          {phase === 'connecting' && <p className="beam-status"><span className="beam-dot" /> 正在创建直传房间…</p>}
 
           {phase === 'stopped' && (
             <div className="beam-panel beam-stopped" role="status">
               <p className="beam-muted beam-center">
-                {state.error ?? 'Sharing stopped.'} {sentCount > 0 && `${sentCount} ${sentCount === 1 ? 'file was' : 'files were'} delivered.`}
+                {state.error ?? '分享已停止。'} {sentCount > 0 && `已送达 ${sentCount} 个文件。`}
               </p>
               <div className="beam-actions">
-                <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> Send another file</button>
+                <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> 继续发送</button>
               </div>
             </div>
           )}
 
-          <section className="beam-panel" aria-label="Receivers">
+          <section className="beam-panel" aria-label="接收方">
             <div className="beam-panel-title">
-              <Users size={15} /> Receivers <span className="beam-count">{legs.length}</span>
+              <Users size={15} /> 接收方 <span className="beam-count">{legs.length}</span>
               {legs.length > 0 && <span className="beam-muted beam-panel-note">{legs.filter(l => l.phase === 'connected').length} online</span>}
             </div>
             {legs.length > 0 ? (
@@ -77,7 +77,7 @@ export default function SenderSession({ state, actions }: { state: SenderState; 
                 {legs.map(leg => <LegCard key={leg.id} leg={leg} actions={actions} />)}
               </ul>
             ) : (
-              open && <p className="beam-status"><span className="beam-dot" /> Waiting for someone to connect. Pick people on the radar, or share the PIN.</p>
+              open && <p className="beam-status"><span className="beam-dot" /> 等待连接。选择附近设备，或分享配对码和二维码。</p>
             )}
           </section>
         </div>
@@ -85,12 +85,12 @@ export default function SenderSession({ state, actions }: { state: SenderState; 
         {(open || phase === 'connecting') && (
           <div className="beam-col">
             {state.myName && phase !== 'connecting' && (
-              <p className="beam-who">Sharing as <Person name={state.myName} you /></p>
+              <p className="beam-who">分享身份 <Person name={state.myName} you /></p>
             )}
             {open && state.pin && <PinShare pin={state.pin} count={legs.length} />}
             {open && <NearbySection state={state} onInvite={actions.onInvite} />}
             {open && files.length > 0 && legs.some(l => l.transfers.some(t => IN_FLIGHT.includes(t.status))) && (
-              <p className="beam-hint beam-center">Keep this tab open while files are sending. You can add more files at any time.</p>
+              <p className="beam-hint beam-center">发送时请保持此标签页打开，可随时添加文件。</p>
             )}
           </div>
         )}
@@ -121,10 +121,10 @@ function FileQueue({ state, canAdd, onAdd }: { state: SenderState; canAdd: boole
       onDrop={onDrop}
     >
       <div className="beam-queue-head">
-        <span className="beam-panel-title"><FileIcon size={15} /> Files to send <span className="beam-count">{state.files.length}</span><span className="beam-muted beam-panel-note">{formatBytes(total)}</span></span>
+        <span className="beam-panel-title"><FileIcon size={15} /> 待发送文件 <span className="beam-count">{state.files.length}</span><span className="beam-muted beam-panel-note">{formatBytes(total)}</span></span>
         {canAdd && (
           <button type="button" className="btn btn-ghost beam-add" onClick={() => inputRef.current?.click()}>
-            <Plus size={15} /> Add files
+            <Plus size={15} /> 添加文件
           </button>
         )}
         <input
@@ -132,7 +132,7 @@ function FileQueue({ state, canAdd, onAdd }: { state: SenderState; canAdd: boole
           type="file"
           multiple
           className="beam-hidden-input"
-          aria-label="Add more files to send"
+          aria-label="追加待发送文件"
           data-testid="beam-add-input"
           onChange={(e) => { onAdd([...(e.target.files ?? [])]); e.target.value = '' }}
         />
@@ -145,12 +145,12 @@ function FileQueue({ state, canAdd, onAdd }: { state: SenderState; canAdd: boole
               <FileIcon size={16} />
               <span className="beam-file-name">{f.name}</span>
               <span className="beam-muted">{formatBytes(f.size)}</span>
-              {done > 0 && <span className="beam-tag">Sent to {done}</span>}
+              {done > 0 && <span className="beam-tag">已发送给 {done}</span>}
             </li>
           )
         })}
       </ul>
-      {canAdd && <p className="beam-hint beam-center">Drop more files here at any time. They are offered to everyone connected.</p>}
+      {canAdd && <p className="beam-hint beam-center">随时将更多文件拖到这里，所有已连接设备都能收到。</p>}
     </div>
   )
 }
@@ -159,11 +159,11 @@ function FileQueue({ state, canAdd, onAdd }: { state: SenderState; canAdd: boole
 
 function legLabel(leg: SenderLeg): string {
   switch (leg.phase) {
-    case 'connecting': return 'Connecting...'
-    case 'connected': return leg.transfers.length === 0 ? 'Connected' : 'Connected'
-    case 'paused': return 'Connection lost. Waiting for them to reconnect and carry on...'
-    case 'ended': return leg.endedBy === 'you' ? 'You ended the connection' : 'They ended the connection'
-    case 'error': return leg.error ?? 'Failed'
+    case 'connecting': return '正在连接…'
+    case 'connected': return leg.transfers.length === 0 ? '已连接' : '已连接'
+    case 'paused': return '连接中断，等待对方重连并续传…'
+    case 'ended': return leg.endedBy === 'you' ? '你已结束连接' : '对方已结束连接'
+    case 'error': return leg.error ?? '失败'
   }
 }
 
@@ -178,11 +178,11 @@ function LegCard({ leg, actions }: { leg: SenderLeg; actions: SenderActions }) {
         <span className="beam-leg-status">{legLabel(leg)}</span>
         {leg.route && leg.phase === 'connected' && <span className="beam-tag">{leg.route}</span>}
         {live ? (
-          <button type="button" className="beam-leg-cancel" onClick={() => actions.onDisconnect(leg.id)} aria-label={`Disconnect ${leg.name}`} title="End the connection with this person">
+          <button type="button" className="beam-leg-cancel" onClick={() => actions.onDisconnect(leg.id)} aria-label={`Disconnect ${leg.name}`} title="断开与此人的连接">
             <X size={14} />
           </button>
         ) : (
-          <button type="button" className="beam-leg-cancel" onClick={() => actions.onDismiss(leg.id)} aria-label={`Dismiss ${leg.name}`} title="Remove this row">
+          <button type="button" className="beam-leg-cancel" onClick={() => actions.onDismiss(leg.id)} aria-label={`Dismiss ${leg.name}`} title="移除此项">
             <X size={14} />
           </button>
         )}
@@ -194,14 +194,14 @@ function LegCard({ leg, actions }: { leg: SenderLeg; actions: SenderActions }) {
             <span className="beam-file-name">{active.name}</span>
             <span className="beam-muted">{formatBytes(active.size)}</span>
             {leg.phase !== 'paused' && (
-              <button type="button" className="beam-leg-cancel" onClick={() => actions.onCancelFile(leg.id, active.f)} aria-label={`Cancel ${active.name} for ${leg.name}`} title="Stop this file; the connection stays open">
+              <button type="button" className="beam-leg-cancel" onClick={() => actions.onCancelFile(leg.id, active.f)} aria-label={`Cancel ${active.name} for ${leg.name}`} title="停止发送此文件并保持连接">
                 <X size={14} />
               </button>
             )}
           </div>
-          {active.status === 'offered' && <p className="beam-muted">{leg.phase === 'paused' ? 'Will continue when they reconnect.' : `Waiting for ${leg.name} to accept...`}</p>}
+          {active.status === 'offered' && <p className="beam-muted">{leg.phase === 'paused' ? '对方重连后继续。' : `Waiting for ${leg.name} to accept...`}</p>}
           {active.resumedFrom > 0 && (
-            <div className="beam-muted beam-leg-done" data-testid="beam-resumed-note"><RotateCcw size={13} /> Continued from {formatBytes(active.resumedFrom)} after a dropped connection</div>
+            <div className="beam-muted beam-leg-done" data-testid="beam-resumed-note"><RotateCcw size={13} /> 续传起点 {formatBytes(active.resumedFrom)} （断线后）</div>
           )}
           {(active.status === 'transferring' || active.status === 'verifying') && (
             <Progress bytes={active.bytes} total={active.size} speed={active.speed} eta={active.eta} verifying={active.status === 'verifying'} route={null} />
@@ -216,7 +216,7 @@ function LegCard({ leg, actions }: { leg: SenderLeg; actions: SenderActions }) {
       )}
 
       {leg.phase === 'connected' && !active && leg.transfers.length > 0 && past.every(t => t.status === 'done') && (
-        <p className="beam-muted beam-leg-done"><ShieldCheck size={13} /> All sent and verified. Add more files any time.</p>
+        <p className="beam-muted beam-leg-done"><ShieldCheck size={13} /> 已全部发送并通过校验，可继续添加文件。</p>
       )}
     </li>
   )
@@ -224,10 +224,10 @@ function LegCard({ leg, actions }: { leg: SenderLeg; actions: SenderActions }) {
 
 function HistoryRow({ t }: { t: LegTransfer }) {
   const text = t.status === 'done'
-    ? `Delivered and verified${t.result ? ` · ${formatDuration(t.result.seconds)} at ${formatBytes(t.result.avgSpeed)}/s` : ''}`
-    : t.status === 'declined' ? 'Declined'
-    : t.status === 'cancelled' ? (t.error ?? 'Cancelled')
-    : (t.error ?? 'Failed')
+    ? `已送达并校验${t.result ? ` · ${formatDuration(t.result.seconds)} · ${formatBytes(t.result.avgSpeed)}/s` : ''}`
+    : t.status === 'declined' ? '已拒绝'
+    : t.status === 'cancelled' ? (t.error ?? '已取消')
+    : (t.error ?? '失败')
   return (
     <li className={`beam-hist-row is-${t.status}`} data-hist-status={t.status} data-hist-file={t.name}>
       {t.status === 'done' ? <Check size={13} /> : <X size={13} />}
@@ -268,21 +268,21 @@ function NearbySection({ state, onInvite }: { state: SenderState; onInvite: (ids
   return (
     <details className="beam-panel beam-nearby" data-nearby-count={state.nearby.length} open>
       <summary className="beam-nearby-head">
-        <span className="beam-panel-title"><Send size={15} /> Connect to people nearby <span className="beam-lan">Same network</span></span>
+        <span className="beam-panel-title"><Send size={15} /> 连接附近设备 <span className="beam-lan">同一网络</span></span>
         <span className="beam-muted">
-          {state.nearbyStatus === 'offline' ? 'Discovery is offline' : state.nearby.length === 0 ? 'Looking...' : `${state.nearby.length} ${state.nearby.length === 1 ? 'person' : 'people'} here`}
+          {state.nearbyStatus === 'offline' ? '附近发现已离线' : state.nearby.length === 0 ? '正在搜索…' : `发现 ${state.nearby.length} 人`}
         </span>
         <ChevronDown size={16} className="beam-chevron" aria-hidden="true" />
       </summary>
-      <p className="beam-hint">For people on the same Wi-Fi or LAN as you. They show up here on their own, and you can use the PIN or QR code too. Anywhere else, share the PIN or QR code above.</p>
+      <p className="beam-hint">同一 Wi-Fi 或局域网内开启接收的设备会出现在这里。</p>
       <Radar people={state.nearby} selected={selected} connected={connected} onToggle={toggle} />
       {state.nearby.length === 0 ? (
-        <p className="beam-hint beam-center">Nobody yet. Ask people on your network to open clip.foo.ng/beam and switch on &quot;Show me to nearby senders&quot;. They never need a PIN: you pick them, they tap Accept.</p>
+        <p className="beam-hint beam-center">暂无设备。请让对方打开本站的 /beam 并开启「允许附近的发送方发现我」。选择对方后，等待对方接受即可，无需配对码。</p>
       ) : (
         <div className="beam-actions">
-          <button type="button" className="btn btn-ghost" onClick={() => setSelected(new Set(pickable.map((p) => p.id)))} disabled={pickable.length === 0}>Select all</button>
+          <button type="button" className="btn btn-ghost" onClick={() => setSelected(new Set(pickable.map((p) => p.id)))} disabled={pickable.length === 0}>全选</button>
           <button type="button" className="btn btn-primary" onClick={send} disabled={selected.size === 0}>
-            <Send size={15} /> Send to {selected.size || ''} {selected.size === 1 ? 'person' : selected.size > 1 ? 'people' : 'selected'}
+            <Send size={15} /> 发送到 {selected.size || ''} {selected.size ? '人' : '所选设备'}
           </button>
         </div>
       )}
@@ -302,17 +302,17 @@ function PinShare({ pin, count }: { pin: string; count: number }) {
   }
   return (
     <div className="beam-panel beam-pin-share">
-      <span className="beam-panel-title"><QrCode size={15} /> Share a PIN or QR code (up to 8 people, anywhere)</span>
+      <span className="beam-panel-title"><QrCode size={15} /> 分享配对码或二维码（跨网络，最多 8 人）</span>
       <div className="beam-pin" data-testid="beam-pin" aria-label={`PIN ${pin.split('').join(' ')}`}>{formatPin(pin)}</div>
       <div className="beam-actions">
         <button type="button" className="btn btn-ghost" onClick={() => copy('pin')}>
-          {copied === 'pin' ? <Check size={15} /> : <Copy size={15} />} Copy PIN
+          {copied === 'pin' ? <Check size={15} /> : <Copy size={15} />} 复制配对码
         </button>
         <button type="button" className="btn btn-ghost" onClick={() => copy('link')}>
-          {copied === 'link' ? <Check size={15} /> : <Copy size={15} />} Copy link
+          {copied === 'link' ? <Check size={15} /> : <Copy size={15} />} 复制链接
         </button>
         <button type="button" className="btn btn-ghost" onClick={() => setShowQr(v => !v)} aria-expanded={showQr}>
-          <QrCode size={15} /> QR code
+          <QrCode size={15} /> 二维码
         </button>
       </div>
       {showQr && (
@@ -324,8 +324,8 @@ function PinShare({ pin, count }: { pin: string; count: number }) {
       )}
       <p className="beam-hint">
         {count === 0
-          ? 'The PIN expires after 10 minutes without anyone connecting. It stays valid while you keep sharing.'
-          : `${count} ${count === 1 ? 'person has' : 'people have'} connected. The PIN stays valid until you stop sharing.`}
+          ? '10 分钟内无人连接时配对码失效。连接期间持续有效。'
+          : `已连接 ${count} 人。停止分享前配对码持续有效。`}
       </p>
     </div>
   )

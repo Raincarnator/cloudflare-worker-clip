@@ -1,0 +1,151 @@
+:root {
+  color-scheme: dark;
+  --ink-rgb: 255, 255, 255;
+  --mono-000000: #000000;
+  --mono-040406: #040406;
+  --mono-050505: #050505;
+  --mono-060606: #060606;
+  --mono-070707: #070707;
+  --mono-070709: #070709;
+  --mono-09090b: #09090b;
+  --mono-09090c: #09090c;
+  --mono-09090d: #09090d;
+  --mono-0a0a0a: #0a0a0a;
+  --mono-0a0a0c: #0a0a0c;
+  --mono-0a0a0e: #0a0a0e;
+  --mono-0a0d14: #0a0d14;
+  --mono-0b0b0f: #0b0b0f;
+  --mono-0d0d0d: #0d0d0d;
+  --mono-0d0d10: #0d0d10;
+  --mono-0d0d12: #0d0d12;
+  --mono-0e0e10: #0e0e10;
+  --mono-0f0f13: #0f0f13;
+  --mono-101010: #101010;
+  --mono-111111: #111111;
+  --mono-121212: #121212;
+  --mono-121214: #121214;
+  --mono-121215: #121215;
+  --mono-121216: #121216;
+  --mono-121217: #121217;
+  --mono-141414: #141414;
+  --mono-15151a: #15151a;
+  --mono-180d1e: #180d1e;
+  --mono-18181b: #18181b;
+  --mono-1a1a1a: #1a1a1a;
+  --mono-1a1a1e: #1a1a1e;
+  --mono-1c1c22: #1c1c22;
+  --mono-1f1f1f: #1f1f1f;
+  --mono-1f1f23: #1f1f23;
+  --mono-1f1f26: #1f1f26;
+  --mono-222222: #222222;
+  --mono-262626: #262626;
+  --mono-27272a: #27272a;
+  --mono-2e2e36: #2e2e36;
+  --mono-3f3f46: #3f3f46;
+  --mono-52525b: #52525b;
+  --mono-71717a: #71717a;
+  --mono-8a8a92: #8a8a92;
+  --mono-8b8b96: #8b8b96;
+  --mono-9a9aa4: #9a9aa4;
+  --mono-a1a1aa: #a1a1aa;
+  --mono-d1d5db: #d1d5db;
+  --mono-d4d4d8: #d4d4d8;
+  --mono-e4e4e7: #e4e4e7;
+  --mono-f4f4f5: #f4f4f5;
+  --mono-ffffff: #ffffff;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink-rgb: 23, 29, 41;
+  --mono-000000: #f7f8fa;
+  --mono-040406: #ffffff;
+  --mono-050505: #ffffff;
+  --mono-060606: #ffffff;
+  --mono-070707: #ffffff;
+  --mono-070709: #ffffff;
+  --mono-09090b: #ffffff;
+  --mono-09090c: #ffffff;
+  --mono-09090d: #ffffff;
+  --mono-0a0a0a: #ffffff;
+  --mono-0a0a0c: #ffffff;
+  --mono-0a0a0e: #ffffff;
+  --mono-0a0d14: #ffffff;
+  --mono-0b0b0f: #ffffff;
+  --mono-0d0d0d: #ffffff;
+  --mono-0d0d10: #ffffff;
+  --mono-0d0d12: #ffffff;
+  --mono-0e0e10: #ffffff;
+  --mono-0f0f13: #ffffff;
+  --mono-101010: #eef0f4;
+  --mono-111111: #eef0f4;
+  --mono-121212: #eef0f4;
+  --mono-121214: #eef0f4;
+  --mono-121215: #eef0f4;
+  --mono-121216: #eef0f4;
+  --mono-121217: #eef0f4;
+  --mono-141414: #eef0f4;
+  --mono-15151a: #eef0f4;
+  --mono-180d1e: #eef0f4;
+  --mono-18181b: #eef0f4;
+  --mono-1a1a1a: #eef0f4;
+  --mono-1a1a1e: #eef0f4;
+  --mono-1c1c22: #eef0f4;
+  --mono-1f1f1f: #eef0f4;
+  --mono-1f1f23: #eef0f4;
+  --mono-1f1f26: #eef0f4;
+  --mono-222222: #d5dae1;
+  --mono-262626: #d5dae1;
+  --mono-27272a: #d5dae1;
+  --mono-2e2e36: #d5dae1;
+  --mono-3f3f46: #a3aab6;
+  --mono-52525b: #697386;
+  --mono-71717a: #697386;
+  --mono-8a8a92: #536074;
+  --mono-8b8b96: #536074;
+  --mono-9a9aa4: #536074;
+  --mono-a1a1aa: #536074;
+  --mono-d1d5db: #354055;
+  --mono-d4d4d8: #354055;
+  --mono-e4e4e7: #171d29;
+  --mono-f4f4f5: #171d29;
+  --mono-ffffff: #171d29;
+}
+
+[data-theme="light"] img[src="/logo.svg"],
+[data-theme="light"] .hero-cubes { filter: invert(1); }
+[data-theme="light"] .card { box-shadow: 0 8px 30px rgba(28, 42, 66, .06); }
+[data-theme="light"] .btn-primary { color: #fff; background: #171d29; }
+[data-theme="light"] .markdown-body pre[class*="language-"] { background: #20242b; color: #fff; }
+.url-hostname { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; direction: rtl; }
+.url-group .input { min-width: 0; }
+.theme-toggle {
+  position: fixed;
+  z-index: 90;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+.theme-toggle:hover { background: var(--surface-hover); border-color: var(--border-active); }
+.theme-toggle:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+:root { --tab-active: #52525b; }
+:root[data-theme="light"] { --tab-active: #dfe6ef; }
+[data-theme="light"] .btn-primary:hover:not(:disabled) { color: #fff; background: #354055; }
+@media (max-width: 680px) {
+  body:has(.create-page-wrapper) .theme-toggle {
+    position: absolute;
+    top: 8px;
+    bottom: auto;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+}

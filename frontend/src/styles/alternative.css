@@ -1,7 +1,7 @@
 .alt-page {
   min-height: 100vh;
-  background: #000;
-  color: #fff;
+  background: var(--mono-000000);
+  color: var(--mono-ffffff);
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   padding-bottom: 1px;
 }
@@ -24,7 +24,7 @@
 .alt-hero > p {
   margin: 22px auto 0;
   max-width: 660px;
-  color: #a1a1aa;
+  color: var(--mono-a1a1aa);
   font-size: clamp(0.98rem, 1.5vw, 1.1rem);
   line-height: 1.65;
 }
@@ -36,7 +36,7 @@
 .alt-prose {
   width: min(100% - 48px, 760px);
   margin: 0 auto;
-  color: #a1a1aa;
+  color: var(--mono-a1a1aa);
   line-height: 1.75;
 }
 
@@ -48,18 +48,18 @@
 }
 
 .alt-prose li::marker {
-  color: #52525b;
+  color: var(--mono-52525b);
 }
 
 .alt-crosslink {
   margin: 26px auto 0;
   text-align: center;
-  color: #71717a;
+  color: var(--mono-71717a);
   font-size: 0.9rem;
 }
 
 .alt-crosslink a {
-  color: #fff;
+  color: var(--mono-ffffff);
   text-underline-offset: 3px;
 }
 
@@ -76,7 +76,7 @@
 .hub-card {
   gap: 10px;
   text-decoration: none;
-  color: #fff;
+  color: var(--mono-ffffff);
 }
 
 .hub-eyebrow {
@@ -86,7 +86,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #71717a;
+  color: var(--mono-71717a);
 }
 
 .hub-card h2,
@@ -95,12 +95,12 @@
   font-size: 1.08rem;
   line-height: 1.35;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--mono-ffffff);
 }
 
 .hub-card p {
   margin: 0;
-  color: #a1a1aa;
+  color: var(--mono-a1a1aa);
   font-size: 0.9rem;
   line-height: 1.6;
   flex: 1;
@@ -111,7 +111,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.85rem;
-  color: #fff;
+  color: var(--mono-ffffff);
   margin-top: 6px;
   opacity: 0.85;
   transition: opacity 0.2s, transform 0.2s;
@@ -144,7 +144,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: #d4d4d8;
+  color: var(--mono-d4d4d8);
   line-height: 1.6;
   font-size: 0.95rem;
 }
@@ -152,7 +152,7 @@
 .guide-highlights svg {
   flex-shrink: 0;
   margin-top: 4px;
-  color: #fff;
+  color: var(--mono-ffffff);
 }
 
 .guide-body h2 {
@@ -162,7 +162,7 @@
 }
 
 .guide-body p {
-  color: #a1a1aa;
+  color: var(--mono-a1a1aa);
   line-height: 1.75;
   font-size: 0.98rem;
   margin: 0 0 14px;
@@ -181,17 +181,17 @@
   gap: 8px;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  background: rgba(var(--ink-rgb), 0.04);
+  color: var(--mono-ffffff);
   text-decoration: none;
   font-size: 0.88rem;
   transition: border-color 0.2s, background 0.2s;
 }
 
 .guide-related-pill:hover {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(var(--ink-rgb), 0.35);
+  background: rgba(var(--ink-rgb), 0.09);
 }
 
 .lang-pills {
@@ -206,15 +206,15 @@
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #a1a1aa;
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  color: var(--mono-a1a1aa);
   text-decoration: none;
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
 .lang-pills a.is-active,
 .lang-pills a:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--mono-ffffff);
+  border-color: rgba(var(--ink-rgb), 0.35);
+  background: rgba(var(--ink-rgb), 0.08);
 }

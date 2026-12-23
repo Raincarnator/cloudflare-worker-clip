@@ -1,22 +1,22 @@
 /* ── Markdown render area ────────────────────────────────────────────────── */
 .markdown-body {
   line-height: 1.75;
-  color: #ffffff;
+  color: var(--mono-ffffff);
   font-size: 0.9375rem;
 }
-.markdown-body h1 { font-size: 1.6rem; font-weight: 700; margin: 1.75rem 0 0.85rem; color: #ffffff; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
-.markdown-body h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: #ffffff; }
-.markdown-body h3 { font-size: 1.15rem; font-weight: 600; margin: 1.25rem 0 0.6rem; color: #ffffff; }
-.markdown-body h4 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.5rem; color: #ffffff; }
-.markdown-body p  { margin: 0.85rem 0; color: #e4e4e7; line-height: 1.75; }
+.markdown-body h1 { font-size: 1.6rem; font-weight: 700; margin: 1.75rem 0 0.85rem; color: var(--mono-ffffff); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+.markdown-body h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--mono-ffffff); }
+.markdown-body h3 { font-size: 1.15rem; font-weight: 600; margin: 1.25rem 0 0.6rem; color: var(--mono-ffffff); }
+.markdown-body h4 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--mono-ffffff); }
+.markdown-body p  { margin: 0.85rem 0; color: var(--mono-e4e4e7); line-height: 1.75; }
 .markdown-body ul, .markdown-body ol { margin: 0.85rem 0; padding-left: 1.6rem; }
-.markdown-body li { margin: 0.35rem 0; color: #e4e4e7; line-height: 1.65; }
+.markdown-body li { margin: 0.35rem 0; color: var(--mono-e4e4e7); line-height: 1.65; }
 .markdown-body blockquote {
-  border-left: 3px solid #71717a;
+  border-left: 3px solid var(--mono-71717a);
   padding: 0.6rem 1.1rem;
   margin: 1.25rem 0;
-  color: #a1a1aa;
-  background: #101010;
+  color: var(--mono-a1a1aa);
+  background: var(--mono-101010);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-style: normal;
 }
@@ -27,7 +27,7 @@
   margin: 1.5rem 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: #09090b;
+  background: var(--mono-09090b);
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
@@ -36,14 +36,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 1rem;
-  background: #121215;
+  background: var(--mono-121215);
   border-bottom: 1px solid var(--border);
 }
 .code-block-lang {
   font-size: 0.72rem;
   font-family: var(--font-mono);
   font-weight: 600;
-  color: #a1a1aa;
+  color: var(--mono-a1a1aa);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -53,9 +53,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #a1a1aa;
+  background: rgba(var(--ink-rgb), 0.05);
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  color: var(--mono-a1a1aa);
   font-size: 0.72rem;
   font-family: var(--font);
   font-weight: 500;
@@ -67,9 +67,9 @@
   line-height: 1;
 }
 .code-copy-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  background: rgba(var(--ink-rgb), 0.12);
+  border-color: rgba(var(--ink-rgb), 0.22);
+  color: var(--mono-ffffff);
 }
 .code-copy-btn.copied {
   background: rgba(74, 222, 128, 0.12);
@@ -84,7 +84,7 @@
 }
 
 .markdown-body pre {
-  background: #09090b;
+  background: var(--mono-09090b);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem 1.5rem !important;
@@ -115,11 +115,11 @@
 .markdown-body code {
   font-family: var(--font-mono) !important;
   font-size: 0.85em;
-  background: #18181b;
+  background: var(--mono-18181b);
   padding: 0.18em 0.45em;
   border-radius: 4px;
-  color: #f4f4f5;
-  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--mono-f4f4f5);
+  border: 1px solid rgba(var(--ink-rgb),0.08);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -128,7 +128,7 @@
   background: none !important;
   padding: 0 !important;
   font-size: inherit !important;
-  color: #e4e4e7 !important;
+  color: var(--mono-e4e4e7) !important;
   border: none !important;
   text-shadow: none !important;
   display: block;
@@ -139,7 +139,7 @@
   text-rendering: optimizeLegibility;
   font-family: var(--font-mono) !important;
 }
-.markdown-body a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.markdown-body a { color: var(--mono-ffffff); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
 .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
 
 /* ── KaTeX Math Display ─────────────────────────────────────────────────── */
@@ -148,13 +148,13 @@
   padding: 0.75rem 1rem;
   overflow-x: auto;
   overflow-y: hidden;
-  background: #09090b;
+  background: var(--mono-09090b);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 .markdown-body .katex {
   font-size: 1.08em;
-  color: #ffffff;
+  color: var(--mono-ffffff);
 }
 
 /* ── Tables ─────────────────────────────────────────────────────────────── */
@@ -173,33 +173,33 @@
   font-size: 0.875rem;
 }
 .markdown-body th {
-  background: #141414;
+  background: var(--mono-141414);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--mono-ffffff);
 }
 .markdown-body tr:nth-child(even) td {
-  background: rgba(255,255,255,0.02);
+  background: rgba(var(--ink-rgb),0.02);
 }
 
 /* ── Checkboxes / Task lists ────────────────────────────────────────────── */
 .markdown-body input[type="checkbox"] {
   margin-right: 0.5rem;
-  accent-color: #ffffff;
+  accent-color: var(--mono-ffffff);
   vertical-align: middle;
 }
 .markdown-body kbd {
   font-family: var(--font-mono);
   font-size: 0.8em;
-  background: #27272a;
-  border: 1px solid #3f3f46;
+  background: var(--mono-27272a);
+  border: 1px solid var(--mono-3f3f46);
   border-radius: 4px;
   padding: 0.1em 0.4em;
   box-shadow: 0 1px 0 rgba(0,0,0,0.5);
-  color: #ffffff;
+  color: var(--mono-ffffff);
 }
 .markdown-body mark {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: rgba(var(--ink-rgb), 0.2);
+  color: var(--mono-ffffff);
   padding: 0.1em 0.3em;
   border-radius: 2px;
 }
@@ -209,12 +209,12 @@
 .token.prolog,
 .token.doctype,
 .token.cdata {
-  color: #71717a !important;
+  color: var(--mono-71717a) !important;
   font-style: italic;
   text-shadow: none !important;
 }
 .token.punctuation {
-  color: #a1a1aa !important;
+  color: var(--mono-a1a1aa) !important;
   background: transparent !important;
   text-shadow: none !important;
 }

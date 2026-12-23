@@ -1,6 +1,6 @@
 import { cors } from 'hono/cors'
 
-/** The site itself, its Pages previews, and local development. Compares host names, never substrings of the origin. */
+/** The site itself, and local development. Compares host names, never substrings of the origin. */
 export function isAllowedOrigin(origin: string, configuredOrigin?: string): boolean {
   if (!origin) return false
   if (origin === configuredOrigin) return true
@@ -8,7 +8,7 @@ export function isAllowedOrigin(origin: string, configuredOrigin?: string): bool
   try { url = new URL(origin) } catch { return false }
   const host = url.hostname
   if (host === 'localhost' || host === '127.0.0.1') return true
-  return url.protocol === 'https:' && (host.endsWith('.pages.dev') || host.endsWith('.foo.ng'))
+  return false
 }
 
 /**

@@ -22,9 +22,9 @@ export default function ReceiverSession({ state, actions }: { state: ReceiverSta
     return (
       <div className="beam-result is-error" role="alert">
         <TriangleAlert size={32} />
-        <h2>Could not connect</h2>
+        <h2>连接失败</h2>
         <p className="beam-error-text">{state.error}</p>
-        <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> Start over</button>
+        <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> 重新开始</button>
       </div>
     )
   }
@@ -35,13 +35,13 @@ export default function ReceiverSession({ state, actions }: { state: ReceiverSta
       <div className="beam-active" data-receiver-session="ended">
         <div className="beam-result">
           <X size={32} />
-          <h2>{state.endedBy === 'you' ? 'You ended the connection' : `${state.senderName || 'The sender'} ended the connection`}</h2>
+          <h2>{state.endedBy === 'you' ? '你已结束连接' : `${state.senderName || '发送方'} 已结束连接`}</h2>
           {state.error && <p className="beam-error-text">{state.error}</p>}
-          <p className="beam-muted">{done} {done === 1 ? 'file' : 'files'} received</p>
+          <p className="beam-muted">已接收 {done} 个文件</p>
         </div>
         <History items={state.history} />
         <div className="beam-actions">
-          <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> Start over</button>
+          <button type="button" className="btn btn-primary" onClick={actions.onReset}><RotateCcw size={16} /> 重新开始</button>
         </div>
       </div>
     )
@@ -54,11 +54,11 @@ export default function ReceiverSession({ state, actions }: { state: ReceiverSta
       <div className="beam-col">
         <section className="beam-panel beam-session-head">
           {state.senderName
-            ? <p className="beam-who"><Person name={state.myName} you /> connected to <Person name={state.senderName} /></p>
-            : <p className="beam-who">Connecting...</p>}
+            ? <p className="beam-who"><Person name={state.myName} you /> 已连接到 <Person name={state.senderName} /></p>
+            : <p className="beam-who">正在连接…</p>}
           {state.route && <span className="beam-route">{state.route}</span>}
           {phase === 'connecting' && (
-            <p className="beam-status"><span className="beam-dot" /> {state.senderAway ? 'The sender lost their connection and is reconnecting...' : 'Opening a direct connection...'}</p>
+            <p className="beam-status"><span className="beam-dot" /> {state.senderAway ? '发送方已掉线，正在重连…' : '正在建立直连…'}</p>
           )}
           {phase === 'connected' && <AcceptAll state={state} onChange={actions.onAcceptAll} />}
         </section>
@@ -68,20 +68,20 @@ export default function ReceiverSession({ state, actions }: { state: ReceiverSta
             {state.incoming ? <Incoming state={state} actions={actions} /> : (
               <section className="beam-panel">
                 <p className="beam-status" data-testid="beam-waiting">
-                  <span className="beam-dot" /> {state.history.length === 0 ? `Waiting for ${state.senderName || 'the sender'} to send files...` : 'Waiting for more files. You can disconnect any time.'}
+                  <span className="beam-dot" /> {state.history.length === 0 ? `Waiting for ${state.senderName || 'the sender'} to send files...` : '等待更多文件，可随时断开连接。'}
                 </p>
-                {state.senderAway && <p className="beam-muted beam-center">The sender lost their own connection and is reconnecting...</p>}
+                {state.senderAway && <p className="beam-muted beam-center">发送方已掉线，正在重连…</p>}
               </section>
             )}
             {state.history.length > 0 && (
               <section className="beam-panel">
-                <div className="beam-panel-title"><Check size={15} /> Received files <span className="beam-count">{state.history.length}</span></div>
+                <div className="beam-panel-title"><Check size={15} /> 已接收文件 <span className="beam-count">{state.history.length}</span></div>
                 <History items={state.history} />
               </section>
             )}
           </>
         )}
-        {state.incoming && state.incoming.phase !== 'offered' && <p className="beam-hint beam-center">Keep this tab open until the file finishes.</p>}
+        {state.incoming && state.incoming.phase !== 'offered' && <p className="beam-hint beam-center">文件传输完成前请保持此标签页打开。</p>}
       </div>
     </div>
   )
@@ -94,14 +94,14 @@ function AcceptAll({ state, onChange }: { state: ReceiverState; onChange: (on: b
   return (
     <div className="beam-nearby-opt beam-acceptall" data-accept-all={state.acceptAll ? 'on' : 'off'}>
       <label className="beam-switch">
-        <input type="checkbox" role="switch" checked={state.acceptAll} onChange={(e) => onChange(e.target.checked)} aria-label="Accept all files" />
+        <input type="checkbox" role="switch" checked={state.acceptAll} onChange={(e) => onChange(e.target.checked)} aria-label="全部接收" />
         <span className="beam-switch-track" aria-hidden="true"><span className="beam-switch-thumb" /></span>
         <span>
-          <span className="beam-switch-title">Accept all files from {state.senderName || 'this sender'}</span>
+          <span className="beam-switch-title">自动接收来自以下设备的所有文件 {state.senderName || 'this sender'}</span>
           <span className="beam-hint beam-switch-sub">
             {state.acceptAll
-              ? (state.folderName ? `Saving every file into "${state.folderName}". Switch off to be asked each time.` : 'Every file downloads automatically. Switch off to be asked each time.')
-              : (folder ? 'Off: you decide about each file. Turning it on asks for one folder to save everything into.' : 'Off: you decide about each file. Turning it on downloads every file automatically.')}
+              ? (state.folderName ? `Saving every file into "${state.folderName}". Switch off to be asked each time.` : '所有文件将自动下载。关闭后会逐一询问。')
+              : (folder ? '关闭时逐个确认，开启后选择统一保存目录。' : '关闭时逐个确认，开启后自动下载所有文件。')}
           </span>
         </span>
       </label>
@@ -127,36 +127,36 @@ function Incoming({ state, actions }: { state: ReceiverState; actions: ReceiverA
 
       {inc.phase === 'offered' && (
         <div className="beam-offer">
-          <p>{state.senderName || 'The sender'} wants to send you this file.</p>
+          <p>{state.senderName || '发送方'} 想发送此文件给你。</p>
           {tooBig ? (
-            <p className="error-msg">This browser can only receive files up to {formatBytes(MEMORY_LIMIT)}. Open this page in Chrome or Edge to receive it.</p>
+            <p className="error-msg">此浏览器接收上限为 {formatBytes(MEMORY_LIMIT)}。请使用 Chrome 或 Edge 接收。</p>
           ) : (
             <p className="beam-muted">
-              {state.acceptAll ? 'Accepting automatically...' : canStreamToDisk() ? 'You will choose where to save it, then it streams straight to disk.' : 'It will be saved to your downloads when it finishes.'}
+              {state.acceptAll ? '正在自动接收…' : canStreamToDisk() ? '选择保存位置后，文件将直接写入磁盘。' : '完成后会保存到下载目录。'}
             </p>
           )}
           <div className="beam-actions">
-            <button type="button" className="btn btn-primary" onClick={actions.onAccept} disabled={tooBig}><ArrowDownToLine size={16} /> {canStreamToDisk() ? 'Accept and save' : 'Accept and download'}</button>
-            <button type="button" className="btn btn-ghost" onClick={actions.onDecline}>Decline</button>
+            <button type="button" className="btn btn-primary" onClick={actions.onAccept} disabled={tooBig}><ArrowDownToLine size={16} /> {canStreamToDisk() ? '接收并保存' : '接收并下载'}</button>
+            <button type="button" className="btn btn-ghost" onClick={actions.onDecline}>拒绝</button>
           </div>
         </div>
       )}
 
-      {inc.phase === 'starting' && <p className="beam-status"><span className="beam-dot" /> Starting...</p>}
+      {inc.phase === 'starting' && <p className="beam-status"><span className="beam-dot" /> 正在启动…</p>}
 
       {(inc.phase === 'transferring' || inc.phase === 'verifying') && (
         <>
           {inc.resumedFrom > 0 && (
-            <p className="beam-muted beam-center" data-testid="beam-resumed-note"><RotateCcw size={13} /> Continuing from {formatBytes(inc.resumedFrom)} after a dropped connection</p>
+            <p className="beam-muted beam-center" data-testid="beam-resumed-note"><RotateCcw size={13} /> 从此处续传 {formatBytes(inc.resumedFrom)} （断线后）</p>
           )}
           <Progress bytes={inc.bytes} total={inc.size} speed={inc.speed} eta={inc.eta} verifying={inc.phase === 'verifying'} route={null} />
-          <p className="beam-status"><span className="beam-dot" /> {inc.phase === 'verifying' ? 'Saving the file and checking it...' : 'Receiving...'}</p>
+          <p className="beam-status"><span className="beam-dot" /> {inc.phase === 'verifying' ? '正在保存并校验文件…' : '正在接收…'}</p>
         </>
       )}
 
       {inc.phase !== 'offered' && (
         <div className="beam-actions">
-          <button type="button" className="btn btn-ghost" onClick={actions.onCancelFile} data-testid="beam-cancel-file"><X size={15} /> Cancel this file</button>
+          <button type="button" className="btn btn-ghost" onClick={actions.onCancelFile} data-testid="beam-cancel-file"><X size={15} /> 取消此文件</button>
         </div>
       )}
     </div>
@@ -168,18 +168,18 @@ function Incoming({ state, actions }: { state: ReceiverState; actions: ReceiverA
 function History({ items }: { items: ReceivedFile[] }) {
   if (items.length === 0) return null
   return (
-    <ul className="beam-hist" aria-label="Files">
+    <ul className="beam-hist" aria-label="文件">
       {[...items].reverse().map((h, i) => <HistoryRow key={`${h.f}-${i}`} h={h} />)}
     </ul>
   )
 }
 
 function HistoryRow({ h }: { h: ReceivedFile }) {
-  const where = h.savedAs === 'folder' ? 'saved to your folder' : h.savedAs === 'download' ? 'saved to your downloads' : 'saved'
+  const where = h.savedAs === 'folder' ? '已保存到文件夹' : h.savedAs === 'download' ? '已保存到下载目录' : 'saved'
   const text = h.status === 'done'
-    ? `${formatBytes(h.size)} · ${where} · ${formatDuration(h.seconds)} at ${formatBytes(h.avgSpeed)}/s · SHA-256 verified`
-    : h.status === 'declined' ? 'Declined'
-    : (h.error ?? (h.status === 'cancelled' ? 'Cancelled' : 'Failed'))
+    ? `${formatBytes(h.size)} · ${where} · ${formatDuration(h.seconds)} · ${formatBytes(h.avgSpeed)}/s · SHA-256 校验通过`
+    : h.status === 'declined' ? '已拒绝'
+    : (h.error ?? (h.status === 'cancelled' ? '已取消' : '失败'))
   return (
     <li className={`beam-hist-row is-${h.status}`} data-hist-status={h.status} data-hist-file={h.name} data-hist-saved-as={h.savedName}>
       {h.status === 'done' ? <Check size={13} /> : <X size={13} />}
@@ -197,14 +197,14 @@ function Interrupted({ state, actions }: { state: ReceiverState; actions: Receiv
   const pct = p && p.size > 0 ? Math.min(100, (p.saved / p.size) * 100) : 0
   return (
     <div className="beam-active beam-interrupted" role="status" data-testid="beam-interrupted">
-      {state.senderName && <p className="beam-who">Connection to <Person name={state.senderName} /></p>}
+      {state.senderName && <p className="beam-who">连接到 <Person name={state.senderName} /></p>}
       <div className="beam-result is-warn">
         <TriangleAlert size={28} />
-        <h2>Connection lost</h2>
+        <h2>连接已断开</h2>
         <p className="beam-error-text">
           {p
-            ? <>{p.name}: {formatBytes(p.saved)} of {formatBytes(p.size)} ({pct.toFixed(pct < 10 ? 1 : 0)}%) is saved. Reconnect to carry on from there instead of starting again.</>
-            : 'No file was in progress. Reconnect to carry on.'}
+            ? <>{p.name}: {formatBytes(p.saved)} / {formatBytes(p.size)} ({pct.toFixed(pct < 10 ? 1 : 0)}%）已保存，重连即可续传。</>
+            : '没有正在传输的文件，可重新连接。'}
         </p>
       </div>
       {p && <div className="beam-bar" aria-hidden="true"><div className="beam-bar-fill" style={{ width: `${pct}%` }} /></div>}
@@ -212,16 +212,16 @@ function Interrupted({ state, actions }: { state: ReceiverState; actions: Receiv
       <p className="beam-status" data-testid="beam-reconnect-status">
         <span className="beam-dot" />
         {state.needsClick
-          ? 'Press Reconnect to continue. Your browser needs your OK to reopen the saved file.'
+          ? '点击重连继续，请允许浏览器重新打开文件。'
           : state.retryIn !== null
-            ? `Reconnecting automatically in ${state.retryIn}s${state.attempt > 0 ? ` (attempt ${state.attempt + 1})` : ''}...`
-            : state.attempt > 0 ? 'Trying to reconnect...' : 'Waiting to reconnect...'}
+            ? `${state.retryIn} 秒后自动重连${state.attempt > 0 ? `（第 ${state.attempt + 1} 次）` : ''}...`
+            : state.attempt > 0 ? '正在尝试重连…' : '等待重连…'}
       </p>
       <div className="beam-actions">
-        <button type="button" className="btn btn-primary" onClick={actions.onReconnect}><RotateCcw size={16} /> Reconnect</button>
-        <button type="button" className="btn btn-ghost" onClick={actions.onDisconnect} data-testid="beam-disconnect"><FolderOpen size={15} /> End connection</button>
+        <button type="button" className="btn btn-primary" onClick={actions.onReconnect}><RotateCcw size={16} /> 重新连接</button>
+        <button type="button" className="btn btn-ghost" onClick={actions.onDisconnect} data-testid="beam-disconnect"><FolderOpen size={15} /> 结束连接</button>
       </div>
-      <p className="beam-hint beam-center"><ShieldCheck size={12} /> Anything already saved stays where you saved it. Keep the sender&apos;s page open.</p>
+      <p className="beam-hint beam-center"><ShieldCheck size={12} /> 已保存的内容会保留，请让发送方保持分享页面打开。</p>
     </div>
   )
 }

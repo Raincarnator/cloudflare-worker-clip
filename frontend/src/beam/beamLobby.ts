@@ -70,7 +70,7 @@ export class BeamLobbyClient {
     try {
       ws = new WebSocket(lobbyWsUrl(this.role, this.name))
     } catch {
-      this.handlers.onStatus?.('offline', 'Could not reach Clip.')
+      this.handlers.onStatus?.('offline', '无法连接 Clip。')
       return
     }
     this.ws = ws
@@ -89,7 +89,7 @@ export class BeamLobbyClient {
     ws.onclose = () => {
       this.stopPing()
       this.ws = null
-      if (!this.closed) this.handlers.onStatus?.('offline', 'Lost the connection to nearby discovery.')
+      if (!this.closed) this.handlers.onStatus?.('offline', '附近设备发现服务已断开。')
     }
   }
 
@@ -150,7 +150,7 @@ export class BeamLobbyClient {
         h.onInviteClosed?.(String(msg.to), msg.reason === 'left' ? 'left' : msg.reason === 'gone' ? 'gone' : 'declined')
         break
       case 'error':
-        h.onStatus?.('offline', typeof msg.message === 'string' ? msg.message : 'Nearby discovery stopped.')
+        h.onStatus?.('offline', typeof msg.message === 'string' ? msg.message : '已停止发现附近设备。')
         break
     }
   }

@@ -5,15 +5,15 @@ import Logo from './Logo'
 
 export function SeoNav() {
   return (
-    <nav className="lp-nav" aria-label="Main">
+    <nav className="lp-nav" aria-label="主导航">
       <Link to="/about" className="lp-brand"><Logo size="sm" linkable={false} /></Link>
-      <Link to="/">App</Link>
+      <Link to="/">应用</Link>
       <Link to="/beam">Beam</Link>
-      <Link to="/live">Live Pad</Link>
-      <Link to="/guides">Guides</Link>
-      <Link to="/alternatives">Compare</Link>
-      <Link to="/about">About</Link>
-      <Link to="/" className="lp-nav-cta">Open app</Link>
+      <Link to="/live">协作板</Link>
+      <Link to="/guides">指南</Link>
+      <Link to="/alternatives">对比</Link>
+      <Link to="/about">关于</Link>
+      <Link to="/" className="lp-nav-cta">打开应用</Link>
     </nav>
   )
 }
@@ -40,15 +40,15 @@ export function SeoFooter() {
     <footer className="sx-footer">
       <div>
         <Link to="/about" className="lp-brand"><Logo size="sm" linkable={false} /></Link>
-        <span>Temporary text and file sharing.</span>
+        <span>临时分享文本和文件。</span>
       </div>
-      <nav aria-label="Footer">
-        <Link to="/">App</Link>
+      <nav aria-label="页脚">
+        <Link to="/">应用</Link>
         <Link to="/beam">Beam</Link>
-        <Link to="/live">Live Pad</Link>
-        <Link to="/guides">Guides</Link>
-        <Link to="/alternatives">Compare</Link>
-        <Link to="/about">About</Link>
+        <Link to="/live">协作板</Link>
+        <Link to="/guides">指南</Link>
+        <Link to="/alternatives">对比</Link>
+        <Link to="/about">关于</Link>
       </nav>
     </footer>
   )

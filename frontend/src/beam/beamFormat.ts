@@ -36,8 +36,8 @@ export function formatDuration(seconds: number): string {
 
 /** Time left as shown to the user: whole seconds up to a minute, then minutes and seconds. */
 export function formatEta(seconds: number): string {
-  if (!Number.isFinite(seconds)) return 'Calculating...'
-  return `${formatDuration(seconds)} left`
+  if (!Number.isFinite(seconds)) return '正在计算…'
+  return `剩余 ${formatDuration(seconds)}`
 }
 
 const AVATARS = ['🍡', '🧁', '🥟', '🍪', '🍩', '🥐', '🍑', '🍋', '🥭', '🫐', '🍓', '🌸', '🌼', '🍀', '🐣', '🦊']

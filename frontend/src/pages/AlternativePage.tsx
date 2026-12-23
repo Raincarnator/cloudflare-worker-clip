@@ -27,22 +27,22 @@ export default function AlternativePage({ kind }: { kind: AlternativeKind }) {
         <h1>{data.h1}</h1>
         <p>{data.intro}</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/beam" className="lp-btn lp-btn-ghost">Open Clip Beam</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/beam" className="lp-btn lp-btn-ghost">打开 Clip Beam</Link>
         </div>
       </header>
 
       <section className="sx-section" id="compare">
         <div className="sx-head">
-          <span className="sx-eyebrow">Side by side</span>
-          <h2>How they <em>compare</em></h2>
-          <p>Written to be useful rather than flattering: some rows favour Clip, and some favour the other tool.</p>
+          <span className="sx-eyebrow">并排对比</span>
+          <h2>功能 <em>对比</em></h2>
+          <p>各有优势，请按实际需求选择。</p>
         </div>
         <div className="sx-compare-wrap">
           <table className="sx-compare-table">
             <thead>
               <tr>
-                <th>Feature</th>
+                <th>功能</th>
                 <th className="sx-col-clip-head">{data.columns.clip}</th>
                 <th>{data.columns.other}</th>
               </tr>
@@ -59,13 +59,13 @@ export default function AlternativePage({ kind }: { kind: AlternativeKind }) {
           </table>
         </div>
         <p className="alt-crosslink">
-          Also read <Link to={data.crossLink.path}>{data.crossLink.label}</Link> or browse <Link to="/alternatives">all 13 comparisons</Link>.
+          延伸阅读 <Link to={data.crossLink.path}>{data.crossLink.label}</Link> 或浏览 <Link to="/alternatives">全部 13 篇对比</Link>.
         </p>
       </section>
 
       <section className="sx-section sx-section-narrow">
         <div className="sx-head">
-          <span className="sx-eyebrow">Straight answer</span>
+          <span className="sx-eyebrow">简要结论</span>
           <h2>{data.whenOtherTitle}</h2>
         </div>
         <div className="alt-prose">
@@ -79,19 +79,19 @@ export default function AlternativePage({ kind }: { kind: AlternativeKind }) {
 
       <section className="sx-section sx-section-narrow" id="faq">
         <div className="sx-head">
-          <span className="sx-eyebrow">FAQ</span>
-          <h2>Questions, <em>answered.</em></h2>
+          <span className="sx-eyebrow">常见问题</span>
+          <h2>常见问题 <em>解答</em></h2>
         </div>
         <SeoFaq items={data.faq} />
       </section>
 
       <section className="sx-cta">
         <div className="sx-cta-glow" />
-        <h2>Share something in seconds.</h2>
-        <p>No account, no upload queue, no email address.</p>
+        <h2>几秒钟即可分享。</h2>
+        <p>无需账号、排队或邮箱。</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/beam" className="lp-btn lp-btn-ghost">Send with Beam</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/beam" className="lp-btn lp-btn-ghost">使用 Beam 发送</Link>
         </div>
       </section>
 

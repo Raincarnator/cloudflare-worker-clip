@@ -148,7 +148,7 @@ export async function encryptFile(file: File, password: string): Promise<File> {
   })
   const metaBytes = new TextEncoder().encode(metaJson)
   if (metaBytes.length > 65535) {
-    throw new Error('File metadata too long')
+    throw new Error('文件元数据过长')
   }
 
   const totalLength = 4 + 16 + 12 + 2 + metaBytes.length + cipherBuf.byteLength

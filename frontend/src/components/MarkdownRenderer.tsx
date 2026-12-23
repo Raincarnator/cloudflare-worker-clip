@@ -67,7 +67,7 @@ renderer.code = ({ text, lang }: { text: string; lang?: string }) => {
   // The label comes from the paste, so it is text, never markup
   const langLabel = (normalizedLang || 'code').toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-  return `<div class="code-block-container"><div class="code-block-header"><span class="code-block-lang">${langLabel}</span><button type="button" class="code-copy-btn" title="Copy code" aria-label="Copy code"><svg class="code-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="code-copied-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="code-copy-label">Copy</span></button></div><pre class="language-${language}"><code class="language-${language}">${highlighted}</code></pre></div>`
+  return `<div class="code-block-container"><div class="code-block-header"><span class="code-block-lang">${langLabel}</span><button type="button" class="code-copy-btn" title="复制代码" aria-label="复制代码"><svg class="code-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="code-copied-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="code-copy-label">复制</span></button></div><pre class="language-${language}"><code class="language-${language}">${highlighted}</code></pre></div>`
 }
 
 marked.use(
@@ -113,13 +113,13 @@ function copyCodeToClipboard(btn: HTMLButtonElement) {
     const label = btn.querySelector('.code-copy-label')
     const copyIcon = btn.querySelector('.code-copy-icon') as HTMLElement | null
     const copiedIcon = btn.querySelector('.code-copied-icon') as HTMLElement | null
-    if (label) label.textContent = 'Copied!'
+    if (label) label.textContent = '已复制！'
     if (copyIcon) copyIcon.style.display = 'none'
     if (copiedIcon) copiedIcon.style.display = 'inline-block'
 
     setTimeout(() => {
       btn.classList.remove('copied')
-      if (label) label.textContent = 'Copy'
+      if (label) label.textContent = '复制'
       if (copyIcon) copyIcon.style.display = 'inline-block'
       if (copiedIcon) copiedIcon.style.display = 'none'
     }, 2000)
@@ -147,7 +147,7 @@ function fallbackCopy(text: string, cb: () => void) {
     document.execCommand('copy')
     cb()
   } catch (err) {
-    console.error('Fallback copy failed', err)
+    console.error('复制失败', err)
   } finally {
     document.body.removeChild(textarea)
   }

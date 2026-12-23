@@ -10,9 +10,9 @@ import '../styles/alternative.css'
 
 function GuidesHub() {
   useSeo({
-    title: 'File Sharing & Privacy Guides | Clip',
-    description: 'Step-by-step guides to sharing 10 GB–50 GB+ files free without login, phone-to-PC QR sync, AES-256 encryption, and terminal curl file sharing.',
-    canonicalUrl: 'https://clip.foo.ng/guides',
+    title: '文件分享与隐私指南 - Clip',
+    description: '了解如何免登录分享超大文件。',
+    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/guides',
   })
 
   return (
@@ -20,12 +20,12 @@ function GuidesHub() {
       <SeoNav />
 
       <header className="alt-hero">
-        <span className="sx-eyebrow">Guides &amp; workflows</span>
-        <h1>Free File Sharing, P2P &amp; Privacy Guides</h1>
-        <p>Practical guides on sending multi-gigabyte files without cloud caps, sharing notes without logging into shared computers, and encrypting data in your browser.</p>
+        <span className="sx-eyebrow">使用指南</span>
+        <h1>文件分享、点对点传输与隐私指南</h1>
+        <p>了解如何传输大文件、保护隐私并使用 Clip。</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/beam" className="lp-btn lp-btn-ghost">Open Clip Beam</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/beam" className="lp-btn lp-btn-ghost">打开 Clip Beam</Link>
         </div>
       </header>
 
@@ -37,7 +37,7 @@ function GuidesHub() {
               <span className="hub-eyebrow">{g.eyebrow}</span>
               <h2>{g.h1}</h2>
               <p>{g.description}</p>
-              <span className="hub-link">Read guide <ArrowRight size={14} /></span>
+              <span className="hub-link">阅读指南 <ArrowRight size={14} /></span>
             </Link>
           ))}
         </div>
@@ -45,11 +45,11 @@ function GuidesHub() {
 
       <section className="sx-cta">
         <div className="sx-cta-glow" />
-        <h2>Stop emailing yourself files.</h2>
-        <p>Open Clip and have a link in seconds.</p>
+        <h2>不用再给自己发邮件传文件了。</h2>
+        <p>打开 Clip，几秒钟即可获得分享链接。</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/live" className="lp-btn lp-btn-ghost">Start a live pad</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/live" className="lp-btn lp-btn-ghost">开启协作板</Link>
         </div>
       </section>
 
@@ -87,14 +87,14 @@ function SingleGuideView({ guide }: { guide: (typeof GUIDES)[number] }) {
         <p>{guide.intro}</p>
         <div className="lp-actions">
           <Link to={guide.ctaPath} className="lp-btn lp-btn-primary">{guide.ctaLabel} <ArrowRight size={16} /></Link>
-          <Link to="/guides" className="lp-btn lp-btn-ghost">All Guides</Link>
+          <Link to="/guides" className="lp-btn lp-btn-ghost">全部指南</Link>
         </div>
       </header>
 
       <section className="sx-section sx-section-narrow">
         <div className="sx-card guide-highlights">
           <div className="sx-card-glow" />
-          <h2>Key takeaways</h2>
+          <h2>要点</h2>
           <ul>
             {guide.highlights.map((item) => (
               <li key={item}><Check size={15} /> <span>{item}</span></li>
@@ -114,8 +114,8 @@ function SingleGuideView({ guide }: { guide: (typeof GUIDES)[number] }) {
 
       <section className="sx-section sx-section-narrow">
         <div className="sx-head">
-          <span className="sx-eyebrow">Related</span>
-          <h2>Explore <em>next.</em></h2>
+          <span className="sx-eyebrow">相关阅读</span>
+          <h2>继续探索</h2>
         </div>
         <div className="guide-related">
           {guide.related.map((r) => (
@@ -128,19 +128,19 @@ function SingleGuideView({ guide }: { guide: (typeof GUIDES)[number] }) {
 
       <section className="sx-section sx-section-narrow" id="faq">
         <div className="sx-head">
-          <span className="sx-eyebrow">FAQ</span>
-          <h2>Questions, <em>answered.</em></h2>
+          <span className="sx-eyebrow">常见问题</span>
+          <h2>常见问题 <em>解答</em></h2>
         </div>
         <SeoFaq items={guide.faq} />
       </section>
 
       <section className="sx-cta">
         <div className="sx-cta-glow" />
-        <h2>Share something in seconds.</h2>
-        <p>No account, no upload queue, no email address.</p>
+        <h2>几秒钟即可分享。</h2>
+        <p>无需账号、排队或邮箱。</p>
         <div className="lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip <ArrowRight size={16} /></Link>
-          <Link to="/beam" className="lp-btn lp-btn-ghost">Send with Beam</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享 <ArrowRight size={16} /></Link>
+          <Link to="/beam" className="lp-btn lp-btn-ghost">使用 Beam 发送</Link>
         </div>
       </section>
 

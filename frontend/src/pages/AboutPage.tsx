@@ -13,9 +13,9 @@ import '../styles/landing-sections.css'
 
 export default function AboutPage() {
   useSeo({
-    title: 'Clip - Share text and files in seconds',
-    description: 'Temporary text and file sharing with custom links, optional encryption and a real-time live pad. No account needed.',
-    canonicalUrl: 'https://clip.foo.ng/about',
+    title: 'Clip - 快速分享文本和文件',
+    description: '自定义短链接，临时分享文本和文件，支持加密和实时协作。',
+    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/about',
   })
 
   const rootRef = useRef<HTMLDivElement>(null)
@@ -70,38 +70,37 @@ export default function AboutPage() {
     <div className="lp">
       <HeroCubes />
 
-      <nav className="lp-nav" aria-label="Main">
+      <nav className="lp-nav" aria-label="主导航">
         <Link to="/about" className="lp-brand"><Logo size="sm" linkable={false} /></Link>
-        <a href="#film">Film</a>
-        <a href="#features">Features</a>
+        <a href="#film">短片</a>
+        <a href="#features">功能</a>
         <a href="#beam">Beam</a>
-        <a href="#compare">Compare</a>
-        <a href="#faq">FAQ</a>
-        <Link to="/live">Live Pad</Link>
+        <a href="#compare">对比</a>
+        <a href="#faq">常见问题</a>
+        <Link to="/live">协作板</Link>
         <a href="https://github.com/WillyEverGreen/clip" target="_blank" rel="noreferrer">GitHub</a>
-        <Link to="/" className="lp-nav-cta">Open app</Link>
+        <Link to="/" className="lp-nav-cta">打开应用</Link>
       </nav>
 
       <header className="lp-hero">
         <h1 className="lp-reveal">
-          Your text. Your files.
+          文本和文件，
           <br />
-          <span>One instant link.</span>
+          <span>一个链接即可分享</span>
         </h1>
         <p className="lp-reveal">
-          Paste a snippet, drop a file, get a shareable link in seconds. Lock it with a password,
-          set it to expire, or open a live pad and type together in real time.
+          粘贴文字或拖入文件，几秒钟即可生成链接。支持加密、定时删除和多人协作。
         </p>
         <div className="lp-reveal lp-actions">
-          <Link to="/" className="lp-btn lp-btn-primary">Create a clip</Link>
-          <Link to="/live" className="lp-btn lp-btn-ghost">Start a live pad</Link>
+          <Link to="/" className="lp-btn lp-btn-primary">创建分享</Link>
+          <Link to="/live" className="lp-btn lp-btn-ghost">开启协作板</Link>
         </div>
-        <ul className="lp-reveal lp-trust" aria-label="Why people use Clip">
-          <li><Check size={14} /> Free</li>
-          <li><Check size={14} /> No sign-up</li>
-          <li><Check size={14} /> Password lock built in</li>
+        <ul className="lp-reveal lp-trust" aria-label="为什么选择 Clip">
+          <li><Check size={14} /> 免费</li>
+          <li><Check size={14} /> 无需注册</li>
+          <li><Check size={14} /> 支持密码保护</li>
         </ul>
-        <p className="lp-reveal lp-beam-hint">Sending something really big? <Link to="/beam">Beam it browser to browser <ArrowRight size={14} /></Link></p>
+        <p className="lp-reveal lp-beam-hint">想发送超大文件？ <Link to="/beam">试试浏览器直传 <ArrowRight size={14} /></Link></p>
       </header>
     </div>
     <LandingSections />

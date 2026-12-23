@@ -1,3 +1,23 @@
+# Clip 中文版
+
+[打开应用](https://cloudflare-worker-clip.225320299.workers.dev/) · [原项目](https://github.com/WillyEverGreen/clip)
+
+分享文本、代码和附件，使用实时协作板或 Beam 浏览器直传。界面首次打开跟随系统主题，点击太阳或月亮图标切换亮色和暗色，选择会保存在当前浏览器。
+
+## Cloudflare Workers 部署
+
+本分支由一个 Worker 提供网页、API 和 WebSocket 服务。根目录运行 `npm install` 安装依赖并生成上游未公开模块的占位文件，运行 `npm run build` 构建和检查类型，运行 `npm run deploy` 发布。
+
+自行部署到其他账号时，请先在 `worker/wrangler.toml` 替换 Worker 名称、前端来源和专用 KV 命名空间 ID，并同步替换页面和站点地图中的域名。首次部署须通过 Wrangler 为该 Worker 设置随机密钥 `APP_PEPPER`。后续保留同一密钥，否则旧链接的编辑码将无法验证。
+
+常规附件单个不超过 25 MB、合计不超过 50 MB，上传 2 小时后删除。更大的托管文件需要另行[配置私有 B2 存储](docs/LARGE_FILES.md)。Beam 直传无需 B2，受限网络可选配 TURN。原作者的管理后台和 9ai 私有实现未包含在公开仓库中。
+
+---
+
+## 上游项目说明（原文）
+
+以下演示地址、托管方式和部署指令对应上游项目，本分支请使用上面的部署说明。
+
 <div align="center">
 
 <p align="center">

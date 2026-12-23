@@ -120,12 +120,12 @@ const CHECKPOINT_MIN_BYTES = 128 * 1024 * 1024
 const MAX_HISTORY = 200
 
 const MSG = {
-  connectFailed: 'Could not open a direct connection between the two devices. A VPN, Wi-Fi client isolation, firewall, or mobile carrier NAT may be blocking peer-to-peer traffic.',
-  connectFailedNoTurn: 'Could not open a direct connection between the two devices (no relay fallback is enabled on this server). Disable any VPN, ensure both devices are on the same non-isolated Wi-Fi, or check firewall settings.',
-  senderGone: 'The sender is no longer sharing.',
-  serverGone: 'Lost the connection to Clip before the devices could pair. Try again.',
-  corrupt: 'The received file did not match the original (SHA-256 mismatch), so it was discarded. Ask the sender to send it again.',
-  lost: 'The connection to the sender was lost.',
+  connectFailed: '设备无法直连，请检查 VPN、Wi-Fi 隔离、防火墙或运营商网络限制。',
+  connectFailedNoTurn: '设备无法直连，服务器未配置中继。请检查 VPN、防火墙或尝试同一非隔离网络。',
+  senderGone: '发送方已停止分享。',
+  serverGone: '配对前连接已断开，请重试。',
+  corrupt: '文件 SHA-256 校验失败，已丢弃。请让发送方重新发送。',
+  lost: '与发送方的连接已断开。',
 }
 
 function connectFailedMessage(): string {
@@ -239,7 +239,7 @@ export class BeamReceiver {
     this.update({
       phase: 'interrupted', pin: record.pin, myName: record.myName, senderName: record.senderName,
       partial: { name: record.name, size: record.size, saved: record.have },
-      reason: 'Continuing a transfer from earlier.',
+      reason: '正在继续之前的传输。',
     })
     await this.reconnect(true)
   }
@@ -322,7 +322,7 @@ export class BeamReceiver {
     if (x && !x.writer && x.f < 0) return
     if (x) {
       this.sendChannel({ t: 'cancel_file', f: x.f })
-      this.abandonXfer(x, 'cancelled', 'You cancelled this file.')
+      this.abandonXfer(x, 'cancelled', '你已取消此文件。')
     } else if (this.offerPending) {
       this.declineOffer()
     }
@@ -333,7 +333,7 @@ export class BeamReceiver {
     if (this.ended) return
     this.sendChannel({ t: 'bye' })
     // Whatever was half-received (including a part saved for a later reconnect) is given up on
-    this.discardAll('You ended the connection.')
+    this.discardAll('你已结束连接。')
     this.endSession('you')
   }
 
@@ -433,12 +433,12 @@ export class BeamReceiver {
         else this.failLostSender()
         break
       case 'cancel':
-        this.discardAll('The sender ended the connection.')
+        this.discardAll('发送方已结束连接。')
         this.endSession('sender')
         break
       case 'error':
         if (msg.code === 'no_room' || msg.code === 'expired') {
-          if (this.hasConnected) this.failLostSender('The sender is no longer sharing, so the connection cannot continue.')
+          if (this.hasConnected) this.failLostSender('发送方已停止分享，无法继续。')
           else this.fail(errorText(msg.code, msg.message))
         } else {
           this.fail(errorText(msg.code, msg.message))
@@ -454,7 +454,7 @@ export class BeamReceiver {
       this.fail(connectFailedMessage())
       return
     }
-    this.discardAll('The sender stopped sharing.')
+    this.discardAll('发送方停止了分享。')
     this.endSession('sender', message)
   }
 
@@ -584,16 +584,16 @@ export class BeamReceiver {
         })
         break
       case 'cancel_file':
-        if (this.x && this.x.f === msg.f) this.abandonXfer(this.x, 'cancelled', 'The sender cancelled this file.')
+        if (this.x && this.x.f === msg.f) this.abandonXfer(this.x, 'cancelled', '发送方取消了此文件。')
         else if (this.offerPending && this.offerPending.f === msg.f) {
           const o = this.offerPending
           this.offerPending = null
-          this.addHistory({ f: o.f, name: o.name, size: o.size, status: 'cancelled', error: 'The sender withdrew this file.' })
+          this.addHistory({ f: o.f, name: o.name, size: o.size, status: 'cancelled', error: '发送方撤回了此文件。' })
           this.syncIncoming()
         }
         break
       case 'bye':
-        this.discardAll('The sender ended the connection.')
+        this.discardAll('发送方已结束连接。')
         this.endSession('sender')
         break
       default:
@@ -608,7 +608,7 @@ export class BeamReceiver {
     this.heartbeat = setInterval(() => {
       if (this.dc?.readyState !== 'open') return
       if (Date.now() - this.lastHeard > HEARTBEAT_TIMEOUT_MS) {
-        this.connectionLost('The connection went quiet.')
+        this.connectionLost('连接无响应。')
         return
       }
       this.sendChannel({ t: 'ping' })
@@ -633,9 +633,9 @@ export class BeamReceiver {
           local = stats.get(s.localCandidateId)?.candidateType
         }
       })
-      const route = local === 'host' ? 'Direct, same network'
-        : local === 'relay' ? 'Relayed'
-        : local ? 'Direct, over the internet' : null
+      const route = local === 'host' ? '局域网直连'
+        : local === 'relay' ? '中继传输'
+        : local ? '互联网直连' : null
       if (route) this.update({ route })
     }).catch(() => undefined)
   }
@@ -719,7 +719,7 @@ export class BeamReceiver {
       const hasher = await createSHA256()
       if (x.savedHasher) hasher.load(x.savedHasher)
       else hasher.init()
-      if (!x.token) throw new ResumeUnavailableError('There is nothing saved to continue from.')
+      if (!x.token) throw new ResumeUnavailableError('没有可以继续的传输记录。')
       const writer = await reopenWriter(x.token, x.written, x.name, x.type)
       x.hasher = hasher
       x.writer = writer
@@ -777,7 +777,7 @@ export class BeamReceiver {
     if (x.received + chunk.byteLength > x.size) {
       // More than was offered and accepted: never keep writing a sender's extra data to disk
       this.sendChannel({ t: 'cancel_file', f: x.f })
-      this.failFile(x, 'The sender sent more data than the file it offered, so it was discarded.')
+      this.failFile(x, '收到的数据超过文件大小，已丢弃。')
       return
     }
     x.received += chunk.byteLength
@@ -969,11 +969,11 @@ export class BeamReceiver {
     this.clearRetry()
     if (this.disposed || this.state.phase !== 'interrupted' || this.state.needsClick) return
     if (Date.now() - this.interruptedAt > GIVE_UP_MS) {
-      this.update({ retryIn: null, reason: 'Could not reconnect for a while. Press Reconnect to try again, or end the connection.' })
+      this.update({ retryIn: null, reason: '重连超时，请手动重连或结束连接。' })
       return
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      this.update({ retryIn: null, reason: 'You are offline. This will reconnect as soon as the network is back.' })
+      this.update({ retryIn: null, reason: '当前离线，网络恢复后会自动重连。' })
       window.addEventListener('online', this.onOnline, { once: true })
       return
     }
@@ -1133,10 +1133,10 @@ export class BeamReceiver {
 
 function errorText(code: string, fallback: string): string {
   switch (code) {
-    case 'no_room': return 'No transfer is waiting on that PIN. Check the digits with the sender.'
-    case 'room_full': return 'This transfer already has the maximum number of receivers (8).'
-    case 'expired': return 'This Beam timed out after 10 minutes without activity. Start a new one.'
-    case 'sender_away': return 'The sender lost their connection. Ask them to check it, then try again.'
-    default: return fallback || 'Something went wrong.'
+    case 'no_room': return '配对码无效，请与发送方核对。'
+    case 'room_full': return '接收人数已达上限（8 人）。'
+    case 'expired': return '闲置 10 分钟后传输已关闭，请重新发起。'
+    case 'sender_away': return '发送方已掉线，请对方检查网络后重试。'
+    default: return fallback || '操作失败。'
   }
 }

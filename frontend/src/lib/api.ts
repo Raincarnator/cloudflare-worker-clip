@@ -1,13 +1,11 @@
 import { computeAuthHash } from './crypto'
 
-const LIVE_WORKER_URL = 'https://clip-worker.saibalkawade10.workers.dev'
-const isLocal = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-export const BASE = (typeof import.meta !== 'undefined' && (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL) || (isLocal ? '' : LIVE_WORKER_URL)
+export const BASE = (typeof import.meta !== 'undefined' && (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL) || ''
 
 // Public-facing origin used for CLI commands shown to users.
-// Uses the browser's current domain (clip.foo.ng in prod, localhost in dev)
+// Uses the browser's current domain (cloudflare-worker-clip.225320299.workers.dev in prod, localhost in dev)
 // so commands always show the clean public URL, not the internal worker URL.
-const PUBLIC_ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://clip.foo.ng'
+const PUBLIC_ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://cloudflare-worker-clip.225320299.workers.dev'
 
 export interface FileItem {
   id: string
@@ -563,11 +561,11 @@ export function formatLocalDate(timestamp: number): string {
   const d = new Date(timestamp)
   if (isNaN(d.getTime())) return '—'
   const day = d.getDate().toString().padStart(2, '0')
-  const month = d.toLocaleString('en-US', { month: 'short' })
+  const month = d.toLocaleString('zh-CN', { month: 'short' })
   const year = d.getFullYear()
   const hours = d.getHours().toString().padStart(2, '0')
   const minutes = d.getMinutes().toString().padStart(2, '0')
   const tz = getTimeZoneAbbr(d)
 
-  return `${day} ${month} ${year} ${hours}:${minutes} ${tz}`
+  return `${year}年${month}${day}日 ${hours}:${minutes} ${tz}`
 }

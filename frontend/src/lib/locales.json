@@ -2,7 +2,7 @@
   {
     "lang": "es",
     "path": "/es",
-    "canonical": "https://clip.foo.ng/es",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/es",
     "label": "Español",
     "title": "Clip - Compartir Archivos y Texto Gratis Sin Registro",
     "description": "Comparte archivos grandes, código y notas gratis sin cuenta. Enlaces personalizados, cifrado AES-256 en tu navegador, Live Pad y P2P.",
@@ -27,7 +27,7 @@
   {
     "lang": "pt",
     "path": "/pt",
-    "canonical": "https://clip.foo.ng/pt",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/pt",
     "label": "Português",
     "title": "Clip - Compartilhar Arquivos e Texto Grátis Sem Conta",
     "description": "Envie arquivos grandes, códigos e notas grátis sem cadastro. Links curtos, criptografia AES-256 no navegador, Live Pad e P2P.",
@@ -52,7 +52,7 @@
   {
     "lang": "fr",
     "path": "/fr",
-    "canonical": "https://clip.foo.ng/fr",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/fr",
     "label": "Français",
     "title": "Clip - Partage de Fichiers et Texte Gratuit Sans Compte",
     "description": "Partagez fichiers volumineux, code et notes gratuitement sans inscription. Chiffrement AES-256 côté navigateur, Live Pad et P2P.",
@@ -76,7 +76,7 @@
   {
     "lang": "de",
     "path": "/de",
-    "canonical": "https://clip.foo.ng/de",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/de",
     "label": "Deutsch",
     "title": "Clip - Dateien & Text Kostenlos Teilen Ohne Anmeldung",
     "description": "Teile große Dateien, Code und Notizen kostenlos ohne Account. Browser-seitige AES-256-Verschlüsselung, Live Pad & P2P-Transfer.",
@@ -100,7 +100,7 @@
   {
     "lang": "hi",
     "path": "/hi",
-    "canonical": "https://clip.foo.ng/hi",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/hi",
     "label": "हिन्दी",
     "title": "Clip - फ्री फाइल और टेक्स्ट शेयरिंग बिना अकाउंट",
     "description": "बिना साइन-अप के बड़ी फाइलें, कोड और नोट्स फ्री में शेयर करें। ब्राउज़र AES-256 एन्क्रिप्शन, QR Live Pad और P2P ट्रांसफर।",
@@ -124,7 +124,7 @@
   {
     "lang": "id",
     "path": "/id",
-    "canonical": "https://clip.foo.ng/id",
+    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/id",
     "label": "Indonesia",
     "title": "Clip - Berbagi File dan Teks Gratis Tanpa Akun",
     "description": "Kirim file besar, kode, dan catatan gratis tanpa daftar. Enkripsi AES-256 di browser, tautan kustom, Live Pad QR, dan P2P.",

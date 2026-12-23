@@ -189,7 +189,7 @@ export function useLiveSocket(slug: string | undefined, options: LiveSocketOptio
                 break
 
               case 'auth_error':
-                setAuthError(data.message || 'Incorrect password')
+                setAuthError(data.message || '密码错误')
                 setIsAuthenticated(false)
                 currentPasswordRef.current = null
                 if (slug) {
@@ -359,10 +359,10 @@ export function useLiveSocket(slug: string | undefined, options: LiveSocketOptio
               case 'room_closed':
                 destroyedRef.current = true
                 setStatus('disconnected')
-                setRoomClosedMessage(data.message || 'Room has been terminated by administrator.')
+                setRoomClosedMessage(data.message || '管理员已关闭房间。')
                 if (retryTimer) clearTimeout(retryTimer)
                 if (pingTimer) clearInterval(pingTimer)
-                try { ws.close(1000, 'Room terminated') } catch { /* intentionally empty */ }
+                try { ws.close(1000, '房间已关闭') } catch { /* intentionally empty */ }
                 break
 
               case 'pong':
@@ -375,10 +375,10 @@ export function useLiveSocket(slug: string | undefined, options: LiveSocketOptio
 
         ws.onclose = (event: CloseEvent) => {
           if (pingTimer) clearInterval(pingTimer)
-          if (destroyedRef.current || (event && event.code === 1000 && event.reason === 'Room terminated')) {
+          if (destroyedRef.current || (event && event.code === 1000 && event.reason === '房间已关闭')) {
             destroyedRef.current = true
             setStatus('disconnected')
-            setRoomClosedMessage(prev => prev || 'Room has been terminated by administrator.')
+            setRoomClosedMessage(prev => prev || '管理员已关闭房间。')
             return
           }
           otRef.current?.setOnline(false)

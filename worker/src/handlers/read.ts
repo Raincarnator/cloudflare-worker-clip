@@ -187,7 +187,7 @@ export async function handleReadRaw(c: Context<{ Bindings: Env }>) {
           },
         })
       }
-      return c.text(`Error: Incorrect password for encrypted paste /${slug}.\nUsage: curl -sL "https://clip.foo.ng/r/${slug}?pass=<password>"\n`, 401)
+      return c.text(`Error: Incorrect password for encrypted paste /${slug}.\nUsage: curl -sL "${new URL(c.req.url).origin}/r/${slug}?pass=<password>"\n`, 401)
     }
   }
 

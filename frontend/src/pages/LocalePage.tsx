@@ -65,7 +65,7 @@ export default function LocalePage({ lang }: { lang: LocaleCode }) {
 
       <section className="sx-section sx-section-narrow" id="faq">
         <div className="sx-head">
-          <span className="sx-eyebrow">FAQ</span>
+          <span className="sx-eyebrow">常见问题</span>
         </div>
         <SeoFaq items={data.faq} />
       </section>

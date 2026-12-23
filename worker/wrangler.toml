@@ -1,14 +1,14 @@
-name = "clip-worker"
+name = "cloudflare-worker-clip"
+workers_dev = true
 main = "src/index.ts"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-FRONTEND_ORIGIN = "https://clip.foo.ng"
-B2_BUCKET = "clip-foo"
-B2_S3_ENDPOINT = "https://s3.us-east-005.backblazeb2.com"
-B2_REGION = "us-east-005"
-ROUTER_URL = "https://rtkkzz3.abc-tunnel.us/v1"
+FRONTEND_ORIGIN = "https://cloudflare-worker-clip.225320299.workers.dev"
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
 
 # Every 10 minutes: delete large files that have expired
 [triggers]
@@ -16,8 +16,8 @@ crons = ["*/10 * * * *"]
 
 [[kv_namespaces]]
 binding = "PASTE_KV"
-id = "887b8699f2d842278081193bbc0a6645"
-preview_id = "887b8699f2d842278081193bbc0a6645"
+id = "54ed93ea98a0467484905db0d5ba9aca"
+
 
 [[durable_objects.bindings]]
 name       = "CLIP_DO"

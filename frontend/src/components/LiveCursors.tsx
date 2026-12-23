@@ -190,9 +190,9 @@ export function CursorBar({ store }: { store: CursorStore }) {
   const extra = others.length - shown.length
   return (
     <div className="lc-controls">
-      <span className="lc-you" title="This is the name others see next to your cursor">
+      <span className="lc-you" title="其他人会在光标旁看到此名称">
         <i style={{ background: 'var(--text-muted)' }} />
-        You: {me || '…'}
+        你 {me || '…'}
       </span>
       {shown.map(c => (
         <span key={c.id} className="lc-peer">
@@ -200,7 +200,7 @@ export function CursorBar({ store }: { store: CursorStore }) {
           {c.name}
         </span>
       ))}
-      {extra > 0 && <span className="lc-peer">+{extra} more</span>}
+      {extra > 0 && <span className="lc-peer">另有 {extra} 项</span>}
     </div>
   )
 }
