@@ -49,7 +49,7 @@ function UrlMock() {
   return (
     <div className="mock-url">
       <Link2 size={15} />
-      <span className="mock-url-host">cloudflare-worker-clip.225320299.workers.dev/</span>
+      <span className="mock-url-host">cloudflare-worker-clip.aruked.workers.dev/</span>
       <span ref={ref} className="mock-url-slug" />
       <i className="mock-caret" />
       <span className="mock-url-btn"><Copy size={13} /> 复制</span>
@@ -231,7 +231,7 @@ export default function LandingSections() {
             <div className="sx-ico"><Terminal size={18} /></div>
             <h3>支持终端操作</h3>
             <p>一条命令下载文本、文件或整个 ZIP 包。</p>
-            <pre className="mock-term"><code><span className="t-dim">$</span> curl -sL cloudflare-worker-clip.225320299.workers.dev/r/<span className="t-hl">my-notes</span>{'\n'}<span className="t-dim">实验四笔记{'\n'}- 令牌在 24 小时后过期</span></code></pre>
+            <pre className="mock-term"><code><span className="t-dim">$</span> curl -sL cloudflare-worker-clip.aruked.workers.dev/r/<span className="t-hl">my-notes</span>{'\n'}<span className="t-dim">实验四笔记{'\n'}- 令牌在 24 小时后过期</span></code></pre>
           </Spotlight>
         </div>
       </section>

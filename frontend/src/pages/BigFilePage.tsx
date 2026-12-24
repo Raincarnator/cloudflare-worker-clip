@@ -20,7 +20,7 @@ export default function BigFilePage() {
   const [notice, setNotice] = useState('')
   const token = recallBigToken(slug)
 
-  useSeo({ title: '大文件 - Clip', description: '通过 Clip 分享的文件，到期自动删除。', canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/', noindex: true })
+  useSeo({ title: '大文件 - Clip', description: '通过 Clip 分享的文件，到期自动删除。', canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/', noindex: true })
 
   useEffect(() => {
     let alive = true

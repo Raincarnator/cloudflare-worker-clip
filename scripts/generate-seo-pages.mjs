@@ -59,7 +59,7 @@ const navLinks = `
 const coreRoutes = [
   {
     path: 'about',
-    canonical: 'https://cloudflare-worker-clip.225320299.workers.dev/about',
+    canonical: 'https://cloudflare-worker-clip.aruked.workers.dev/about',
     title: 'About Clip - Free File Sharing, Encrypted Pastebin & Features',
     description: 'Learn how Clip gives you instant file sharing with no account, optional browser-side encryption, a collaborative live pad, and peer-to-peer file transfer.',
     keywords: 'about clip, file sharing features, encrypted pastebin, zero-account upload, anonymous share, webrtc file transfer',
@@ -97,7 +97,7 @@ const coreRoutes = [
   },
   {
     path: 'live',
-    canonical: 'https://cloudflare-worker-clip.225320299.workers.dev/live',
+    canonical: 'https://cloudflare-worker-clip.aruked.workers.dev/live',
     title: 'Live Pad - Real-Time Collaborative Notepad & File Sync | Clip',
     description: 'Instant collaborative notepad and live room. Type, edit markdown, and drop files with real-time WebSocket synchronization across all devices.',
     keywords: 'live pad, real-time notepad, collaborative markdown, instant sync, phone pair, live file drop, online collaborative editor',
@@ -124,7 +124,7 @@ const coreRoutes = [
   },
   {
     path: 'beam',
-    canonical: 'https://cloudflare-worker-clip.225320299.workers.dev/beam',
+    canonical: 'https://cloudflare-worker-clip.aruked.workers.dev/beam',
     title: 'Clip Beam - Peer-to-Peer Browser File Transfer',
     description: 'Send large files straight from one browser to another over an encrypted peer-to-peer connection. Nothing is uploaded, no account needed. Free, with resume.',
     keywords: 'p2p file transfer, browser to browser file transfer, send large files free, webrtc file sharing, share files without upload, wetransfer alternative, snapdrop alternative, pairdrop alternative',
@@ -136,19 +136,19 @@ const coreRoutes = [
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         name: 'Clip Beam',
-        url: 'https://cloudflare-worker-clip.225320299.workers.dev/beam',
+        url: 'https://cloudflare-worker-clip.aruked.workers.dev/beam',
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Any modern browser',
         description: 'Send large files from one browser to another over an encrypted peer-to-peer WebRTC connection. Nothing is uploaded and no account is needed.',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        isPartOf: { '@type': 'WebSite', name: 'Clip', url: 'https://cloudflare-worker-clip.225320299.workers.dev/' },
+        isPartOf: { '@type': 'WebSite', name: 'Clip', url: 'https://cloudflare-worker-clip.aruked.workers.dev/' },
       },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Clip', item: 'https://cloudflare-worker-clip.225320299.workers.dev/' },
-          { '@type': 'ListItem', position: 2, name: 'Clip Beam', item: 'https://cloudflare-worker-clip.225320299.workers.dev/beam' },
+          { '@type': 'ListItem', position: 1, name: 'Clip', item: 'https://cloudflare-worker-clip.aruked.workers.dev/' },
+          { '@type': 'ListItem', position: 2, name: 'Clip Beam', item: 'https://cloudflare-worker-clip.aruked.workers.dev/beam' },
         ],
       },
     ],
@@ -172,7 +172,7 @@ const coreRoutes = [
   },
   {
     path: 'alternatives',
-    canonical: 'https://cloudflare-worker-clip.225320299.workers.dev/alternatives',
+    canonical: 'https://cloudflare-worker-clip.aruked.workers.dev/alternatives',
     title: 'Clip Alternatives & Comparisons - Free File & Text Sharing',
     description: 'Compare Clip and Clip Beam against WeTransfer, Snapdrop, PairDrop, Wormhole, Smash, SwissTransfer, Filemail, Rentry, Pastebin, Google Drive & Dropbox.',
     keywords: 'file sharing alternatives, wetransfer alternatives, snapdrop alternatives, pastebin alternatives, rentry alternatives',
@@ -193,7 +193,7 @@ const coreRoutes = [
   },
   {
     path: 'guides',
-    canonical: 'https://cloudflare-worker-clip.225320299.workers.dev/guides',
+    canonical: 'https://cloudflare-worker-clip.aruked.workers.dev/guides',
     title: 'File Sharing & Privacy Guides | Clip',
     description: 'Step-by-step guides to sharing 10 GB–50 GB+ files free without login, phone-to-PC QR sync, AES-256 encryption, and terminal curl file sharing.',
     keywords: 'file sharing guides, send large files free guide, share files without login, encrypted pastebin guide',
@@ -233,8 +233,8 @@ const altRoutes = Object.values(alternatives).map((a) => ({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Clip', item: 'https://cloudflare-worker-clip.225320299.workers.dev/' },
-        { '@type': 'ListItem', position: 2, name: 'Alternatives', item: 'https://cloudflare-worker-clip.225320299.workers.dev/alternatives' },
+        { '@type': 'ListItem', position: 1, name: 'Clip', item: 'https://cloudflare-worker-clip.aruked.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Alternatives', item: 'https://cloudflare-worker-clip.aruked.workers.dev/alternatives' },
         { '@type': 'ListItem', position: 3, name: a.h1, item: a.canonical },
       ],
     },
@@ -293,8 +293,8 @@ const guideRoutes = guides.map((g) => ({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Clip', item: 'https://cloudflare-worker-clip.225320299.workers.dev/' },
-        { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://cloudflare-worker-clip.225320299.workers.dev/guides' },
+        { '@type': 'ListItem', position: 1, name: 'Clip', item: 'https://cloudflare-worker-clip.aruked.workers.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://cloudflare-worker-clip.aruked.workers.dev/guides' },
         { '@type': 'ListItem', position: 3, name: g.h1, item: g.canonical },
       ],
     },
@@ -401,7 +401,7 @@ for (const route of allRoutes) {
 // Generate single-source-of-truth sitemap.xml in both public/ and dist/
 const today = '2026-12-09'
 const sitemapEntries = [
-  { loc: 'https://cloudflare-worker-clip.225320299.workers.dev/', lastmod: today, changefreq: 'daily', priority: '1.0' },
+  { loc: 'https://cloudflare-worker-clip.aruked.workers.dev/', lastmod: today, changefreq: 'daily', priority: '1.0' },
   ...allRoutes.map((r) => ({
     loc: r.canonical,
     lastmod: today,
@@ -443,9 +443,9 @@ const robotsTxt = [
   'Disallow: /b/',
   '',
   '# AI Search & Citation policy: Content-Signal: search=yes, ai-input=yes, ai-train=no',
-  '# See https://cloudflare-worker-clip.225320299.workers.dev/llms.txt for AI assistant context',
+  '# See https://cloudflare-worker-clip.aruked.workers.dev/llms.txt for AI assistant context',
   '',
-  'Sitemap: https://cloudflare-worker-clip.225320299.workers.dev/sitemap.xml',
+  'Sitemap: https://cloudflare-worker-clip.aruked.workers.dev/sitemap.xml',
   '',
 ].join('\n')
 

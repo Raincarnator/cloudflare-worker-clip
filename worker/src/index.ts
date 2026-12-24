@@ -1,3 +1,5 @@
+import { mountTurn } from './handlers/turn'
+export { TurnBudget } from './durable/TurnBudget'
 import { Hono, type Context } from 'hono'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
 import type { Env, FileItem } from './lib/types'
@@ -18,7 +20,7 @@ import { handleReadZip } from './handlers/zip'
 import { getMimeType, validateMime } from './lib/mime'
 import { strToU8 } from 'fflate'
 import { isEncryptedFileBuffer, decryptFileArrayBuffer, isEncrypted, decryptContent } from './lib/crypto'
-import { BEAM_PIN_RE, extractTurnRelays, generateBeamPin, meteredHost } from './lib/beam'
+import { BEAM_PIN_RE, generateBeamPin } from './lib/beam'
 import { lobbyGroupForIp } from './lib/beamLobby'
 import { checkRateLimit, getClientIp, isRateLimited } from './lib/rateLimit'
 import { handleBigStart, handleBigSign, handleBigComplete, handleBigInfo, handleBigDownload, handleBigDelete, sweepBigFiles } from './handlers/big'
@@ -36,7 +38,7 @@ const app = new Hono<{ Bindings: Env }>()
 // ── Global middleware ─────────────────────────────────────────────────────────
 
 app.use('*', securityHeaders())
-app.use('*', (c, next) => strictCors(c.env.FRONTEND_ORIGIN)(c, next))
+app.use('*', (c, next) => strictCors(c.req.header('Origin') === new URL(c.req.url).origin ? new URL(c.req.url).origin : c.env.FRONTEND_ORIGIN)(c, next))
 
 // ── Global Error Handler ──────────────────────────────────────────────────────
 
@@ -113,7 +115,7 @@ app.get('/api/entry/:slug/events', async (c) => {
   )
   const headers = new Headers(res.headers)
   const reqOrigin = c.req.header('Origin') || ''
-  const allowedOrigin = isAllowedOrigin(reqOrigin, c.env.FRONTEND_ORIGIN)
+  const allowedOrigin = reqOrigin === new URL(c.req.url).origin || isAllowedOrigin(reqOrigin, c.env.FRONTEND_ORIGIN)
     ? reqOrigin
     : (c.env.FRONTEND_ORIGIN || '*')
   headers.set('Access-Control-Allow-Origin', allowedOrigin)
@@ -666,52 +668,7 @@ app.get('/api/beam/ws', async (c) => {
   return c.json({ error: 'pin_exhausted' }, 503)
 })
 
-// Clip Beam connection helpers. Always STUN; hands out short-lived relay credentials when either
-// Cloudflare Realtime TURN (`TURN_KEY_ID` + `TURN_API_TOKEN`) or Metered.ca (`METERED_APP` +
-// `METERED_API_KEY`) is configured. Without keys (or on upstream failure) it quietly returns STUN only.
-const STUN_SERVERS = [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }]
-app.get('/api/beam/ice', async (c) => {
-  c.header('Cache-Control', 'no-store')
-  const limit = await checkRateLimit(c.env.PASTE_KV, 'beam:ice', getClientIp(c.req.raw))
-  if (limit.limited) return c.json({ iceServers: STUN_SERVERS, turn: false }, 200)
-
-  const keyId = c.env.TURN_KEY_ID
-  const token = c.env.TURN_API_TOKEN
-  if (keyId && token) {
-    try {
-      const res = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(keyId)}/credentials/generate-ice-servers`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ttl: 4 * 3600 }),
-        signal: AbortSignal.timeout(3000),
-      })
-      if (!res.ok) throw new Error(`turn ${res.status}`)
-      const relays = extractTurnRelays(await res.json())
-      if (relays.length === 0) throw new Error('no turn credentials')
-      return c.json({ iceServers: [...STUN_SERVERS, ...relays], turn: true })
-    } catch (err) {
-      console.error('beam cf turn error:', err)
-    }
-  }
-
-  const mHost = meteredHost(c.env.METERED_APP)
-  const mKey = c.env.METERED_API_KEY
-  if (mHost && mKey) {
-    try {
-      const res = await fetch(`https://${mHost}/api/v1/turn/credentials?apiKey=${encodeURIComponent(mKey)}`, {
-        signal: AbortSignal.timeout(3000),
-      })
-      if (!res.ok) throw new Error(`metered ${res.status}`)
-      const relays = extractTurnRelays(await res.json())
-      if (relays.length === 0) throw new Error('no metered turn credentials')
-      return c.json({ iceServers: [...STUN_SERVERS, ...relays], turn: true })
-    } catch (err) {
-      console.error('beam metered turn error:', err)
-    }
-  }
-
-  return c.json({ iceServers: STUN_SERVERS, turn: false })
-})
+mountTurn(app)
 
 // Clip Beam "nearby": receivers who opt in are listed to senders on the same public IP.
 // IPv6 clients are grouped by /64 so one household is one group.

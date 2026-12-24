@@ -15,7 +15,7 @@ export default function AboutPage() {
   useSeo({
     title: 'Clip - 快速分享文本和文件',
     description: '自定义短链接，临时分享文本和文件，支持加密和实时协作。',
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/about',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/about',
   })
 
   const rootRef = useRef<HTMLDivElement>(null)

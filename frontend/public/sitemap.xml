@@ -1,211 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/about</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/about</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/live</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/live</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/beam</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/beam</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/alternatives</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/alternatives</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/snapdrop-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/snapdrop-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/wetransfer-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/wetransfer-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/rentry-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/rentry-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/pastebin-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/pastebin-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/wormhole-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/wormhole-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/sendanywhere-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/sendanywhere-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/filemail-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/filemail-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/smash-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/smash-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/swisstransfer-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/swisstransfer-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/pixeldrain-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/pixeldrain-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/gofile-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/gofile-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/google-drive-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/google-drive-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/dropbox-alternative</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/dropbox-alternative</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/file-sharing-without-login</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/file-sharing-without-login</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/send-large-files-free</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/send-large-files-free</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/send-10gb-file-free</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/send-10gb-file-free</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/send-50gb-file-free</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/send-50gb-file-free</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/share-text-online</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/share-text-online</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/p2p-file-transfer</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/p2p-file-transfer</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/encrypted-pastebin</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/encrypted-pastebin</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/share-files-phone-to-pc</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/share-files-phone-to-pc</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/send-folders-online</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/send-folders-online</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/guides/cli-file-sharing</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/guides/cli-file-sharing</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/es</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/es</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/pt</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/pt</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/fr</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/fr</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/de</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/de</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/hi</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/hi</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cloudflare-worker-clip.225320299.workers.dev/id</loc>
+    <loc>https://cloudflare-worker-clip.aruked.workers.dev/id</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

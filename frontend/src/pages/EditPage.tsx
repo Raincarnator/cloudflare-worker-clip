@@ -19,7 +19,7 @@ export default function EditPage() {
   useSeo({
     title: slug ? `编辑分享 /${slug} | Clip` : '编辑分享 - Clip',
     description: '使用编辑码管理分享的文本和文件。',
-    canonicalUrl: slug ? `https://cloudflare-worker-clip.225320299.workers.dev/${slug}/edit` : undefined,
+    canonicalUrl: slug ? `https://cloudflare-worker-clip.aruked.workers.dev/${slug}/edit` : undefined,
     noindex: true,
   })
 

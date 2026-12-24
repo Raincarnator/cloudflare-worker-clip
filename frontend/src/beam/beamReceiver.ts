@@ -1,3 +1,4 @@
+import { routeLabel } from './turn'
 /**
  * The receiving side of Clip Beam.
  *
@@ -120,8 +121,8 @@ const CHECKPOINT_MIN_BYTES = 128 * 1024 * 1024
 const MAX_HISTORY = 200
 
 const MSG = {
-  connectFailed: '设备无法直连，请检查 VPN、Wi-Fi 隔离、防火墙或运营商网络限制。',
-  connectFailedNoTurn: '设备无法直连，服务器未配置中继。请检查 VPN、防火墙或尝试同一非隔离网络。',
+  connectFailed: '直连与中继均未成功，请检查 VPN、Wi-Fi 隔离、防火墙或运营商网络限制。',
+  connectFailedNoTurn: '设备无法直连，中继未授权或暂不可用。请检查 VPN、防火墙或尝试同一非隔离网络。',
   senderGone: '发送方已停止分享。',
   serverGone: '配对前连接已断开，请重试。',
   corrupt: '文件 SHA-256 校验失败，已丢弃。请让发送方重新发送。',
@@ -219,7 +220,6 @@ export class BeamReceiver {
 
   join(pin: string, name: string): void {
     this.initialIceFailures = 0
-    void getRtcConfig()
     this.update({ phase: 'connecting', pin, myName: name })
     this.startConnectTimer()
     this.openSocket()
@@ -348,9 +348,9 @@ export class BeamReceiver {
     }
     this.update({ needsClick: false, attempt: this.state.attempt + 1, retryIn: null })
     this.resuming = true
+    this.initialIceFailures = 0
     this.waitingForSender = false
     this.pendingCandidates = []
-    void getRtcConfig(true)
     this.startConnectTimer()
     this.openSocket()
   }
@@ -474,8 +474,9 @@ export class BeamReceiver {
     }
     pc.onconnectionstatechange = () => {
       if (this.pc !== pc) return
+      if (pc.connectionState === 'connected') this.detectRoute()
       if (pc.connectionState !== 'failed') return
-      if (this.hasConnected || this.resuming) {
+      if (this.hasConnected && !this.resuming) {
         this.connectionLost(MSG.lost)
       } else if (this.initialIceFailures === 0) {
         // Let the sender's initial ICE restart try before giving up (bounded by startConnectTimer).
@@ -500,7 +501,12 @@ export class BeamReceiver {
     if (data.sdp) {
       if (data.sdp.type === 'offer') {
         // An ICE restart repairs the path of the connection we already have; anything else starts a new one
-        const pc = data.restart && this.pc && this.dc ? this.pc : await this.newConnection()
+        const pc = data.restart && this.pc ? this.pc : await this.newConnection()
+        if (data.restart && data.fallback) {
+          const config = await getRtcConfig(true)
+          if (this.pc !== pc || this.isFinished()) return
+          pc.setConfiguration(config)
+        }
         await pc.setRemoteDescription(data.sdp)
         const queued = this.pendingCandidates
         this.pendingCandidates = []
@@ -622,20 +628,10 @@ export class BeamReceiver {
 
   /** "Direct, same network" vs "Direct, over the internet", from the pair ICE settled on. */
   private detectRoute(): void {
-    this.pc?.getStats().then((stats) => {
-      let pairId: string | undefined
-      stats.forEach((s) => {
-        if (s.type === 'transport' && s.selectedCandidatePairId) pairId = s.selectedCandidatePairId
-      })
-      let local: string | undefined
-      stats.forEach((s) => {
-        if (s.type === 'candidate-pair' && (s.id === pairId || (!pairId && s.nominated && s.state === 'succeeded'))) {
-          local = stats.get(s.localCandidateId)?.candidateType
-        }
-      })
-      const route = local === 'host' ? '局域网直连'
-        : local === 'relay' ? '中继传输'
-        : local ? '互联网直连' : null
+    const pc = this.pc
+    pc?.getStats().then(stats => {
+      if (this.pc !== pc) return
+      const route = routeLabel(stats)
       if (route) this.update({ route })
     }).catch(() => undefined)
   }

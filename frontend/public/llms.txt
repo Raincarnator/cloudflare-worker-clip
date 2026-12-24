@@ -1,4 +1,4 @@
-# Clip (cloudflare-worker-clip.225320299.workers.dev)
+# Clip (cloudflare-worker-clip.aruked.workers.dev)
 
 > Free file and text sharing with no account. Short links, optional password encryption in the browser, a real-time shared notepad, and peer-to-peer large file transfer between browsers.
 
@@ -6,7 +6,7 @@ Clip is for developers, students and anyone who needs to move code, text, docume
 
 ## What Clip does
 
-### 1. Clip Beam: browser to browser file transfer - https://cloudflare-worker-clip.225320299.workers.dev/beam
+### 1. Clip Beam: browser to browser file transfer - https://cloudflare-worker-clip.aruked.workers.dev/beam
 - Sends files directly from one browser to another over an encrypted WebRTC connection. Nothing is uploaded to or stored on a server.
 - Pair with a 6-digit PIN or a link, or pick people nearby on the same network from the radar.
 - Send to several receivers at once, keep adding files while connected, receivers accept each file or accept all.
@@ -14,21 +14,21 @@ Clip is for developers, students and anyone who needs to move code, text, docume
 - Shows live speed and time left, checks every file with SHA-256, and resumes after a dropped connection (full resume where the browser can save to disk).
 - Both people need to keep their tabs open until the transfer finishes.
 
-### 2. Text and file sharing (encrypted pastebin) - https://cloudflare-worker-clip.225320299.workers.dev/
+### 2. Text and file sharing (encrypted pastebin) - https://cloudflare-worker-clip.aruked.workers.dev/
 - No account. Paste text or drop files and get a short link, with custom slugs, secret edit codes and expiry from 1 hour to permanent.
 - Optional password: text and files are encrypted in the browser with AES-256-GCM (PBKDF2 key derivation) before upload, so the server only holds ciphertext. Without a password, shares are stored as plain content.
 - Many files on one link, on a custom URL if you like. Files are deleted 2 hours after upload; the link's owner can add or remove files later with the edit code. Use Clip Beam for very large files.
 - Preview ZIP contents in the browser, paste screenshots from the clipboard, markdown with syntax highlighting.
 
-### 3. Live Pad (real-time shared notepad) - https://cloudflare-worker-clip.225320299.workers.dev/live
+### 3. Live Pad (real-time shared notepad) - https://cloudflare-worker-clip.aruked.workers.dev/live
 - Several devices edit the same pad at once, powered by Cloudflare Durable Objects and operational transformation.
 - Scan the Phone Pair QR code to move text and photos between phone and computer.
 - Live markdown preview with math and code highlighting.
 
 ### 4. Command line
-- Plain text: `curl -sL cloudflare-worker-clip.225320299.workers.dev/r/<slug>`
-- Files: `curl -sL cloudflare-worker-clip.225320299.workers.dev/f/<slug>`
-- ZIP bundles: `curl -sL cloudflare-worker-clip.225320299.workers.dev/z/<slug>`
+- Plain text: `curl -sL cloudflare-worker-clip.aruked.workers.dev/r/<slug>`
+- Files: `curl -sL cloudflare-worker-clip.aruked.workers.dev/f/<slug>`
+- ZIP bundles: `curl -sL cloudflare-worker-clip.aruked.workers.dev/z/<slug>`
 
 ## How Clip compares
 
@@ -39,11 +39,11 @@ Clip is for developers, students and anyone who needs to move code, text, docume
 
 ## Pages
 
-- https://cloudflare-worker-clip.225320299.workers.dev/ : create a share
-- https://cloudflare-worker-clip.225320299.workers.dev/beam : Clip Beam
-- https://cloudflare-worker-clip.225320299.workers.dev/live : Live Pad
-- https://cloudflare-worker-clip.225320299.workers.dev/about : overview
-- https://cloudflare-worker-clip.225320299.workers.dev/guides : file sharing, 10GB-50GB P2P, encryption & cross-device guides
-- https://cloudflare-worker-clip.225320299.workers.dev/alternatives : all 13 competitor comparisons (WeTransfer, Snapdrop, PairDrop, Wormhole, Smash, SwissTransfer, SendAnywhere, Filemail, Rentry, Pastebin, Pixeldrain, GoFile, Google Drive, Dropbox)
+- https://cloudflare-worker-clip.aruked.workers.dev/ : create a share
+- https://cloudflare-worker-clip.aruked.workers.dev/beam : Clip Beam
+- https://cloudflare-worker-clip.aruked.workers.dev/live : Live Pad
+- https://cloudflare-worker-clip.aruked.workers.dev/about : overview
+- https://cloudflare-worker-clip.aruked.workers.dev/guides : file sharing, 10GB-50GB P2P, encryption & cross-device guides
+- https://cloudflare-worker-clip.aruked.workers.dev/alternatives : all 13 competitor comparisons (WeTransfer, Snapdrop, PairDrop, Wormhole, Smash, SwissTransfer, SendAnywhere, Filemail, Rentry, Pastebin, Pixeldrain, GoFile, Google Drive, Dropbox)
 - YouTube Demo: https://www.youtube.com/watch?v=J2LC1IaEDKg
 - Source: https://github.com/WillyEverGreen/clip

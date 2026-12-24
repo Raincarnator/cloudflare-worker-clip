@@ -15,6 +15,7 @@ import type { SenderState } from './beamSender'
 import type { ReceiverState } from './beamReceiver'
 import SenderSession from './SenderSession'
 import ReceiverSession from './ReceiverSession'
+import TurnPanel from './TurnPanel'
 import './beam.css'
 
 const IN_FLIGHT = ['offered', 'transferring', 'verifying']
@@ -47,7 +48,7 @@ export default function BeamPage() {
   useSeo({
     title: 'Clip Beam - 浏览器之间直传大文件',
     description: '加密点对点传输，无需上传到服务器或注册账号。',
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/beam',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/beam',
   })
 
   const beam = useBeam()
@@ -92,6 +93,7 @@ export default function BeamPage() {
           <span className="beam-pill"><Radio size={13} /> Beam</span>
         </div>
         <div className="beam-topbar-right">
+          <TurnPanel />
           {role === 'sender' && sender.phase !== 'connecting' && (
             <span className="beam-chip" data-testid="beam-chip" title="当前连接人数">
               <span className={`beam-chip-dot${live > 0 ? ' is-on' : ''}`} /> 已连接 {live} 人

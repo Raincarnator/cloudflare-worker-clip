@@ -6,6 +6,11 @@ import type { AnalyticsStore, AnalyticsEvent, AnalyticsSummary } from '../durabl
 export type { AnalyticsEvent, AnalyticsSummary }
 
 export interface Env {
+  TURN_BUDGET: DurableObjectNamespace<import('../durable/TurnBudget').TurnBudget>
+  TURN_ENABLED?: string
+  TURN_ANALYTICS_TOKEN?: string
+  TURN_ACCOUNT_ID?: string
+  TURN_ACCESS_CODE?: string
   PASTE_KV: KVNamespace
   CLIP_DO: DurableObjectNamespace  // ClipRoom — SSE fan-out per slug
   BEAM_DO: DurableObjectNamespace  // BeamRoom — Clip Beam WebRTC signalling per PIN

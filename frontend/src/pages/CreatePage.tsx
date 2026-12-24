@@ -27,7 +27,7 @@ export default function CreatePage() {
   useSeo({
     title: 'Clip - 免费分享文件和文本',
     description: '快速分享文本、代码、Markdown 和文件，支持自定义链接、加密和实时协作。',
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/',
   })
 
   const [mode,          setMode]          = useState<Mode>('text')

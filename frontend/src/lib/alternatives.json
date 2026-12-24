@@ -1,7 +1,7 @@
 {
   "snapdrop": {
     "path": "/snapdrop-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/snapdrop-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/snapdrop-alternative",
     "seoTitle": "Clip Beam 与 Snapdrop / PairDrop 对比",
     "description": "从局域网发现与跨网配对的角度，比较两种分享方式。两台设备就在同一 Wi-Fi 下，希望直接点击自动出现的设备。这种情况下可以考虑 Snapdrop / PairDrop。",
     "keywords": "snapdrop alternative, pairdrop alternative, p2p file transfer, browser to browser file transfer, send files without uploading, local file sharing",
@@ -80,7 +80,7 @@
   },
   "wetransfer": {
     "path": "/wetransfer-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/wetransfer-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/wetransfer-alternative",
     "seoTitle": "Clip 与 WeTransfer 对比",
     "description": "从临时链接与离线接收的角度，比较两种分享方式。接收方稍后才上线，需要通过托管链接下载较大的文件。这种情况下可以考虑 WeTransfer。",
     "keywords": "wetransfer alternative, send large files free, transfer files without uploading, wetransfer 2gb limit alternative, free file transfer no account",
@@ -159,7 +159,7 @@
   },
   "rentry": {
     "path": "/rentry-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/rentry-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/rentry-alternative",
     "seoTitle": "Clip 与 Rentry 对比",
     "description": "从Markdown 发布与附件的角度，比较两种分享方式。主要发布格式化 Markdown 页面，图片已由其他服务托管。这种情况下可以考虑 Rentry。",
     "keywords": "rentry alternative, rentry co alternative, markdown pastebin, encrypted pastebin, anonymous pastebin, share markdown online, rentry edit code",
@@ -238,7 +238,7 @@
   },
   "pastebin": {
     "path": "/pastebin-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/pastebin-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/pastebin-alternative",
     "seoTitle": "Clip 与 Pastebin.com 对比",
     "description": "从代码分享与访问控制的角度，比较两种分享方式。需要在已有的代码分享社区发布、归档和查找公开内容。这种情况下可以考虑 Pastebin.com。",
     "keywords": "pastebin alternative, free pastebin, encrypted pastebin, anonymous code sharing, pastebin no account, hastebin alternative, ghostbin alternative",
@@ -322,7 +322,7 @@
   },
   "wormhole": {
     "path": "/wormhole-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/wormhole-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/wormhole-alternative",
     "seoTitle": "Clip Beam 与 Wormhole 对比",
     "description": "从云端暂存与直传的角度，比较两种分享方式。希望对方通过下载链接接收文件，并需要临时云端存储。这种情况下可以考虑 Wormhole。",
     "keywords": "wormhole alternative, wormhole app alternative, end to end encrypted file transfer, p2p file transfer, send large files browser to browser, webrtc file sharing",
@@ -396,7 +396,7 @@
   },
   "sendanywhere": {
     "path": "/sendanywhere-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/sendanywhere-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/sendanywhere-alternative",
     "seoTitle": "Clip Beam 与 Send Anywhere 对比",
     "description": "从六位配对码与多设备接收的角度，比较两种分享方式。双方已经安装并习惯使用原生客户端。这种情况下可以考虑 Send Anywhere。",
     "keywords": "send anywhere alternative, sendanywhere web alternative, 6 digit key file transfer, browser p2p file sharing, no app file transfer",
@@ -465,7 +465,7 @@
   },
   "filemail": {
     "path": "/filemail-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/filemail-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/filemail-alternative",
     "seoTitle": "Clip 与 Filemail 对比",
     "description": "从邮件发送与大文件直传的角度，比较两种分享方式。接收方需要邮件通知，或团队已有品牌域名和付费方案。这种情况下可以考虑 Filemail。",
     "keywords": "filemail alternative, send files larger than 5gb free, free file transfer no email, webrtc large file sharing",
@@ -529,7 +529,7 @@
   },
   "smash": {
     "path": "/smash-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/smash-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/smash-alternative",
     "seoTitle": "Clip 与 Smash (FromSmash) 对比",
     "description": "从上传优先级与直传速度的角度，比较两种分享方式。需要通过托管链接异步发送文件或使用团队订阅。这种情况下可以考虑 Smash (FromSmash)。",
     "keywords": "smash alternative, fromsmash alternative, send large files without upload wait, free file sharing online",
@@ -593,7 +593,7 @@
   },
   "swisstransfer": {
     "path": "/swisstransfer-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/swisstransfer-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/swisstransfer-alternative",
     "seoTitle": "Clip 与 SwissTransfer 对比",
     "description": "从云端容量与文件留存的角度，比较两种分享方式。双方无法同时在线，需要托管大型文件供稍后下载。这种情况下可以考虑 SwissTransfer。",
     "keywords": "swisstransfer alternative, infomaniak swisstransfer vs clip, encrypted file sharing free, 50gb file transfer",
@@ -657,7 +657,7 @@
   },
   "pixeldrain": {
     "path": "/pixeldrain-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/pixeldrain-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/pixeldrain-alternative",
     "seoTitle": "Clip 与 Pixeldrain 对比",
     "description": "从下载流量与文件托管的角度，比较两种分享方式。需要持久的文件托管和下载页面。这种情况下可以考虑 Pixeldrain。",
     "keywords": "pixeldrain alternative, pixeldrain speed limit alternative, fast free file sharing no throttle, encrypted file share",
@@ -716,7 +716,7 @@
   },
   "gofile": {
     "path": "/gofile-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/gofile-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/gofile-alternative",
     "seoTitle": "Clip 与 GoFile 对比",
     "description": "从文件夹托管与隐私的角度，比较两种分享方式。需要云端文件夹管理，或接收方无法与发送方同时在线。这种情况下可以考虑 GoFile。",
     "keywords": "gofile alternative, gofile io alternative no ads, private file sharing, anonymous encrypted file upload",
@@ -775,7 +775,7 @@
   },
   "google-drive": {
     "path": "/google-drive-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/google-drive-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/google-drive-alternative",
     "seoTitle": "Clip 与 Google Drive 对比",
     "description": "从共享电脑与长期协作的角度，比较两种分享方式。需要长期保存资料、管理成员权限，或使用 Google 文档共同编辑。这种情况下可以考虑 Google Drive。",
     "keywords": "google drive alternative no login, share files without google account, transfer files shared computer, quick file share",
@@ -834,7 +834,7 @@
   },
   "dropbox": {
     "path": "/dropbox-alternative",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/dropbox-alternative",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/dropbox-alternative",
     "seoTitle": "Clip 与 Dropbox 对比",
     "description": "从文件同步与临时分享的角度，比较两种分享方式。需要长期同步文件夹、保留历史版本或管理团队空间。这种情况下可以考虑 Dropbox。",
     "keywords": "dropbox alternative free, share files without dropbox account, dropbox 2gb limit alternative, instant file link",

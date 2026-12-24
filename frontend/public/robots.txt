@@ -15,6 +15,6 @@ Disallow: /f/
 Disallow: /b/
 
 # AI Search & Citation policy: Content-Signal: search=yes, ai-input=yes, ai-train=no
-# See https://cloudflare-worker-clip.225320299.workers.dev/llms.txt for AI assistant context
+# See https://cloudflare-worker-clip.aruked.workers.dev/llms.txt for AI assistant context
 
-Sitemap: https://cloudflare-worker-clip.225320299.workers.dev/sitemap.xml
+Sitemap: https://cloudflare-worker-clip.aruked.workers.dev/sitemap.xml

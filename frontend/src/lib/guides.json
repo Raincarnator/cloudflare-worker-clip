@@ -1,7 +1,7 @@
 [
   {
     "slug": "file-sharing-without-login",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/file-sharing-without-login",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/file-sharing-without-login",
     "title": "公共电脑上如何免登录分享文件 - Clip",
     "description": "在图书馆、机房或打印店临时传文件，无需在共用设备上登录个人网盘。",
     "keywords": "file sharing online without login, free file sharing no registration, share files without sign up, anonymous file sharing",
@@ -55,7 +55,7 @@
   },
   {
     "slug": "send-large-files-free",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-large-files-free",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/send-large-files-free",
     "title": "如何免费发送大文件 - Clip",
     "description": "两台设备同时在线时，可用 Beam 直接传输，省去先上传再下载的等待。",
     "keywords": "send large files free, send large files online, free large file transfer, send files over 2gb free, send big files with link",
@@ -109,7 +109,7 @@
   },
   {
     "slug": "send-10gb-file-free",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-10gb-file-free",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/send-10gb-file-free",
     "title": "怎样发送 10 GB 的文件 - Clip",
     "description": "视频素材或磁盘镜像通常超过浏览器内存上限，接收时建议使用支持直接写入磁盘的浏览器。",
     "keywords": "send 10gb file free, how to send 10gb file online, transfer 10gb file without account, send large video 10gb",
@@ -163,7 +163,7 @@
   },
   {
     "slug": "send-50gb-file-free",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-50gb-file-free",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/send-50gb-file-free",
     "title": "如何直传 50 GB 以上的文件 - Clip",
     "description": "长时间传输前，优先选择稳定网络、充足电源和可直接写入的磁盘。",
     "keywords": "send 50gb file free, send 20gb file free, transfer huge files online free, unlimited browser file transfer",
@@ -217,7 +217,7 @@
   },
   {
     "slug": "share-text-online",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/share-text-online",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/share-text-online",
     "title": "如何分享文本、代码和 Markdown - Clip",
     "description": "通过一个短链接发送笔记、代码片段或数学公式，接收方可以直接阅读或复制。",
     "keywords": "share text online, share text online with link, share text online live, share text online without login, online notepad link",
@@ -271,7 +271,7 @@
   },
   {
     "slug": "p2p-file-transfer",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/p2p-file-transfer",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/p2p-file-transfer",
     "title": "浏览器之间如何点对点传文件 - Clip",
     "description": "Beam 使用 WebRTC 建立连接，支持跨网络配对和同一局域网内的设备发现。",
     "keywords": "p2p file transfer, browser to browser file transfer, webrtc file transfer online, direct p2p file sharing",
@@ -325,7 +325,7 @@
   },
   {
     "slug": "encrypted-pastebin",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/encrypted-pastebin",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/encrypted-pastebin",
     "title": "如何创建加密的文本分享 - Clip",
     "description": "使用独立的查看密码和编辑码，分别控制内容访问和后续修改。",
     "keywords": "encrypted pastebin, zero knowledge pastebin, aes 256 pastebin, password protected file sharing, private text share",
@@ -379,7 +379,7 @@
   },
   {
     "slug": "share-files-phone-to-pc",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/share-files-phone-to-pc",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/share-files-phone-to-pc",
     "title": "如何在手机和电脑间互传文件 - Clip",
     "description": "用协作板二维码连接两台设备，随时传递照片、链接和文字。",
     "keywords": "share files phone to pc without cable, transfer text phone to pc qr code, send files android to mac browser, airdrop alternative windows",
@@ -433,7 +433,7 @@
   },
   {
     "slug": "send-folders-online",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/send-folders-online",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/send-folders-online",
     "title": "如何分享文件夹和多个文件 - Clip",
     "description": "将多个文件放进同一链接，或通过协作板发送整个文件夹。",
     "keywords": "send folders online free, share folder online without login, upload folder get link, zip and share folder online",
@@ -487,7 +487,7 @@
   },
   {
     "slug": "cli-file-sharing",
-    "canonical": "https://cloudflare-worker-clip.225320299.workers.dev/guides/cli-file-sharing",
+    "canonical": "https://cloudflare-worker-clip.aruked.workers.dev/guides/cli-file-sharing",
     "title": "使用 curl 分享和下载内容 - Clip",
     "description": "从分享页复制适用于 Windows、Linux 或 macOS 的命令，在终端中直接下载。",
     "keywords": "curl pastebin, cli file sharing, download file curl terminal, terminal text sharing linux mac windows",
@@ -502,13 +502,13 @@
       {
         "heading": "读取文本和文件",
         "paragraphs": [
-          "打开「命令行」，选择操作系统。用 curl -sL https://cloudflare-worker-clip.225320299.workers.dev/r/my-notes 读取文本，将 my-notes 换成实际路径。"
+          "打开「命令行」，选择操作系统。用 curl -sL https://cloudflare-worker-clip.aruked.workers.dev/r/my-notes 读取文本，将 my-notes 换成实际路径。"
         ]
       },
       {
         "heading": "下载完整压缩包",
         "paragraphs": [
-          "使用 curl -fLO https://cloudflare-worker-clip.225320299.workers.dev/z/my-notes.zip 下载文本和附件。加密分享优先在浏览器内解密，以免密码进入历史记录。"
+          "使用 curl -fLO https://cloudflare-worker-clip.aruked.workers.dev/z/my-notes.zip 下载文本和附件。加密分享优先在浏览器内解密，以免密码进入历史记录。"
         ]
       }
     ],

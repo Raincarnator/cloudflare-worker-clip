@@ -2,6 +2,7 @@
  * Clip Beam wire protocol: signalling messages (WebSocket via the BeamRoom Durable Object)
  * and transfer messages (RTCDataChannel, browser to browser).
  */
+import { turnRequest } from './turn'
 import { BASE } from '../lib/api'
 
 const STUN_ONLY: RTCConfiguration = {
@@ -13,46 +14,17 @@ const STUN_ONLY: RTCConfiguration = {
   iceCandidatePoolSize: 2,
 }
 
-let cachedConfig: { at: number; config: RTCConfiguration; turn: boolean } | null = null
-const TURN_CACHE_TTL_MS = 10 * 60_000
-const STUN_CACHE_TTL_MS = 30_000
+let configured = false
+export function hasTurnRelayConfigured() { return configured }
 
-function hasTurnEntry(servers: RTCIceServer[]): boolean {
-  return servers.some((s) => {
-    const urls = Array.isArray(s.urls) ? s.urls : [s.urls]
-    return urls.some((u) => typeof u === 'string' && (u.startsWith('turn:') || u.startsWith('turns:')))
-  })
-}
-
-export function hasTurnRelayConfigured(): boolean {
-  return cachedConfig?.turn ?? false
-}
-
-/**
- * The ICE servers to use: STUN always, plus TURN relay credentials when the server has them (so two devices
- * behind strict NATs or networks blocking mDNS can still connect). Fetched with a short timeout and cached;
- * any failure falls back to STUN only, so connecting never waits on or breaks because of this.
- */
-export async function getRtcConfig(forceRefresh = false): Promise<RTCConfiguration> {
-  if (!forceRefresh && cachedConfig) {
-    const ttl = cachedConfig.turn ? TURN_CACHE_TTL_MS : STUN_CACHE_TTL_MS
-    if (Date.now() - cachedConfig.at < ttl) return cachedConfig.config
-  }
-  try {
-    const res = await fetch(`${BASE}/api/beam/ice`, { signal: AbortSignal.timeout(3000), cache: 'no-store' })
-    if (!res.ok) throw new Error(String(res.status))
-    const json = await res.json() as { iceServers?: RTCIceServer[]; turn?: boolean }
-    if (!Array.isArray(json.iceServers) || json.iceServers.length === 0) throw new Error('empty')
-    const turn = json.turn === true || hasTurnEntry(json.iceServers)
-    cachedConfig = {
-      at: Date.now(),
-      config: { iceServers: json.iceServers, iceCandidatePoolSize: 2 },
-      turn,
-    }
-    return cachedConfig.config
-  } catch {
-    return STUN_ONLY
-  }
+// Every new peer starts with STUN only, even if a different peer already needed TURN.
+// Keep the candidate pool size unchanged across setConfiguration calls.
+export async function getRtcConfig(fallback = false): Promise<RTCConfiguration> {
+  if (!fallback) return STUN_ONLY
+  const { iceServers, turn, ...status } = await turnRequest('issue')
+  window.dispatchEvent(new CustomEvent('clip-turn', { detail: status }))
+  configured = !!(turn && iceServers?.length)
+  return configured ? { iceServers, iceCandidatePoolSize: 2 } : STUN_ONLY
 }
 
 /** Largest DataChannel message we send; capped further by what the peer advertises. */
@@ -66,7 +38,7 @@ export const FLOW_WINDOW = 32 * 1024 * 1024
 /** The receiver writes to disk in batches of about this size and acks after each one. */
 export const WRITE_BATCH = 4 * 1024 * 1024
 /** How long the browsers get to open a direct connection after the receiver accepts. */
-export const CONNECT_TIMEOUT_MS = 30_000
+export const CONNECT_TIMEOUT_MS = 45_000
 /** Keeps the signalling room alive (it closes after 10 idle minutes). */
 export const PING_MS = 25_000
 /** How often each side pings over the direct connection, and how long silence is tolerated. */
@@ -84,6 +56,7 @@ export interface SignalData {
   candidate?: RTCIceCandidateInit
   /** The sender is repairing the path of the existing connection (ICE restart), not starting a new one */
   restart?: boolean
+  fallback?: boolean
 }
 
 /**

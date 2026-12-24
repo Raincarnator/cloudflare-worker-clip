@@ -12,7 +12,7 @@ function GuidesHub() {
   useSeo({
     title: '文件分享与隐私指南 - Clip',
     description: '了解如何免登录分享超大文件。',
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/guides',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/guides',
   })
 
   return (

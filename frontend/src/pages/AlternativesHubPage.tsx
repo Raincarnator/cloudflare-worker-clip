@@ -13,7 +13,7 @@ export default function AlternativesHubPage() {
   useSeo({
     title: 'Clip 与同类工具对比',
     description: '对比 Clip、Clip Beam 和其他文件分享工具。',
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/alternatives',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/alternatives',
   })
 
   return (

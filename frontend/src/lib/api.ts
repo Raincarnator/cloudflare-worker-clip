@@ -3,9 +3,9 @@ import { computeAuthHash } from './crypto'
 export const BASE = (typeof import.meta !== 'undefined' && (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL) || ''
 
 // Public-facing origin used for CLI commands shown to users.
-// Uses the browser's current domain (cloudflare-worker-clip.225320299.workers.dev in prod, localhost in dev)
+// Uses the browser's current domain (cloudflare-worker-clip.aruked.workers.dev in prod, localhost in dev)
 // so commands always show the clean public URL, not the internal worker URL.
-const PUBLIC_ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://cloudflare-worker-clip.225320299.workers.dev'
+const PUBLIC_ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://cloudflare-worker-clip.aruked.workers.dev'
 
 export interface FileItem {
   id: string

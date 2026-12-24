@@ -1,6 +1,6 @@
 # Clip 中文版
 
-[打开应用](https://cloudflare-worker-clip.225320299.workers.dev/) · [原项目](https://github.com/WillyEverGreen/clip)
+[打开应用](https://cloudflare-worker-clip.aruked.workers.dev/) · [原项目](https://github.com/WillyEverGreen/clip)
 
 分享文本、代码和附件，使用实时协作板或 Beam 浏览器直传。界面首次打开跟随系统主题，点击太阳或月亮图标切换亮色和暗色，选择会保存在当前浏览器。
 
@@ -13,6 +13,19 @@
 常规附件单个不超过 25 MB、合计不超过 50 MB，上传 2 小时后删除。更大的托管文件需要另行[配置私有 B2 存储](docs/LARGE_FILES.md)。Beam 直传无需 B2，受限网络可选配 TURN。原作者的管理后台和 9ai 私有实现未包含在公开仓库中。
 
 ---
+
+## Beam 中继与用量
+
+打开 `/beam`，在「中继设置」验证访问码。建议两台设备都验证，再开始配对。访问码仅保护中继和账户 TURN 用量，分享链接、协作板和 P2P 直连仍可匿名使用。访问码由站点所有者保管，不应填入配对码、分享 URL 或房间密码。每个站点域名单独登录，签名 Cookie 有效期为一小时。
+
+每个连接先尝试直连。ICE 失败或 8.5 秒仍未连接时，双方各自请求临时凭证并重新协商。凭证有效期为 10 分钟，发送端检测到中继路径时会在第 8 分钟尝试续期。授权过期、网络故障、退出登录或达到额度保护线后，长传输可能中断，请重新验证后续传。已发出的凭证不会随退出立即失效。
+
+- 在 Cloudflare Realtime 创建独立的 TURN 密钥，将 ID 和密钥分别保存为 Worker Secrets `TURN_KEY_ID` 和 `TURN_API_TOKEN`。不要使用全局 API 密钥。
+- 将账户 ID 保存为 `TURN_ACCOUNT_ID`。创建仅该账户的 Account Analytics 只读令牌，保存为 `TURN_ANALYTICS_TOKEN`。设置独立随机访问码 `TURN_ACCESS_CODE`，至少 16 个字符。可以先在 Git 忽略的 `worker/.dev.vars` 填写这五项，使用已登录的 Wrangler 4，在项目根目录运行 `node scripts/configure-turn.mjs`。上线后妥善保管本地密钥。
+- 需要停用时，将 `worker/wrangler.toml` 中的 `TURN_ENABLED` 改为 `"false"` 并重新部署。密钥不全、统计异常或无法确认用量时也会拒绝签发。旧版匿名 ICE 接口只返回 STUN。
+- [Cloudflare Analytics](https://developers.cloudflare.com/realtime/turn/analytics/) 按 UTC 自然月聚合整个账户的 TURN 下行，最多缓存 30 秒。已授权页面每分钟刷新。达到 800 GB 显示预警，预计将超过 900 GB 时拒绝新凭证。每次签发预留 5 GB 持续 12 分钟，同一时间窗口最多 32 次。预留量用于保守估算，不是限速或逐凭证的字节上限。
+- 用量存在延迟，其他 [Realtime 服务共享免费额度](https://developers.cloudflare.com/realtime/sfu/platform/pricing/)，本面板不包含 SFU。需要为其他服务留更多空间时请降低 `worker/src/lib/turnBudget.ts` 中的阈值。请以 Cloudflare 账单为准。
+- 本地测试可运行 `node scripts/test-turn.mjs` 和 `node scripts/test-beam.mjs`。
 
 ## 上游项目说明（原文）
 

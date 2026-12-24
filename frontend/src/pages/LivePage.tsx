@@ -194,7 +194,7 @@ export default function LivePage() {
     title: slug ? `协作板 /${slug} - 实时同步文本和文件 | Clip` : '实时协作板 - Clip',
     description: '多人实时编辑文本、同步文件，手机扫码即可加入。',
     // Every room is the same tool: point them all at the landing page rather than indexing each room
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/live',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/live',
   })
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)

@@ -5,7 +5,8 @@ compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-FRONTEND_ORIGIN = "https://cloudflare-worker-clip.225320299.workers.dev"
+TURN_ENABLED = "true"
+FRONTEND_ORIGIN = "https://cloudflare-worker-clip.aruked.workers.dev"
 [assets]
 directory = "../frontend/dist"
 binding = "ASSETS"
@@ -13,6 +14,10 @@ binding = "ASSETS"
 # Every 10 minutes: delete large files that have expired
 [triggers]
 crons = ["*/10 * * * *"]
+
+[[durable_objects.bindings]]
+name = "TURN_BUDGET"
+class_name = "TurnBudget"
 
 [[kv_namespaces]]
 binding = "PASTE_KV"
@@ -58,3 +63,7 @@ new_sqlite_classes  = ["BigUploadStore"]
 [[migrations]]
 tag                 = "v5"
 new_sqlite_classes  = ["AnalyticsStore"]
+
+[[migrations]]
+tag = "v6"
+new_sqlite_classes = ["TurnBudget"]

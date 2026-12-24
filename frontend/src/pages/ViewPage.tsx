@@ -142,7 +142,7 @@ export default function ViewPage() {
   useSeo({
     title: pageTitle,
     description: pageDescription,
-    canonicalUrl: `https://cloudflare-worker-clip.225320299.workers.dev/${slug}`,
+    canonicalUrl: `https://cloudflare-worker-clip.aruked.workers.dev/${slug}`,
     noindex: true,
   })
 

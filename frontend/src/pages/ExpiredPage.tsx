@@ -6,7 +6,7 @@ export default function ExpiredPage() {
   useSeo({
     title: '链接不存在 - Clip',
     description: '链接已过期或不存在。',
-    canonicalUrl: 'https://cloudflare-worker-clip.225320299.workers.dev/',
+    canonicalUrl: 'https://cloudflare-worker-clip.aruked.workers.dev/',
     noindex: true,
   })
 

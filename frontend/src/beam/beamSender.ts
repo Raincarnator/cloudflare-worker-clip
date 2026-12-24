@@ -1,3 +1,4 @@
+import { routeLabel } from './turn'
 /**
  * The sending side of Clip Beam: a room that stays open, with a queue of files and up to MAX_RECEIVERS
  * receivers connected at once.
@@ -111,8 +112,8 @@ const ICE_RESTART_WAIT_MS = 10_000
 const IN_FLIGHT: TransferStatus[] = ['offered', 'transferring', 'verifying']
 
 const MSG = {
-  connectFailed: '无法直连，请检查 VPN、网络隔离或防火墙。',
-  connectFailedNoTurn: '无法直连且服务器未配置中继，请检查 VPN、网络隔离或防火墙。',
+  connectFailed: '直连与中继均未成功，请检查 VPN、网络隔离或防火墙。',
+  connectFailedNoTurn: '无法直连且中继未授权或暂不可用，请检查 VPN、网络隔离或防火墙。',
   corrupt: '接收方校验失败，文件已丢弃，请重新发送。',
   lost: '连接中断，等待设备重新连接。',
 }
@@ -158,11 +159,14 @@ class Leg {
   private connectTimer: ReturnType<typeof setTimeout> | null = null
   private heartbeat: ReturnType<typeof setInterval> | null = null
   private iceTimer: ReturnType<typeof setTimeout> | null = null
+  private fallbackTimer: ReturnType<typeof setTimeout> | null = null
+  private renewalTimer: ReturnType<typeof setTimeout> | null = null
   private iceRestarts = 0
   private lastHeard = 0
   private gotHello = false
   private connectedOnce = false
   private initialIceRetried = false
+  private initialRestartPending = false
   private signalQueue: Promise<void> = Promise.resolve()
   /** Bumped whenever this leg stops (pause, end, error) so a running send loop knows to leave */
   private epoch = 0
@@ -200,6 +204,11 @@ class Leg {
     if (this.finished) return
     const pc = new RTCPeerConnection(config)
     this.pc = pc
+    this.fallbackTimer = setTimeout(() => {
+      if (this.pc !== pc || this.finished || this.connectedOnce || this.initialIceRetried || pc.connectionState === 'connected') return
+      this.initialIceRetried = true
+      void this.restartInitialIce()
+    }, 8500)
     pc.onicecandidate = (e) => {
       if (e.candidate && e.candidate.candidate) this.deps.signal(this.id, { candidate: e.candidate.toJSON() })
     }
@@ -259,7 +268,7 @@ class Leg {
         for (const c of queued) await pc.addIceCandidate(c).catch(() => undefined)
       }
     } else if (data.candidate) {
-      if (pc.remoteDescription) await pc.addIceCandidate(data.candidate).catch(() => undefined)
+      if (pc.remoteDescription && pc.signalingState === 'stable') await pc.addIceCandidate(data.candidate).catch(() => undefined)
       else this.pendingCandidates.push(data.candidate)
     }
   }
@@ -268,6 +277,7 @@ class Leg {
   private onConnectionState(pc: RTCPeerConnection): void {
     const state = pc.connectionState
     if (state === 'connected') {
+      this.detectRoute()
       this.iceRestarts = 0
       if (this.iceTimer) clearTimeout(this.iceTimer)
       this.iceTimer = null
@@ -282,7 +292,7 @@ class Leg {
       } else if (!this.initialIceRetried) {
         this.initialIceRetried = true
         void this.restartInitialIce()
-      } else {
+      } else if (!this.initialRestartPending) {
         this.fail(connectFailedMessage())
       }
     }
@@ -291,18 +301,44 @@ class Leg {
   private async restartInitialIce(): Promise<void> {
     const pc = this.pc
     if (!pc || this.finished || this.connectedOnce) return
+    this.initialRestartPending = true
     try {
       const config = await getRtcConfig(true)
-      if (this.pc !== pc || this.finished || this.connectedOnce) return
-      try { pc.setConfiguration?.(config) } catch { /* ignore if unsupported */ }
+      if (this.pc !== pc || this.finished || this.connectedOnce || pc.connectionState === 'connected') return
+      pc.setConfiguration(config)
       pc.restartIce?.()
       await pc.setLocalDescription(await pc.createOffer({ iceRestart: true }))
       if (pc.localDescription) {
-        this.deps.signal(this.id, { sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp }, restart: true })
+        this.deps.signal(this.id, { sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp }, restart: true, fallback: true })
+        this.scheduleRenewal()
       }
     } catch {
       this.fail(connectFailedMessage())
+    } finally {
+      this.initialRestartPending = false
     }
+  }
+
+  private scheduleRenewal(): void {
+    if (this.renewalTimer) clearTimeout(this.renewalTimer)
+    this.renewalTimer = setTimeout(() => void this.renewRelay(), 8 * 60_000)
+  }
+
+  private async renewRelay(): Promise<void> {
+    const pc = this.pc
+    if (!pc || !this.connected || this.finished) return
+    try {
+      const route = routeLabel(await pc.getStats())
+      if (route !== 'TURN 中继' || this.pc !== pc) return
+      const config = await getRtcConfig(true)
+      if (this.pc !== pc || !this.connected || pc.signalingState !== 'stable') return
+      pc.setConfiguration(config)
+      await pc.setLocalDescription(await pc.createOffer({ iceRestart: true }))
+      if (pc.localDescription && this.pc === pc) {
+        this.deps.signal(this.id, { sdp: pc.localDescription.toJSON(), restart: true, fallback: true })
+        this.scheduleRenewal()
+      }
+    } catch { /* Existing disconnect and resume handlers handle an expired allocation. */ }
   }
 
   private canRestartIce(): boolean {
@@ -321,11 +357,12 @@ class Leg {
     try {
       const config = await getRtcConfig(true)
       if (this.pc !== pc || !this.canRestartIce()) return
-      try { pc.setConfiguration?.(config) } catch { /* ignore if unsupported */ }
+      pc.setConfiguration(config)
       pc.restartIce?.()
       await pc.setLocalDescription(await pc.createOffer({ iceRestart: true }))
       if (pc.localDescription) {
-        this.deps.signal(this.id, { sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp }, restart: true })
+        this.deps.signal(this.id, { sdp: { type: pc.localDescription.type, sdp: pc.localDescription.sdp }, restart: true, fallback: true })
+        this.scheduleRenewal()
       }
     } catch {
       // Could not renegotiate (signalling is down too); the next check decides
@@ -666,6 +703,8 @@ class Leg {
   }
 
   private shutdownConnection(): void {
+    if (this.fallbackTimer) clearTimeout(this.fallbackTimer)
+    if (this.renewalTimer) clearTimeout(this.renewalTimer)
     if (this.connectTimer) clearTimeout(this.connectTimer)
     if (this.iceTimer) clearTimeout(this.iceTimer)
     this.connectTimer = null
@@ -726,22 +765,12 @@ class Leg {
 
   /** "Direct, same network" vs "Direct, over the internet", from the pair ICE settled on. */
   private detectRoute(): void {
-    this.pc?.getStats().then((stats) => {
-      let pairId: string | undefined
-      stats.forEach((s) => {
-        if (s.type === 'transport' && s.selectedCandidatePairId) pairId = s.selectedCandidatePairId
-      })
-      let local: string | undefined
-      stats.forEach((s) => {
-        if (s.type === 'candidate-pair' && (s.id === pairId || (!pairId && s.nominated && s.state === 'succeeded'))) {
-          local = stats.get(s.localCandidateId)?.candidateType
-        }
-      })
-      const route = local === 'host' ? '局域网直连'
-        : local === 'relay' ? '中继传输'
-        : local ? '互联网直连' : null
+    const pc = this.pc
+    pc?.getStats().then(stats => {
+      if (this.pc !== pc) return
+      const route = routeLabel(stats)
       if (route) this.set({ route })
-    }).catch(() => undefined) // cosmetic only: the label just stays empty
+    }).catch(() => undefined)
   }
 
   private set(patch: Partial<SenderLeg>): void {
@@ -780,7 +809,6 @@ export class BeamSender {
 
   /** Opens the room with the first files. More can be added with `addFiles` for as long as it stays open. */
   start(files: File[], name: string): void {
-    void getRtcConfig()
     this.addEntries(files)
     this.update({ phase: 'connecting', myName: name })
     window.addEventListener('online', this.onOnline)
